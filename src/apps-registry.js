@@ -128,7 +128,7 @@ export const APPS = [
     icon: '⭐',
     accent: '#6d28d9',
     accentSoft: '#ede9fe',
-    badge: '22 mini-game',
+    badge: '22 game · VieNeu-TTS',
     category: 'games',
     categoryLabel: 'Tư duy & Giải trí',
     ages: ['3-5', '6-8', '8-11'],
