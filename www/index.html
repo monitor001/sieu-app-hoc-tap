@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+  <meta http-equiv="Pragma" content="no-cache" />
+  <meta http-equiv="Expires" content="0" />
+  <meta name="theme-color" content="#0284c7" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="Siêu App Bé Học" />
+  <link rel="icon" href="./icon.svg" type="image/svg+xml" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="stylesheet" href="./styles.css?v=10" />
+  <title>Siêu App Học Tập &amp; Quản Lý Cho Bé</title>
+</head>
+<body>
+  <div class="bg-decor" aria-hidden="true">
+    <span class="blob b1"></span>
+    <span class="blob b2"></span>
+    <span class="blob b3"></span>
+  </div>
+
+  <!-- Thanh điều hướng trên cùng -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <button id="brandHomeBtn" class="brand" type="button" aria-label="Về trang chủ Siêu App">
+        <span class="brand-logo" aria-hidden="true">🌟</span>
+        <span class="brand-text">
+          <strong>Siêu App Bé Học</strong>
+          <small>10 ứng dụng · 1 nơi quản lý</small>
+        </span>
+      </button>
+
+      <nav class="mode-tabs" role="tablist" aria-label="Chuyển chế độ">
+        <button id="tabKidBtn" class="mode-tab active" role="tab" aria-selected="true" type="button">
+          <span aria-hidden="true">🎒</span> Góc Bé Học
+        </button>
+        <button id="tabParentBtn" class="mode-tab" role="tab" aria-selected="false" type="button">
+          <span aria-hidden="true">👨‍👩‍👧</span> Quản Lý
+        </button>
+      </nav>
+
+      <div class="topbar-right">
+        <button id="timerPillBtn" class="timer-pill" type="button" hidden title="Bấm để mở cài đặt hẹn giờ">
+          <span aria-hidden="true">⏱️</span>
+          <span id="timerPillText">15:00</span>
+        </button>
+        <div class="progress-pill" id="topProgressPill" title="Tổng tiến độ học tập">
+          <span aria-hidden="true">🏆</span>
+          <span id="topProgressText">0/275</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- ==================== TAB 1: GÓC BÉ HỌC ==================== -->
+    <section id="kidView" class="view-panel" aria-labelledby="heroHeading">
+      <div class="hero-card">
+        <div class="hero-main">
+          <p class="hero-eyebrow" id="envBadge">HỆ SINH THÁI HỌC TẬP OFFLINE &amp; AN TOÀN</p>
+          <h1 id="heroHeading">Chào bé! Hôm nay mình <span class="accent-word">học gì nào?</span></h1>
+          <p class="hero-sub">
+            Tổng hợp 10 ứng dụng rèn kỹ năng sống, an toàn sinh hoạt &amp; giao thông, truyện ru ngủ, kể chuyện theo tranh, âm nhạc thể dục, 29 chữ cái tiếng Việt, nghệ thuật và trò chơi tư duy — có giọng đọc tiếng Việt VieNeu-TTS.
+          </p>
+
+          <div class="hero-stats">
+            <div class="stat-box">
+              <strong id="statDone">0 / 275</strong>
+              <span>bài &amp; trò đã xong</span>
+            </div>
+            <div class="stat-box">
+              <strong id="statPercent">0%</strong>
+              <span>hoàn thành</span>
+            </div>
+            <div class="stat-box">
+              <strong id="statStars">0 ⭐</strong>
+              <span>sao đồng hành</span>
+            </div>
+            <div class="stat-box">
+              <strong id="statGames">0 / 22</strong>
+              <span>mini-game kỷ lục</span>
+            </div>
+          </div>
+
+          <div class="overall-bar-wrap" aria-label="Thanh tiến độ tổng">
+            <div id="overallBarFill" class="overall-bar-fill" style="width: 0%"></div>
+          </div>
+        </div>
+
+        <aside class="hero-side">
+          <div class="quick-card" id="continueCard">
+            <p class="quick-label">⚡ Tiếp tục ngay</p>
+            <div id="continueBody" class="quick-body"></div>
+          </div>
+          <div class="quick-card daily-card">
+            <p class="quick-label">📅 Gợi ý hôm nay</p>
+            <div id="dailyPlanBody" class="daily-list"></div>
+          </div>
+        </aside>
+      </div>
+
+      <!-- Bộ lọc & Tìm kiếm -->
+      <div class="toolbar" role="region" aria-label="Tìm kiếm và lọc ứng dụng">
+        <div class="search-box">
+          <span class="search-icon" aria-hidden="true">🔍</span>
+          <input id="searchInput" type="search" placeholder="Tìm ứng dụng hoặc chủ đề (ví dụ: giao thông, tô màu, truyện, 2048, cảm xúc)..." autocomplete="off" />
+          <button id="clearSearchBtn" class="clear-btn" type="button" hidden aria-label="Xóa tìm kiếm">✕</button>
+        </div>
+        <div id="ageFilterBar" class="age-filters" role="group" aria-label="Lọc theo độ tuổi"></div>
+      </div>
+
+      <!-- Danh sách 5 ứng dụng -->
+      <div id="appsGrid" class="apps-grid" aria-live="polite"></div>
+
+      <div id="emptyAppsState" class="empty-state" hidden>
+        <p>Không tìm thấy ứng dụng phù hợp với bộ lọc hiện tại.</p>
+        <button id="resetFilterBtn" class="btn btn-primary" type="button">Hiện tất cả ứng dụng</button>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: QUẢN LÝ & PHỤ HUYNH ==================== -->
+    <section id="parentView" class="view-panel" hidden aria-labelledby="parentHeading">
+      <div class="parent-header">
+        <div>
+          <p class="hero-eyebrow">GÓC PHỤ HUYNH &amp; GIÁO VIÊN</p>
+          <h2 id="parentHeading">Quản lý học tập &amp; thiết lập cho bé</h2>
+          <p class="hero-sub">Tiến độ của cả 5 ứng dụng được tự động đồng bộ trực tiếp trên thiết bị này, không gửi dữ liệu ra ngoài.</p>
+        </div>
+        <button id="refreshProgressBtn" class="btn btn-soft" type="button">🔄 Cập nhật tiến độ</button>
+      </div>
+
+      <div class="parent-grid">
+        <!-- Hồ sơ bé -->
+        <article class="panel-card">
+          <h3>👶 Hồ sơ của bé</h3>
+          <div class="form-row">
+            <label for="childNameInput">Tên gọi ở nhà</label>
+            <input id="childNameInput" type="text" maxlength="40" placeholder="Ví dụ: Bé Bông, Bé Bi..." />
+          </div>
+          <div class="form-row">
+            <label for="childAgeSelect">Nhóm tuổi ưu tiên</label>
+            <select id="childAgeSelect">
+              <option value="all">Tất cả độ tuổi</option>
+              <option value="0-3">0–3 tuổi (Mầm non nhỏ)</option>
+              <option value="3-5">3–5 tuổi (Mẫu giáo)</option>
+              <option value="6-8">6–8 tuổi (Tiểu học nhỏ)</option>
+              <option value="8-11">8–11 tuổi (Tiểu học lớn)</option>
+            </select>
+          </div>
+          <button id="saveProfileBtn" class="btn btn-primary" type="button">Lưu hồ sơ</button>
+          <p id="profileSavedMsg" class="status-msg" role="status" aria-live="polite"></p>
+        </article>
+
+        <!-- Hẹn giờ học / Nghỉ mắt -->
+        <article class="panel-card">
+          <h3>⏱️ Hẹn giờ học &amp; nhắc nghỉ mắt</h3>
+          <p class="panel-desc">Đặt thời gian để ứng dụng nhắc bé nghỉ ngơi, uống nước và bảo vệ mắt.</p>
+          <div class="timer-presets">
+            <button class="chip-btn" data-minutes="10" type="button">10 phút</button>
+            <button class="chip-btn" data-minutes="15" type="button">15 phút</button>
+            <button class="chip-btn" data-minutes="20" type="button">20 phút</button>
+            <button class="chip-btn" data-minutes="30" type="button">30 phút</button>
+          </div>
+          <div class="timer-display">
+            <strong id="parentTimerText">Chưa bật</strong>
+            <div class="timer-actions">
+              <button id="timerToggleBtn" class="btn btn-soft" type="button" disabled>Tạm dừng</button>
+              <button id="timerStopBtn" class="btn btn-danger-soft" type="button" disabled>Hủy hẹn giờ</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Quản lý bật/tắt ứng dụng -->
+        <article class="panel-card">
+          <h3>🎛️ Ẩn / Hiện ứng dụng cho bé</h3>
+          <p class="panel-desc">Tạm ẩn game giải trí khi bé cần tập trung học bài, bật lại bất cứ lúc nào.</p>
+          <div id="visibilityList" class="visibility-list"></div>
+        </article>
+
+        <!-- Sao lưu & Khôi phục -->
+        <article class="panel-card">
+          <h3>💾 Sao lưu &amp; Khôi phục tiến độ</h3>
+          <p class="panel-desc">Xuất toàn bộ tiến độ của 5 ứng dụng ra 1 file JSON để lưu trữ hoặc chuyển sang máy khác.</p>
+          <div class="backup-actions">
+            <button id="exportBackupBtn" class="btn btn-primary" type="button">⬇️ Tải file sao lưu (.json)</button>
+            <label class="btn btn-soft file-label">
+              ⬆️ Khôi phục từ file
+              <input id="importBackupInput" type="file" accept="application/json,.json" hidden />
+            </label>
+          </div>
+          <p id="backupStatusMsg" class="status-msg" role="status" aria-live="polite"></p>
+        </article>
+      </div>
+
+      <!-- Bảng tiến độ chi tiết 5 app -->
+      <article class="panel-card full-width">
+        <div class="panel-head-row">
+          <h3>📊 Tiến độ chi tiết từng ứng dụng</h3>
+          <span id="lastSyncText" class="muted-note"></span>
+        </div>
+        <div id="progressTable" class="progress-table"></div>
+      </article>
+    </section>
+  </main>
+
+  <!-- ==================== TRÌNH CHẠY NHÚNG (EMBEDDED WORKSPACE) ==================== -->
+  <div id="workspaceOverlay" class="workspace-overlay" hidden role="dialog" aria-modal="true" aria-label="Không gian học tập">
+    <header class="workspace-bar">
+      <div class="ws-left">
+        <button id="wsBackBtn" class="ws-btn ws-back" type="button">← Trang chủ</button>
+        <span id="wsAppTitle" class="ws-title"></span>
+      </div>
+      <div id="wsSwitcher" class="ws-switcher" aria-label="Chuyển nhanh ứng dụng"></div>
+      <div class="ws-right">
+        <span id="wsTimerBadge" class="ws-timer" hidden>⏱️ 15:00</span>
+        <button id="wsReloadBtn" class="ws-btn" type="button" title="Tải lại ứng dụng">↻</button>
+        <a id="wsOpenExternal" class="ws-btn" href="#" target="_blank" rel="noopener" title="Mở ở tab mới">↗</a>
+      </div>
+    </header>
+    <iframe id="wsFrame" class="workspace-frame" title="Ứng dụng học tập" allow="autoplay; microphone"></iframe>
+  </div>
+
+  <!-- ==================== MÀN HÌNH NHẮC NGHỈ MẮT ==================== -->
+  <div id="breakOverlay" class="break-overlay" hidden role="alertdialog" aria-modal="true" aria-labelledby="breakTitle">
+    <div class="break-card">
+      <div class="break-icon" aria-hidden="true">👀💧🌿</div>
+      <h2 id="breakTitle">Đến giờ nghỉ mắt rồi bé ơi!</h2>
+      <p>Bé hãy đứng dậy vươn vai, uống một ngụm nước và nhìn ra xa 20 giây để mắt thật khỏe nhé.</p>
+      <div class="break-actions">
+        <button id="breakCloseBtn" class="btn btn-primary" type="button">Bé đã nghỉ xong — Về trang chủ</button>
+        <button id="breakExtendBtn" class="btn btn-soft" type="button">Cho thêm 10 phút nữa</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="./src/app.js?v=10"></script>
+</body>
+</html>

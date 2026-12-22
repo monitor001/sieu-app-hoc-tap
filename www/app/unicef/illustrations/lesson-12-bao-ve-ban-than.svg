@@ -1,0 +1,282 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450" overflow="hidden">
+  <defs>
+    <!-- Warm Trustworthy Background Gradients -->
+    <linearGradient id="safeBgGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFBEB"/>
+      <stop offset="55%" stop-color="#FEF3C7"/>
+      <stop offset="100%" stop-color="#E0F2FE"/>
+    </linearGradient>
+    <radialGradient id="centerAura" cx="50%" cy="46%" r="52%">
+      <stop offset="0%" stop-color="#FEF08A" stop-opacity="0.72"/>
+      <stop offset="50%" stop-color="#99F6E4" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#99F6E4" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="shieldFill" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#5EEAD4" stop-opacity="0.88"/>
+      <stop offset="50%" stop-color="#2DD4BF" stop-opacity="0.82"/>
+      <stop offset="100%" stop-color="#38BDF8" stop-opacity="0.85"/>
+    </linearGradient>
+    <linearGradient id="shieldBorder" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FEF08A"/>
+      <stop offset="50%" stop-color="#FBBF24"/>
+      <stop offset="100%" stop-color="#F59E0B"/>
+    </linearGradient>
+    <radialGradient id="stopWave" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#5EEAD4" stop-opacity="0.6"/>
+      <stop offset="65%" stop-color="#FDE047" stop-opacity="0.25"/>
+      <stop offset="100%" stop-color="#FDE047" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="floorSafe" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FDE68A"/>
+      <stop offset="100%" stop-color="#F5D0A9"/>
+    </linearGradient>
+    <radialGradient id="safeShadow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#92623A" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#92623A" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- ==================== LAYER 1: BACKGROUND (WARM TRUSTING SPACE + GLOWING PROTECTIVE SHIELD) ==================== -->
+  <rect x="0" y="0" width="800" height="352" fill="url(#safeBgGrad)"/>
+  <rect x="0" y="352" width="800" height="98" fill="url(#floorSafe)"/>
+
+  <!-- Soft Sunlight Rays Radiating Gently from Behind the Shield -->
+  <g opacity="0.3" fill="#FEF08A">
+    <polygon points="400,200 180,0 270,0"/>
+    <polygon points="400,200 360,0 440,0"/>
+    <polygon points="400,200 530,0 620,0"/>
+    <polygon points="400,200 720,40 800,120"/>
+    <polygon points="400,200 0,40 80,120"/>
+  </g>
+
+  <!-- Warm Radial Aura -->
+  <circle cx="400" cy="204" r="240" fill="url(#centerAura)"/>
+
+  <!-- Cozy Home Hints at Far Edges (Soft Curtains & Potted Greenery for Comfort) -->
+  <g opacity="0.85">
+    <path d="M0 0 L72 0 Q56 160 28 352 L0 352 Z" fill="#BAE6FD" stroke="#7DD3FC" stroke-width="2"/>
+    <path d="M800 0 L728 0 Q744 160 772 352 L800 352 Z" fill="#BAE6FD" stroke="#7DD3FC" stroke-width="2"/>
+    <!-- Left plant -->
+    <path d="M62 320 Q46 276 60 250 Q74 282 72 320 Z" fill="#4ADE80" stroke="#334155" stroke-width="2"/>
+    <path d="M76 320 Q88 272 104 258 Q96 290 84 320 Z" fill="#22C55E" stroke="#334155" stroke-width="2"/>
+    <path d="M52 318 L96 318 L90 362 Q74 366 58 362 Z" fill="#FB923C" stroke="#334155" stroke-width="2.2"/>
+    <!-- Right plant -->
+    <path d="M726 320 Q712 278 726 254 Q738 282 736 320 Z" fill="#22C55E" stroke="#334155" stroke-width="2"/>
+    <path d="M738 320 Q754 274 768 262 Q760 292 746 320 Z" fill="#4ADE80" stroke="#334155" stroke-width="2"/>
+    <path d="M716 318 L760 318 L754 362 Q738 366 722 362 Z" fill="#FB923C" stroke="#334155" stroke-width="2.2"/>
+  </g>
+
+  <!-- HERO BACKGROUND EMBLEM: SOFTLY GLOWING PROTECTIVE SHIELD (Teal-Gold, No Text/Numbers) -->
+  <g id="protective-shield" transform="translate(400, 198)">
+    <!-- Outer soft glowing halo rings -->
+    <circle cx="0" cy="0" r="168" fill="none" stroke="#FEF08A" stroke-width="3" stroke-dasharray="10 10" opacity="0.7"/>
+    <circle cx="0" cy="0" r="144" fill="none" stroke="#5EEAD4" stroke-width="2.5" opacity="0.5"/>
+    <!-- Shield Shape -->
+    <path d="M0 -142 L116 -96 L116 -4 C116 74 62 124 0 150 C-62 124 -116 74 -116 -4 L-116 -96 Z" fill="url(#shieldFill)" stroke="url(#shieldBorder)" stroke-width="9" stroke-linejoin="round"/>
+    <!-- Inner golden trim line -->
+    <path d="M0 -124 L98 -84 L98 -6 C98 62 52 106 0 130 C-52 106 -98 62 -98 -6 L-98 -84 Z" fill="none" stroke="#FEF9C3" stroke-width="3" opacity="0.85" stroke-linejoin="round"/>
+    <!-- Glossy diagonal highlight on shield -->
+    <path d="M-96 -82 L0 -122 L0 128 C-50 104 -96 60 -96 -6 Z" fill="#FFFFFF" opacity="0.18"/>
+    <!-- Warm Golden Heart Emblem at Top Center of Shield -->
+    <path d="M0 -62 C0 -78 -22 -84 -22 -64 C-22 -48 0 -32 0 -32 C0 -32 22 -48 22 -64 C22 -84 0 -78 0 -62 Z" fill="#FEF08A" stroke="#F59E0B" stroke-width="2.5"/>
+  </g>
+
+  <!-- Cozy Round Carpet on Floor -->
+  <ellipse cx="400" cy="396" rx="286" ry="38" fill="#FFFBEB" stroke="#F59E0B" stroke-width="2.5"/>
+  <ellipse cx="400" cy="396" rx="258" ry="28" fill="none" stroke="#5EEAD4" stroke-width="2" stroke-dasharray="8 6"/>
+
+  <!-- Character Floor Shadows -->
+  <ellipse cx="240" cy="392" rx="74" ry="15" fill="url(#safeShadow)"/>
+  <ellipse cx="554" cy="392" rx="74" ry="15" fill="url(#safeShadow)"/>
+  <ellipse cx="408" cy="408" rx="64" ry="14" fill="url(#safeShadow)"/>
+
+  <!-- ==================== LAYER 2: MIDGROUND (DAD & MOM BEHIND BE BONG WITH WIDE-OPEN LOVING ARMS) ==================== -->
+
+  <!-- DAD (Left-behind Be Bong, kneeling/leaning in warmly with wide open arms ready to listen & hug) -->
+  <g id="dad-open-arms">
+    <!-- Kneeling Legs (Navy #334155) -->
+    <path d="M188 326 Q168 358 186 386 L252 388 Q270 368 252 332 Z" fill="#334155" stroke="#1E293B" stroke-width="2.8" stroke-linejoin="round"/>
+    <path d="M236 322 Q278 332 288 378 L252 386 Q246 356 232 344 Z" fill="#1E293B" stroke="#1E293B" stroke-width="2.6" stroke-linejoin="round"/>
+
+    <!-- Dad's Back Arm Opening Wide Toward Be Bong -->
+    <path d="M266 244 Q308 262 346 274" fill="none" stroke="#F59E0B" stroke-width="22" stroke-linecap="round"/>
+    <path d="M266 234 Q308 252 346 264" fill="none" stroke="#1E293B" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M266 254 Q308 272 346 284" fill="none" stroke="#1E293B" stroke-width="2.5" stroke-linecap="round"/>
+    <circle cx="350" cy="274" r="10.5" fill="#FBD3B6" stroke="#1E293B" stroke-width="2.4"/>
+
+    <!-- Dad's Torso (Warm Mustard Yellow Shirt #F59E0B) -->
+    <path d="M196 226 Q236 212 274 228 L272 332 L192 332 Z" fill="#F59E0B" stroke="#1E293B" stroke-width="2.8" stroke-linejoin="round"/>
+    <path d="M218 224 Q236 240 254 224" fill="none" stroke="#FEF3C7" stroke-width="3" stroke-linecap="round"/>
+
+    <!-- Neck -->
+    <rect x="224" y="196" width="22" height="28" rx="8" fill="#F3BC96" stroke="#1E293B" stroke-width="2.4"/>
+
+    <!-- Dad's Head (Warm, gentle, attentive expression looking lovingly at Be Bong) -->
+    <g transform="translate(236, 162) rotate(6)">
+      <circle cx="-35" cy="4" r="8" fill="#FBD3B6" stroke="#1E293B" stroke-width="2.4"/>
+      <ellipse cx="0" cy="0" rx="35" ry="38" fill="#FBD3B6" stroke="#1E293B" stroke-width="2.8"/>
+      <ellipse cx="-14" cy="11" rx="7" ry="4.5" fill="#FCA5A5" opacity="0.45"/>
+      <ellipse cx="16" cy="11" rx="7.5" ry="4.5" fill="#FCA5A5" opacity="0.55"/>
+      <!-- Short dark hair -->
+      <path d="M-36 -2 Q-39 -36 -6 -42 Q26 -44 36 -18 Q40 -4 33 0 Q22 -18 2 -20 Q-18 -18 -28 -4 Q-32 4 -36 -2 Z" fill="#1E293B" stroke="#1E293B" stroke-width="2.2"/>
+      <path d="M-14 -30 Q4 -36 18 -26" fill="none" stroke="#334155" stroke-width="3.2" stroke-linecap="round"/>
+      <!-- Kind eyes -->
+      <circle cx="-4" cy="-2" r="4.2" fill="#1E293B"/>
+      <circle cx="-2.6" cy="-3.4" r="1.5" fill="#FFFFFF"/>
+      <circle cx="17" cy="-2" r="4.2" fill="#1E293B"/>
+      <circle cx="18.4" cy="-3.4" r="1.5" fill="#FFFFFF"/>
+      <!-- Reassuring warm smile -->
+      <path d="M-4 14 Q8 25 20 14" fill="none" stroke="#1E293B" stroke-width="2.6" stroke-linecap="round"/>
+    </g>
+
+    <!-- Dad's Front Left Arm Welcomingly Open Toward Child -->
+    <path d="M204 246 Q220 296 278 308 Q304 314 320 306" fill="none" stroke="#F59E0B" stroke-width="22" stroke-linecap="round"/>
+    <path d="M196 250 Q212 306 276 318 Q304 324 324 314" fill="none" stroke="#1E293B" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M214 242 Q230 286 280 298 Q302 302 316 296" fill="none" stroke="#1E293B" stroke-width="2.5" stroke-linecap="round"/>
+    <circle cx="322" cy="304" r="11" fill="#FBD3B6" stroke="#1E293B" stroke-width="2.4"/>
+  </g>
+
+  <!-- MOM (Right-behind Be Bong, kneeling/leaning in warmly with wide open comforting arms) -->
+  <g id="mom-open-arms">
+    <!-- Kneeling Skirt/Pants (Deep Navy #1E3A5F) -->
+    <path d="M518 328 L596 328 Q616 364 596 388 L522 388 Q502 368 518 328 Z" fill="#1E3A5F" stroke="#1E293B" stroke-width="2.8" stroke-linejoin="round"/>
+
+    <!-- Mom's Back Arm Opening Wide Toward Be Bong -->
+    <path d="M524 248 Q484 266 452 276" fill="none" stroke="#38BDF8" stroke-width="21" stroke-linecap="round"/>
+    <path d="M524 238 Q484 256 452 266" fill="none" stroke="#1E293B" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M524 258 Q484 276 452 286" fill="none" stroke="#1E293B" stroke-width="2.5" stroke-linecap="round"/>
+    <circle cx="448" cy="276" r="10.5" fill="#FBD3B6" stroke="#1E293B" stroke-width="2.4"/>
+
+    <!-- Mom's Torso (Sky Blue Blouse #38BDF8) -->
+    <path d="M518 228 Q556 214 596 228 L600 332 L516 332 Z" fill="#38BDF8" stroke="#1E293B" stroke-width="2.8" stroke-linejoin="round"/>
+    <path d="M538 226 L556 246 L574 226" fill="#E0F2FE" stroke="#1E293B" stroke-width="2.2" stroke-linejoin="round"/>
+
+    <!-- Neck -->
+    <rect x="546" y="198" width="22" height="28" rx="8" fill="#F3BC96" stroke="#1E293B" stroke-width="2.4"/>
+
+    <!-- Low Bun Hair -->
+    <circle cx="596" cy="180" r="19" fill="#1E293B" stroke="#1E293B" stroke-width="2.2"/>
+    <path d="M586 166 Q576 180 586 194" fill="none" stroke="#FB7185" stroke-width="4" stroke-linecap="round"/>
+
+    <!-- Mom's Head (Warm loving expression looking gently at Be Bong) -->
+    <g transform="translate(552, 166) rotate(-6)">
+      <ellipse cx="0" cy="0" rx="34" ry="37" fill="#FBD3B6" stroke="#1E293B" stroke-width="2.8"/>
+      <ellipse cx="-18" cy="10" rx="7.5" ry="4.5" fill="#FCA5A5" opacity="0.55"/>
+      <ellipse cx="14" cy="10" rx="7" ry="4.5" fill="#FCA5A5" opacity="0.45"/>
+      <!-- Neat dark hair -->
+      <path d="M-34 -4 Q-34 -38 2 -39 Q36 -36 35 2 Q26 12 22 0 Q12 -18 -8 -20 Q-24 -16 -34 -4 Z" fill="#1E293B" stroke="#1E293B" stroke-width="2.2"/>
+      <path d="M-16 -28 Q2 -34 18 -24" fill="none" stroke="#334155" stroke-width="3" stroke-linecap="round"/>
+      <!-- Kind sparkling eyes -->
+      <circle cx="-16" cy="-2" r="4.1" fill="#1E293B"/>
+      <circle cx="-17.4" cy="-3.4" r="1.5" fill="#FFFFFF"/>
+      <circle cx="5" cy="-2" r="4.1" fill="#1E293B"/>
+      <circle cx="3.6" cy="-3.4" r="1.5" fill="#FFFFFF"/>
+      <!-- Loving reassuring smile -->
+      <path d="M-17 14 Q-5 24 6 14" fill="none" stroke="#1E293B" stroke-width="2.6" stroke-linecap="round"/>
+    </g>
+
+    <!-- Mom's Front Right Arm Open Wide Ready to Embrace -->
+    <path d="M588 250 Q574 298 518 310 Q494 316 476 308" fill="none" stroke="#38BDF8" stroke-width="21" stroke-linecap="round"/>
+    <path d="M596 254 Q582 308 520 320 Q494 326 472 316" fill="none" stroke="#1E293B" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M578 246 Q566 288 516 300 Q494 304 480 298" fill="none" stroke="#1E293B" stroke-width="2.5" stroke-linecap="round"/>
+    <circle cx="474" cy="306" r="11" fill="#FBD3B6" stroke="#1E293B" stroke-width="2.4"/>
+  </g>
+
+  <!-- ==================== LAYER 3: FOREGROUND (CONFIDENT BE BONG WITH FIRM "STOP!" PALM & TURNING TRUSTFULLY TO PARENTS) ==================== -->
+  <g id="be-bong-confident">
+    <!-- Sturdy Confident Stance (Legs firmly planted) -->
+    <rect x="380" y="346" width="16" height="50" rx="7" fill="#FBD3B6" stroke="#1E293B" stroke-width="2.6"/>
+    <rect x="414" y="346" width="16" height="50" rx="7" fill="#FBD3B6" stroke="#1E293B" stroke-width="2.6"/>
+    <!-- Cute Red Mary-Jane Shoes & White Socks -->
+    <rect x="379" y="378" width="18" height="14" fill="#FFFFFF" stroke="#1E293B" stroke-width="2"/>
+    <rect x="413" y="378" width="18" height="14" fill="#FFFFFF" stroke="#1E293B" stroke-width="2"/>
+    <path d="M372 392 L400 392 Q404 406 388 408 L370 408 Q366 398 372 392 Z" fill="#F43F5E" stroke="#1E293B" stroke-width="2.4"/>
+    <path d="M408 392 L438 392 Q444 406 428 408 L410 408 Q406 398 408 392 Z" fill="#F43F5E" stroke="#1E293B" stroke-width="2.4"/>
+
+    <!-- Be Bong's Left Arm (Resting confidently at side / reaching slightly back toward parents) -->
+    <path d="M376 280 Q356 298 350 322" fill="none" stroke="#FBD3B6" stroke-width="15" stroke-linecap="round"/>
+    <path d="M376 273 Q352 292 344 318" fill="none" stroke="#1E293B" stroke-width="2.4" stroke-linecap="round"/>
+    <path d="M380 288 Q362 304 358 326" fill="none" stroke="#1E293B" stroke-width="2.4" stroke-linecap="round"/>
+    <circle cx="349" cy="324" r="8.5" fill="#FBD3B6" stroke="#1E293B" stroke-width="2.3"/>
+
+    <!-- Be Bong's Coral Dress (#FB7185) with Crisp White Collar -->
+    <path d="M374 268 Q405 258 436 268 L452 354 Q405 364 358 354 Z" fill="#FB7185" stroke="#1E293B" stroke-width="2.8" stroke-linejoin="round"/>
+    <!-- Rounded Peter-Pan White Collar -->
+    <path d="M384 266 Q394 282 405 272 Q416 282 426 266" fill="#FFFFFF" stroke="#1E293B" stroke-width="2.2" stroke-linejoin="round"/>
+    <!-- Small yellow heart detail on dress -->
+    <path d="M405 304 C405 299 398 297 398 303 C398 308 405 313 405 313 C405 313 412 308 412 303 C412 297 405 299 405 304 Z" fill="#FEF08A"/>
+
+    <!-- Twin Pigtails + Red Bows (#F43F5E) -->
+    <circle cx="362" cy="212" r="16" fill="#1E293B" stroke="#1E293B" stroke-width="2.2"/>
+    <circle cx="448" cy="216" r="16" fill="#1E293B" stroke="#1E293B" stroke-width="2.2"/>
+    <g fill="#F43F5E" stroke="#1E293B" stroke-width="2">
+      <ellipse cx="370" cy="204" rx="7.5" ry="4.5" transform="rotate(-30 370 204)"/>
+      <ellipse cx="376" cy="212" rx="7.5" ry="4.5" transform="rotate(24 376 212)"/>
+      <circle cx="373" cy="208" r="3.2" fill="#FDA4AF"/>
+      <ellipse cx="440" cy="208" rx="7.5" ry="4.5" transform="rotate(28 440 208)"/>
+      <ellipse cx="434" cy="216" rx="7.5" ry="4.5" transform="rotate(-24 434 216)"/>
+      <circle cx="437" cy="212" r="3.2" fill="#FDA4AF"/>
+    </g>
+
+    <!-- Be Bong's Head (Turning warmly & trustingly slightly toward Mom & Dad behind, confident expression) -->
+    <g transform="translate(405, 232) rotate(-5)">
+      <circle cx="-32" cy="4" r="7" fill="#FBD3B6" stroke="#1E293B" stroke-width="2.4"/>
+      <circle cx="32" cy="4" r="7" fill="#FBD3B6" stroke="#1E293B" stroke-width="2.4"/>
+      <ellipse cx="0" cy="2" rx="33" ry="32" fill="#FBD3B6" stroke="#1E293B" stroke-width="2.8"/>
+      <!-- Rosy cheeks -->
+      <ellipse cx="-18" cy="12" rx="7.5" ry="4.5" fill="#FCA5A5" opacity="0.6"/>
+      <ellipse cx="14" cy="12" rx="7.5" ry="4.5" fill="#FCA5A5" opacity="0.6"/>
+      <!-- Cute Bangs -->
+      <path d="M-33 0 Q-34 -29 0 -31 Q34 -29 33 0 Q24 -12 10 -12 Q0 -6 -10 -12 Q-24 -12 -33 0 Z" fill="#1E293B" stroke="#1E293B" stroke-width="2.2"/>
+      <path d="M-16 -20 Q0 -26 16 -20" fill="none" stroke="#334155" stroke-width="3" stroke-linecap="round"/>
+      <!-- Confident, bright eyes glancing reassuringly toward parents -->
+      <circle cx="-14" cy="2" r="4.5" fill="#1E293B"/>
+      <circle cx="-15.4" cy="0.6" r="1.7" fill="#FFFFFF"/>
+      <circle cx="9" cy="2" r="4.5" fill="#1E293B"/>
+      <circle cx="7.6" cy="0.6" r="1.7" fill="#FFFFFF"/>
+      <!-- Confident eyebrows -->
+      <path d="M-20 -7 Q-14 -10 -8 -7" fill="none" stroke="#1E293B" stroke-width="2" stroke-linecap="round"/>
+      <path d="M3 -7 Q9 -10 15 -7" fill="none" stroke="#1E293B" stroke-width="2" stroke-linecap="round"/>
+      <!-- Determined & reassured smile -->
+      <path d="M-11 15 Q-2 23 9 15" fill="none" stroke="#1E293B" stroke-width="2.6" stroke-linecap="round"/>
+    </g>
+
+    <!-- FIRM OUTSTRETCHED ARM & OPEN "STOP!" HAND GESTURE (Clear, Empowered Boundary!) -->
+    <!-- Soft Protective Energy Ripples around the Stop Hand -->
+    <g transform="translate(502, 266)">
+      <circle cx="0" cy="0" r="46" fill="url(#stopWave)"/>
+      <path d="M22 -32 A38 38 0 0 1 22 32" fill="none" stroke="#0D9488" stroke-width="3" stroke-linecap="round" opacity="0.65"/>
+      <path d="M32 -42 A52 52 0 0 1 32 42" fill="none" stroke="#F59E0B" stroke-width="2.6" stroke-linecap="round" opacity="0.55"/>
+    </g>
+
+    <!-- Outstretched right arm -->
+    <path d="M432 280 Q462 276 488 268" fill="none" stroke="#FBD3B6" stroke-width="16" stroke-linecap="round"/>
+    <path d="M432 272 Q462 268 486 260" fill="none" stroke="#1E293B" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M432 288 Q462 284 488 276" fill="none" stroke="#1E293B" stroke-width="2.5" stroke-linecap="round"/>
+
+    <!-- Clearly Drawn Open 5-Finger Palm Signaling "STOP!" -->
+    <g id="stop-open-palm" transform="translate(496, 266) rotate(8)">
+      <!-- Palm base -->
+      <rect x="-13" y="-6" width="26" height="24" rx="10" fill="#FBD3B6" stroke="#1E293B" stroke-width="2.5"/>
+      <!-- Thumb sticking out left -->
+      <path d="M-11 6 Q-24 2 -23 -6 Q-22 -12 -14 -7 L-10 0" fill="#FBD3B6" stroke="#1E293B" stroke-width="2.4" stroke-linejoin="round"/>
+      <!-- 4 Firm Upright Fingers -->
+      <rect x="-12" y="-26" width="6.5" height="24" rx="3.2" fill="#FBD3B6" stroke="#1E293B" stroke-width="2.2"/>
+      <rect x="-4.5" y="-30" width="6.5" height="28" rx="3.2" fill="#FBD3B6" stroke="#1E293B" stroke-width="2.2"/>
+      <rect x="3" y="-27" width="6.5" height="25" rx="3.2" fill="#FBD3B6" stroke="#1E293B" stroke-width="2.2"/>
+      <rect x="10" y="-21" width="6" height="20" rx="3" fill="#FBD3B6" stroke="#1E293B" stroke-width="2.2"/>
+      <!-- Clean palm inner crease line -->
+      <path d="M-6 4 Q2 2 8 6" fill="none" stroke="#D99B75" stroke-width="1.8" stroke-linecap="round"/>
+    </g>
+  </g>
+
+  <!-- Warm Floating Hearts & Stars Symbolizing Love, Safety & Trust -->
+  <g>
+    <path d="M312 132 C312 123 300 120 300 130 C300 138 312 146 312 146 C312 146 324 138 324 130 C324 120 312 123 312 132 Z" fill="#FB7185" opacity="0.88" stroke="#E11D48" stroke-width="1.4"/>
+    <path d="M488 132 C488 123 476 120 476 130 C476 138 488 146 488 146 C488 146 500 138 500 130 C500 120 488 123 488 132 Z" fill="#FB7185" opacity="0.88" stroke="#E11D48" stroke-width="1.4"/>
+    <!-- Gentle golden sparkles -->
+    <path d="M266 78 L269 85 L276 88 L269 91 L266 98 L263 91 L256 88 L263 85 Z" fill="#FBBF24"/>
+    <path d="M534 78 L537 85 L544 88 L537 91 L534 98 L531 91 L524 88 L531 85 Z" fill="#FBBF24"/>
+    <path d="M554 220 L556 225 L561 227 L556 229 L554 234 L552 229 L547 227 L552 225 Z" fill="#5EEAD4"/>
+  </g>
+</svg>

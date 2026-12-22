@@ -1,0 +1,241 @@
+﻿<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+  <meta http-equiv="Pragma" content="no-cache" />
+  <meta http-equiv="Expires" content="0" />
+  <meta name="theme-color" content="#0284c7" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="SiÃªu App BÃ© Há»c" />
+  <link rel="icon" href="./icon.svg" type="image/svg+xml" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="stylesheet" href="./styles.css?v=10" />
+  <title>SiÃªu App Há»c Táº­p &amp; Quáº£n LÃ½ Cho BÃ©</title>
+</head>
+<body>
+  <div class="bg-decor" aria-hidden="true">
+    <span class="blob b1"></span>
+    <span class="blob b2"></span>
+    <span class="blob b3"></span>
+  </div>
+
+  <!-- Thanh Ä‘iá»u hÆ°á»›ng trÃªn cÃ¹ng -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <button id="brandHomeBtn" class="brand" type="button" aria-label="Vá» trang chá»§ SiÃªu App">
+        <span class="brand-logo" aria-hidden="true">ðŸŒŸ</span>
+        <span class="brand-text">
+          <strong>SiÃªu App BÃ© Há»c</strong>
+          <small>10 á»©ng dá»¥ng Â· 1 nÆ¡i quáº£n lÃ½</small>
+        </span>
+      </button>
+
+      <nav class="mode-tabs" role="tablist" aria-label="Chuyá»ƒn cháº¿ Ä‘á»™">
+        <button id="tabKidBtn" class="mode-tab active" role="tab" aria-selected="true" type="button">
+          <span aria-hidden="true">ðŸŽ’</span> GÃ³c BÃ© Há»c
+        </button>
+        <button id="tabParentBtn" class="mode-tab" role="tab" aria-selected="false" type="button">
+          <span aria-hidden="true">ðŸ‘¨â€ðŸ‘©â€ðŸ‘§</span> Quáº£n LÃ½
+        </button>
+      </nav>
+
+      <div class="topbar-right">
+        <button id="timerPillBtn" class="timer-pill" type="button" hidden title="Báº¥m Ä‘á»ƒ má»Ÿ cÃ i Ä‘áº·t háº¹n giá»">
+          <span aria-hidden="true">â±ï¸</span>
+          <span id="timerPillText">15:00</span>
+        </button>
+        <div class="progress-pill" id="topProgressPill" title="Tá»•ng tiáº¿n Ä‘á»™ há»c táº­p">
+          <span aria-hidden="true">ðŸ†</span>
+          <span id="topProgressText">0/315</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- ==================== TAB 1: GÃ“C BÃ‰ Há»ŒC ==================== -->
+    <section id="kidView" class="view-panel" aria-labelledby="heroHeading">
+      <div class="hero-card">
+        <div class="hero-main">
+          <p class="hero-eyebrow" id="envBadge">Há»† SINH THÃI Há»ŒC Táº¬P OFFLINE &amp; AN TOÃ€N</p>
+          <h1 id="heroHeading">ChÃ o bÃ©! HÃ´m nay mÃ¬nh <span class="accent-word">há»c gÃ¬ nÃ o?</span></h1>
+          <p class="hero-sub">
+            Tá»•ng há»£p 10 á»©ng dá»¥ng rÃ¨n ká»¹ nÄƒng sá»‘ng, an toÃ n sinh hoáº¡t &amp; giao thÃ´ng, truyá»‡n ru ngá»§, ká»ƒ chuyá»‡n theo tranh, Ã¢m nháº¡c thá»ƒ dá»¥c, 29 chá»¯ cÃ¡i tiáº¿ng Viá»‡t, nghá»‡ thuáº­t vÃ  trÃ² chÆ¡i tÆ° duy â€” cÃ³ giá»ng Ä‘á»c tiáº¿ng Viá»‡t VieNeu-TTS.
+          </p>
+
+          <div class="hero-stats">
+            <div class="stat-box">
+              <strong id="statDone">0 / 315</strong>
+              <span>bÃ i &amp; trÃ² Ä‘Ã£ xong</span>
+            </div>
+            <div class="stat-box">
+              <strong id="statPercent">0%</strong>
+              <span>hoÃ n thÃ nh</span>
+            </div>
+            <div class="stat-box">
+              <strong id="statStars">0 â­</strong>
+              <span>sao Ä‘á»“ng hÃ nh</span>
+            </div>
+            <div class="stat-box">
+              <strong id="statGames">0 / 22</strong>
+              <span>mini-game ká»· lá»¥c</span>
+            </div>
+          </div>
+
+          <div class="overall-bar-wrap" aria-label="Thanh tiáº¿n Ä‘á»™ tá»•ng">
+            <div id="overallBarFill" class="overall-bar-fill" style="width: 0%"></div>
+          </div>
+        </div>
+
+        <aside class="hero-side">
+          <div class="quick-card" id="continueCard">
+            <p class="quick-label">âš¡ Tiáº¿p tá»¥c ngay</p>
+            <div id="continueBody" class="quick-body"></div>
+          </div>
+          <div class="quick-card daily-card">
+            <p class="quick-label">ðŸ“… Gá»£i Ã½ hÃ´m nay</p>
+            <div id="dailyPlanBody" class="daily-list"></div>
+          </div>
+        </aside>
+      </div>
+
+      <!-- Bá»™ lá»c & TÃ¬m kiáº¿m -->
+      <div class="toolbar" role="region" aria-label="TÃ¬m kiáº¿m vÃ  lá»c á»©ng dá»¥ng">
+        <div class="search-box">
+          <span class="search-icon" aria-hidden="true">ðŸ”</span>
+          <input id="searchInput" type="search" placeholder="TÃ¬m á»©ng dá»¥ng hoáº·c chá»§ Ä‘á» (vÃ­ dá»¥: giao thÃ´ng, tÃ´ mÃ u, truyá»‡n, 2048, cáº£m xÃºc)..." autocomplete="off" />
+          <button id="clearSearchBtn" class="clear-btn" type="button" hidden aria-label="XÃ³a tÃ¬m kiáº¿m">âœ•</button>
+        </div>
+        <div id="ageFilterBar" class="age-filters" role="group" aria-label="Lá»c theo Ä‘á»™ tuá»•i"></div>
+      </div>
+
+      <!-- Danh sÃ¡ch 5 á»©ng dá»¥ng -->
+      <div id="appsGrid" class="apps-grid" aria-live="polite"></div>
+
+      <div id="emptyAppsState" class="empty-state" hidden>
+        <p>KhÃ´ng tÃ¬m tháº¥y á»©ng dá»¥ng phÃ¹ há»£p vá»›i bá»™ lá»c hiá»‡n táº¡i.</p>
+        <button id="resetFilterBtn" class="btn btn-primary" type="button">Hiá»‡n táº¥t cáº£ á»©ng dá»¥ng</button>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: QUáº¢N LÃ & PHá»¤ HUYNH ==================== -->
+    <section id="parentView" class="view-panel" hidden aria-labelledby="parentHeading">
+      <div class="parent-header">
+        <div>
+          <p class="hero-eyebrow">GÃ“C PHá»¤ HUYNH &amp; GIÃO VIÃŠN</p>
+          <h2 id="parentHeading">Quáº£n lÃ½ há»c táº­p &amp; thiáº¿t láº­p cho bÃ©</h2>
+          <p class="hero-sub">Tiáº¿n Ä‘á»™ cá»§a cáº£ 5 á»©ng dá»¥ng Ä‘Æ°á»£c tá»± Ä‘á»™ng Ä‘á»“ng bá»™ trá»±c tiáº¿p trÃªn thiáº¿t bá»‹ nÃ y, khÃ´ng gá»­i dá»¯ liá»‡u ra ngoÃ i.</p>
+        </div>
+        <button id="refreshProgressBtn" class="btn btn-soft" type="button">ðŸ”„ Cáº­p nháº­t tiáº¿n Ä‘á»™</button>
+      </div>
+
+      <div class="parent-grid">
+        <!-- Há»“ sÆ¡ bÃ© -->
+        <article class="panel-card">
+          <h3>ðŸ‘¶ Há»“ sÆ¡ cá»§a bÃ©</h3>
+          <div class="form-row">
+            <label for="childNameInput">TÃªn gá»i á»Ÿ nhÃ </label>
+            <input id="childNameInput" type="text" maxlength="40" placeholder="VÃ­ dá»¥: BÃ© BÃ´ng, BÃ© Bi..." />
+          </div>
+          <div class="form-row">
+            <label for="childAgeSelect">NhÃ³m tuá»•i Æ°u tiÃªn</label>
+            <select id="childAgeSelect">
+              <option value="all">Táº¥t cáº£ Ä‘á»™ tuá»•i</option>
+              <option value="0-3">0â€“3 tuá»•i (Máº§m non nhá»)</option>
+              <option value="3-5">3â€“5 tuá»•i (Máº«u giÃ¡o)</option>
+              <option value="6-8">6â€“8 tuá»•i (Tiá»ƒu há»c nhá»)</option>
+              <option value="8-11">8â€“11 tuá»•i (Tiá»ƒu há»c lá»›n)</option>
+            </select>
+          </div>
+          <button id="saveProfileBtn" class="btn btn-primary" type="button">LÆ°u há»“ sÆ¡</button>
+          <p id="profileSavedMsg" class="status-msg" role="status" aria-live="polite"></p>
+        </article>
+
+        <!-- Háº¹n giá» há»c / Nghá»‰ máº¯t -->
+        <article class="panel-card">
+          <h3>â±ï¸ Háº¹n giá» há»c &amp; nháº¯c nghá»‰ máº¯t</h3>
+          <p class="panel-desc">Äáº·t thá»i gian Ä‘á»ƒ á»©ng dá»¥ng nháº¯c bÃ© nghá»‰ ngÆ¡i, uá»‘ng nÆ°á»›c vÃ  báº£o vá»‡ máº¯t.</p>
+          <div class="timer-presets">
+            <button class="chip-btn" data-minutes="10" type="button">10 phÃºt</button>
+            <button class="chip-btn" data-minutes="15" type="button">15 phÃºt</button>
+            <button class="chip-btn" data-minutes="20" type="button">20 phÃºt</button>
+            <button class="chip-btn" data-minutes="30" type="button">30 phÃºt</button>
+          </div>
+          <div class="timer-display">
+            <strong id="parentTimerText">ChÆ°a báº­t</strong>
+            <div class="timer-actions">
+              <button id="timerToggleBtn" class="btn btn-soft" type="button" disabled>Táº¡m dá»«ng</button>
+              <button id="timerStopBtn" class="btn btn-danger-soft" type="button" disabled>Há»§y háº¹n giá»</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Quáº£n lÃ½ báº­t/táº¯t á»©ng dá»¥ng -->
+        <article class="panel-card">
+          <h3>ðŸŽ›ï¸ áº¨n / Hiá»‡n á»©ng dá»¥ng cho bÃ©</h3>
+          <p class="panel-desc">Táº¡m áº©n game giáº£i trÃ­ khi bÃ© cáº§n táº­p trung há»c bÃ i, báº­t láº¡i báº¥t cá»© lÃºc nÃ o.</p>
+          <div id="visibilityList" class="visibility-list"></div>
+        </article>
+
+        <!-- Sao lÆ°u & KhÃ´i phá»¥c -->
+        <article class="panel-card">
+          <h3>ðŸ’¾ Sao lÆ°u &amp; KhÃ´i phá»¥c tiáº¿n Ä‘á»™</h3>
+          <p class="panel-desc">Xuáº¥t toÃ n bá»™ tiáº¿n Ä‘á»™ cá»§a 5 á»©ng dá»¥ng ra 1 file JSON Ä‘á»ƒ lÆ°u trá»¯ hoáº·c chuyá»ƒn sang mÃ¡y khÃ¡c.</p>
+          <div class="backup-actions">
+            <button id="exportBackupBtn" class="btn btn-primary" type="button">â¬‡ï¸ Táº£i file sao lÆ°u (.json)</button>
+            <label class="btn btn-soft file-label">
+              â¬†ï¸ KhÃ´i phá»¥c tá»« file
+              <input id="importBackupInput" type="file" accept="application/json,.json" hidden />
+            </label>
+          </div>
+          <p id="backupStatusMsg" class="status-msg" role="status" aria-live="polite"></p>
+        </article>
+      </div>
+
+      <!-- Báº£ng tiáº¿n Ä‘á»™ chi tiáº¿t 5 app -->
+      <article class="panel-card full-width">
+        <div class="panel-head-row">
+          <h3>ðŸ“Š Tiáº¿n Ä‘á»™ chi tiáº¿t tá»«ng á»©ng dá»¥ng</h3>
+          <span id="lastSyncText" class="muted-note"></span>
+        </div>
+        <div id="progressTable" class="progress-table"></div>
+      </article>
+    </section>
+  </main>
+
+  <!-- ==================== TRÃŒNH CHáº Y NHÃšNG (EMBEDDED WORKSPACE) ==================== -->
+  <div id="workspaceOverlay" class="workspace-overlay" hidden role="dialog" aria-modal="true" aria-label="KhÃ´ng gian há»c táº­p">
+    <header class="workspace-bar">
+      <div class="ws-left">
+        <button id="wsBackBtn" class="ws-btn ws-back" type="button">â† Trang chá»§</button>
+        <span id="wsAppTitle" class="ws-title"></span>
+      </div>
+      <div id="wsSwitcher" class="ws-switcher" aria-label="Chuyá»ƒn nhanh á»©ng dá»¥ng"></div>
+      <div class="ws-right">
+        <span id="wsTimerBadge" class="ws-timer" hidden>â±ï¸ 15:00</span>
+        <button id="wsReloadBtn" class="ws-btn" type="button" title="Táº£i láº¡i á»©ng dá»¥ng">â†»</button>
+        <a id="wsOpenExternal" class="ws-btn" href="#" target="_blank" rel="noopener" title="Má»Ÿ á»Ÿ tab má»›i">â†—</a>
+      </div>
+    </header>
+    <iframe id="wsFrame" class="workspace-frame" title="á»¨ng dá»¥ng há»c táº­p" allow="autoplay; microphone"></iframe>
+  </div>
+
+  <!-- ==================== MÃ€N HÃŒNH NHáº®C NGHá»ˆ Máº®T ==================== -->
+  <div id="breakOverlay" class="break-overlay" hidden role="alertdialog" aria-modal="true" aria-labelledby="breakTitle">
+    <div class="break-card">
+      <div class="break-icon" aria-hidden="true">ðŸ‘€ðŸ’§ðŸŒ¿</div>
+      <h2 id="breakTitle">Äáº¿n giá» nghá»‰ máº¯t rá»“i bÃ© Æ¡i!</h2>
+      <p>BÃ© hÃ£y Ä‘á»©ng dáº­y vÆ°Æ¡n vai, uá»‘ng má»™t ngá»¥m nÆ°á»›c vÃ  nhÃ¬n ra xa 20 giÃ¢y Ä‘á»ƒ máº¯t tháº­t khá»e nhÃ©.</p>
+      <div class="break-actions">
+        <button id="breakCloseBtn" class="btn btn-primary" type="button">BÃ© Ä‘Ã£ nghá»‰ xong â€” Vá» trang chá»§</button>
+        <button id="breakExtendBtn" class="btn btn-soft" type="button">Cho thÃªm 10 phÃºt ná»¯a</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="./src/app.js?v=10"></script>
+</body>
+</html>
+

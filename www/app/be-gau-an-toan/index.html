@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#fff8e9" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; media-src 'self' blob:; font-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none';" />
+  <meta name="referrer" content="no-referrer" />
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="preload" href="./styles.css" as="style" />
+  <link rel="stylesheet" href="./styles.css" />
+  <title>Bé Gấu An Toàn — Giáo dục an toàn</title>
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#cover" aria-label="Bé Gấu An Toàn, về trang bìa">
+        <span class="brand-mark" aria-hidden="true">🐻</span>
+        <span><strong>Bé Gấu</strong><small>AN TOÀN</small></span>
+      </a>
+      <div class="topbar-tools">
+        <button id="soundToggle" class="sound-toggle" type="button" aria-pressed="true" aria-label="Bật âm thanh đọc to">
+          <span class="sound-icon" aria-hidden="true">🔊</span><span id="soundToggleLabel" class="sound-label">Âm thanh: bật</span>
+        </button>
+        <p id="audioStatus" class="audio-status" role="status" aria-live="polite" aria-atomic="true">Sẵn sàng nghe.</p>
+        <div class="safety-badge"><span aria-hidden="true">🤝</span> Có người lớn cùng chơi nhé!</div>
+      </div>
+    </header>
+
+    <section id="coverPanel" class="welcome-panel" aria-labelledby="coverTitle">
+      <div class="welcome-copy">
+        <p class="eyebrow">AN TOÀN SINH HOẠT · MẦM NON · TIỂU HỌC</p>
+        <h1 id="coverTitle" tabindex="-1">Cùng Bé Gấu<br /><span>học an toàn<br />mỗi ngày!</span></h1>
+        <p id="coverIntro" class="welcome-text">Có lộ trình mầm non (3–6) và tiểu học. Chọn module, chọn bài, xử lý 5 tình huống mỗi bài. Bé Gấu luôn đi cùng người lớn.</p>
+        <ul class="cover-facts" aria-label="Tóm tắt khóa học">
+          <li><strong id="coverFactsModules">12</strong><span>module</span></li>
+          <li><strong id="coverFactsLessons">100</strong><span>bài học</span></li>
+          <li><strong id="coverFactsSituations">500</strong><span>tình huống</span></li>
+        </ul>
+        <div class="cover-howto">
+          <strong>Cách chơi (3 bước)</strong>
+          <ol>
+            <li><strong>Chọn chủ đề</strong> — nước, điện, bếp, ra phố…</li>
+            <li><strong>Chọn bài</strong> — mỗi bài có 5 câu.</li>
+            <li><strong>Chạm đáp án</strong> để nghe, rồi bấm <strong>Chọn đáp án</strong>.</li>
+          </ol>
+        </div>
+        <p class="cover-safety"><span aria-hidden="true">🔊</span> Bé có thể bấm loa để nghe lại.</p>
+                <p class="cover-safety"><span aria-hidden="true">⚠️</span> Prototype bổ trợ — <strong>chưa</strong> được chuyên gia/giáo viên duyệt; không thay giám sát thật; không thu dữ liệu cá nhân. Nên có phụ huynh/người lớn cùng ngồi khi bé học.</p>
+        <div class="welcome-actions">
+          <button id="continueLessonButton" class="button button-primary" type="button" hidden>Tiếp tục bài gần nhất</button>
+          <button id="startCourseButton" class="button button-quiet" type="button">Bắt đầu học <span aria-hidden="true">→</span></button>
+          <button id="resetProgressButton" class="button button-quiet" type="button" hidden>Xóa tiến độ</button>
+        </div>
+        <p id="continueLessonNote" class="adult-note" aria-live="polite" hidden></p>
+      </div>
+      <div class="welcome-illustration" aria-hidden="true">
+        <div class="sun"></div><div class="cloud cloud-one"></div><div class="cloud cloud-two"></div>
+        <div class="house house-back"><i></i></div><div class="house house-front"><i></i></div>
+        <div class="bush bush-one"></div><div class="bush bush-two"></div>
+        <div class="path-ribbon"></div>
+        <div class="bear-figure mom-bear"><span class="bear-ear left"></span><span class="bear-ear right"></span><span class="bear-face">● ●</span><span class="bear-body"></span><span class="bear-leg left"></span><span class="bear-leg right"></span><span class="bear-arm reach-right"></span></div>
+        <div class="bear-figure kid-bear"><span class="bear-ear left"></span><span class="bear-ear right"></span><span class="bear-face">● ●</span><span class="bear-body"></span><span class="bear-leg left"></span><span class="bear-leg right"></span><span class="bear-arm reach-left"></span><span class="school-bag">★</span></div>
+        <div class="flower flower-a">✿</div><div class="flower flower-b">✿</div><div class="sparkle sparkle-a">✦</div><div class="sparkle sparkle-b">✦</div>
+      </div>
+    </section>
+
+    <section id="modulePanel" class="hub-panel" hidden aria-labelledby="hubTitle">
+      <button id="backToCoverButton" class="button button-quiet back-button" type="button">← Bìa khóa học</button>
+      <div class="hub-heading">
+        <div>
+          <p class="eyebrow" id="hubEyebrow">LỘ TRÌNH MẦM NON · ƯU TIÊN 3–6 TUỔI</p>
+          <h1 id="hubTitle" tabindex="-1">Chọn module</h1>
+          <p class="hub-intro">Chọn lộ trình phù hợp độ tuổi. Mỗi bài có 5 tình huống chọn đáp án an toàn.</p>
+          <div class="track-switch" role="group" aria-label="Chọn lộ trình">
+            <button type="button" class="track-btn is-active" data-track-btn="mam-non" aria-pressed="true">Mầm non 3–6</button>
+            <button type="button" class="track-btn" data-track-btn="tieu-hoc" aria-pressed="false">Tiểu học 1–5</button>
+            <button type="button" class="track-btn" data-track-btn="all" aria-pressed="false">Tất cả</button>
+          </div>
+        </div>
+        <div class="series-score" aria-live="polite"><strong id="curriculumProgress">0 / 75</strong><span>bài đã học</span></div>
+      </div>
+      <div class="series-progress-track" aria-hidden="true"><span id="curriculumProgressFill"></span></div>
+      <div id="moduleGrid" class="grade-grid" aria-label="Chọn một module an toàn"></div>
+    </section>
+
+    <section id="lessonPanel" class="hub-panel lesson-panel" hidden aria-labelledby="lessonPageTitle">
+      <button id="backToModules" class="button button-quiet back-button" type="button">← Danh sách module</button>
+      <div class="hub-heading lesson-heading">
+        <div>
+          <p class="eyebrow" id="lessonPageEyebrow">MODULE · BÀI HỌC</p>
+          <h1 id="lessonPageTitle" tabindex="-1">Chọn bài</h1>
+          <p id="lessonPageDescription" class="hub-intro"></p>
+        </div>
+        <div class="series-score" aria-live="polite"><strong id="gradeLessonProgress">0 / 5</strong><span>bài đã học</span></div>
+      </div>
+      <div id="lessonGrid" class="lesson-grid" aria-label="Các bài học của module"></div>
+    </section>
+
+    <section id="gamePanel" class="game-panel" hidden aria-labelledby="sceneTitle">
+      <div class="journey-bar">
+        <div class="journey-label"><span class="journey-dot"></span><span id="activityLabel">HÀNH TRÌNH CỦA BÉ GẤU</span></div>
+        <div class="journey-progress"><span id="sceneProgress">1 / 5</span><span class="stars" id="stars" aria-label="0 trên 5 sao">☆ ☆ ☆ ☆ ☆</span><button id="exitActivityButton" class="exit-button" type="button" aria-label="Quay lại danh sách bài">← Danh sách bài</button></div>
+      </div>
+      <div class="progress-track"><div id="progressFill" class="progress-fill"></div></div>
+
+      <div class="scene-heading">
+        <div><p class="eyebrow" id="sceneKicker">TÌNH HUỐNG 1</p><h1 id="sceneTitle" tabindex="-1">An toàn</h1></div>
+        <span class="together-pill"><span aria-hidden="true">🤝</span> Cùng người lớn</span>
+      </div>
+
+      <div class="scene-card">
+        <div class="scene-art-wrap">
+          <img id="sceneArtImage" class="scene-art-image" alt="" hidden loading="lazy" decoding="async" fetchpriority="low" />
+          <canvas id="sceneArt" width="960" height="380" role="img" aria-label="Bé Gấu cùng người lớn" hidden></canvas>
+          <div id="artStatus" class="art-status" role="status" aria-live="polite" aria-atomic="true" hidden>Đang tải hình…</div>
+          <span class="scene-stamp" id="sceneStamp">BÉ GẤU AN TOÀN</span>
+        </div>
+        <div class="scene-question">
+          <span class="question-mark" aria-hidden="true">?</span>
+          <div>
+            <p id="hazardLabel" class="hazard-label">NGUY CƠ</p>
+            <p id="scenePrompt">Bé Gấu nên làm gì?</p>
+          </div>
+          <button id="speakSceneButton" class="speak-button speak-button-lg" type="button" aria-label="Nghe lại câu hỏi" title="Nghe lại câu hỏi">
+            <span aria-hidden="true">🔊</span>
+            <span class="speak-button-label">Nghe lại</span>
+          </button>
+        </div>
+        <p id="lessonObjective" class="lesson-objective"></p>
+        <div class="choice-grid" id="choiceGrid" role="radiogroup" aria-label="Chọn 1 đáp án cho Bé Gấu" aria-describedby="feedback"></div>
+        <p id="verdict" class="verdict" role="status" aria-live="polite" aria-atomic="true" hidden></p>
+        <div id="feedback" class="feedback" role="status" aria-live="polite" aria-atomic="true">Chạm 1 đáp án để nghe.</div>
+        <div class="scene-actions" id="sceneActions">
+          <button id="confirmChoiceButton" class="button button-primary" type="button" disabled aria-disabled="true">
+            Chọn đáp án <span aria-hidden="true">✓</span>
+          </button>
+          <button id="nextSceneButton" class="button button-primary" type="button" hidden>
+            Câu tiếp theo <span aria-hidden="true">→</span>
+          </button>
+        </div>
+      </div>
+      <p class="gentle-reminder"><span aria-hidden="true">🌼</span> Chơi cùng người lớn nhé. Không thu tên hay dữ liệu riêng.</p>
+    </section>
+
+    <section id="finishPanel" class="finish-panel" hidden aria-labelledby="finishTitle">
+      <div class="finish-art" aria-hidden="true"><span>🌟</span><span>🐻</span><span>🏠</span></div>
+      <p class="eyebrow" id="finishEyebrow">MỘT BÀI ĐÃ XONG</p>
+      <h1 id="finishTitle">Hoàn thành!</h1>
+            <p class="finish-copy" id="finishCopy">Cảm ơn bé đã giúp Bác Gấu.</p>
+      <p id="finishSummary" class="adult-note" aria-live="polite" hidden></p>
+      <div class="finish-stars" id="finishStars" aria-label="Năm ngôi sao">★ ★ ★ ★ ★</div>
+      <aside class="class-reflection"><span aria-hidden="true">💬</span><div><strong>Cùng trò chuyện</strong><p id="classPrompt"></p></div></aside>
+      <aside class="class-reflection parent-note-block" id="parentNoteBlock" hidden>
+        <span aria-hidden="true">👪</span>
+        <div><strong>Dành cho phụ huynh</strong><p id="parentNote"></p></div>
+      </aside>
+      <div class="finish-actions">
+        <button id="returnHubButton" class="button button-primary" type="button">Về danh sách bài <span aria-hidden="true">→</span></button>
+        <button id="restartButton" class="button button-quiet" type="button">Học lại bài này <span aria-hidden="true">↻</span></button>
+      </div>
+      <p class="adult-note" id="finishSafetyNote">Ngoài đời, luôn cùng người lớn.</p>
+    </section>
+  </main>
+  <footer class="footer-note"><span>🐻</span> Bé Gấu An Toàn · thử nghiệm · chưa phê duyệt chuyên gia<span class="footer-divider">·</span>không thu dữ liệu</footer>
+  <script type="module" src="./src/ui.mjs?v=mam-non-track-1"></script>
+  <script>
+    // ??ng k? SW an to?n: ch? khi h? tr?, kh?ng ch?n UI, b? qua l?i (file://, private mode...)
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js', { scope: './' }).catch(() => {});
+      });
+    }
+  </script>
+</body>
+</html>

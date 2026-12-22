@@ -1,0 +1,15 @@
+{
+  "id": "./",
+  "name": "Âm Nhạc, Đồng Dao & Vận Động",
+  "short_name": "Nhạc & Vận Động",
+  "description": "Đàn cầu vồng, 12 bài đồng dao Việt Nam VieNeu-TTS và 8 bài tập thể dục buổi sáng cho bé mầm non.",
+  "lang": "vi",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#fff5f8",
+  "theme_color": "#ec4899",
+  "icons": [
+    { "src": "./icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}

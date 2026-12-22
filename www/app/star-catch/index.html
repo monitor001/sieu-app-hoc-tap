@@ -1,0 +1,421 @@
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self'; font-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self'" />
+  <meta name="referrer" content="no-referrer" />
+  <meta name="theme-color" content="#24124a" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" href="./icon.svg" type="image/svg+xml" />
+  <title>Game Box - Vui Nh?n</title><!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Game Box - Vui Nh?n</title>
+  <style>
+    :root{--bg1:#0f1028;--bg2:#24124a;--card:#ffffff12;--card2:#ffffff1f;--text:#f7f7ff;--muted:#cfd2ff;--accent:#ffd76a;--accent2:#7df9ff;--ok:#8dffbf}
+    *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+    body{margin:0;min-height:100dvh;color:var(--text);font-family:"Segoe UI",system-ui,-apple-system,sans-serif;background:radial-gradient(1200px 600px at 10% -10%,#5a3fd6 0%,transparent 60%),radial-gradient(900px 500px at 90% 10%,#1e8db3 0%,transparent 55%),linear-gradient(180deg,var(--bg2),var(--bg1));overflow-x:hidden}
+    .stars{position:fixed;inset:0;pointer-events:none;background-image:radial-gradient(2px 2px at 20px 30px,#fff8,transparent),radial-gradient(1.5px 1.5px at 120px 80px,#fff9,transparent),radial-gradient(2px 2px at 220px 160px,#fff7,transparent),radial-gradient(1.5px 1.5px at 320px 40px,#fffc,transparent);background-size:360px 220px;opacity:.7}
+    .wrap{max-width:980px;margin:0 auto;padding:24px 16px 40px;position:relative}
+    .hero{padding:26px 20px;border-radius:28px;background:linear-gradient(135deg,#ffffff14,#ffffff08);border:1px solid #ffffff24;box-shadow:0 20px 60px #0005;backdrop-filter:blur(8px);text-align:center;margin-bottom:18px}
+    .badge{display:inline-block;padding:7px 12px;border-radius:999px;background:#7df9ff1f;border:1px solid #7df9ff55;color:#bffcff;font-size:13px;font-weight:700;letter-spacing:.3px;margin-bottom:10px}
+    h1{margin:0;font-size:clamp(34px,7vw,56px);line-height:1.05;color:#fff6c9;text-shadow:0 6px 30px #ffd76a40}
+    .sub{margin:12px auto 0;max-width:700px;color:var(--muted);font-size:16px;line-height:1.7}
+    .toolbar{display:flex;flex-direction:column;gap:12px;margin:0 0 18px;padding:14px;border-radius:20px;background:#ffffff10;border:1px solid #ffffff20;backdrop-filter:blur(6px)}
+    .searchRow{display:flex;align-items:center;gap:8px;position:relative}
+    .searchLabel{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+    .searchInput{width:100%;min-height:48px;padding:12px 48px 12px 16px;border-radius:14px;border:1px solid #ffffff2a;background:#120d2ecc;color:var(--text);font:inherit;font-size:16px;outline:none;transition:border-color .15s ease,box-shadow .15s ease}
+    .searchInput::placeholder{color:#b6b9e6}
+    .searchInput:hover{border-color:#ffffff55}
+    .searchInput:focus{border-color:var(--accent);box-shadow:0 0 0 3px #ffd76a35}
+    .searchInput:focus-visible{outline:3px solid var(--accent2);outline-offset:2px}
+    .clearBtn{position:absolute;right:4px;border:none;background:#ffffff1f;color:#fff;min-width:44px;min-height:44px;width:44px;height:44px;border-radius:10px;font-size:20px;font-weight:800;cursor:pointer;display:none;align-items:center;justify-content:center;line-height:1}
+    .clearBtn.show{display:inline-flex}
+    .clearBtn:hover{background:#ffffff35}
+    .clearBtn:focus-visible{outline:3px solid var(--accent2);outline-offset:2px}
+    .filterBar{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap}
+    .filterLabel{font-size:13px;color:#dbe0ff;font-weight:700;margin:2px 0 6px}
+    .filters{display:flex;gap:8px;flex-wrap:wrap}
+    .filterBtn{border:1px solid #ffffff28;background:#ffffff12;color:#e6e8ff;padding:10px 14px;min-height:44px;border-radius:999px;font:inherit;font-size:14px;font-weight:700;cursor:pointer;transition:transform .12s ease,background .15s ease,border-color .15s ease,color .15s ease;touch-action:manipulation}
+    .filterBtn:hover{background:#ffffff22;border-color:#ffffff48}
+    .filterBtn.active{background:linear-gradient(180deg,#ffe28a,#ffbf47);color:#2a1900;border-color:#ffe7a3;box-shadow:0 6px 16px #ffbf4738}
+    .filterBtn:focus-visible{outline:3px solid var(--accent2);outline-offset:2px}
+    .countInfo{font-size:13px;color:#cfd2ff;font-weight:700;white-space:nowrap;padding-top:10px;min-height:24px}
+    .groupSection.hidden{display:none}
+    .sectionTitle{margin:22px 4px 10px;font-size:18px;color:#ffe9a6;font-weight:800;letter-spacing:.2px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+    .sectionCount{font-size:12px;color:#d6d9ff;background:#ffffff14;border:1px solid #ffffff22;padding:5px 10px;border-radius:999px;font-weight:700}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:12px}
+    .card{display:flex;flex-direction:column;text-decoration:none;color:inherit;background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid #ffffff22;border-radius:22px;padding:20px;min-height:230px;box-shadow:0 10px 28px #00000035;transition:transform .15s ease,box-shadow .15s ease,border-color .15s ease;position:relative;overflow:hidden}
+    .card.hidden{display:none}
+    .card:hover{transform:translateY(-4px);box-shadow:0 18px 40px #00000050;border-color:#ffffff45}
+    .card:active{transform:translateY(-1px)}
+    .card:focus-visible{outline:3px solid var(--accent);outline-offset:4px;border-color:var(--accent);transform:translateY(-3px);box-shadow:0 18px 40px #00000055}
+    .icon{width:64px;height:64px;border-radius:18px;display:grid;place-items:center;font-size:34px;background:linear-gradient(180deg,#fff3,#fff1);border:1px solid #fff3;margin-bottom:14px;box-shadow:inset 0 1px 0 #fff6}
+    .name{font-size:21px;font-weight:800;margin:0 0 8px;line-height:1.25}
+    .desc{margin:0;color:#dfe2ff;font-size:14px;line-height:1.7;flex:1}
+    .progress{margin-top:12px;font-size:12px;color:#cfe7ff;display:flex;align-items:center;gap:6px;min-height:20px}
+    .progress .dot{width:8px;height:8px;border-radius:50%;background:#8aa0d8;flex:0 0 auto}
+    .progress.played{color:#caffe3}
+    .progress.played .dot{background:var(--ok);box-shadow:0 0 0 3px #8dffbf22}
+    .meta{margin-top:14px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+    .tag{font-size:12px;color:#ffe7a3;background:#ffd76a1a;border:1px solid #ffd76a40;padding:6px 10px;border-radius:999px;font-weight:700}
+    .tag.edu{color:#bfffd0;background:#7dffb61a;border-color:#7dffb640}
+    .tag.primary{color:#bfeaff;background:#7df9ff1a;border-color:#7df9ff45}
+    .play{font-weight:800;color:#1a1a1a;background:linear-gradient(180deg,#ffe28a,#ffbf47);padding:10px 16px;min-height:44px;min-width:72px;display:inline-flex;align-items:center;justify-content:center;border-radius:12px;font-size:14px;box-shadow:0 6px 16px #ffbf4740}
+    .emptyState{display:none;text-align:center;padding:28px 18px;margin-top:14px;border-radius:20px;background:#ffffff10;border:1px dashed #ffffff35;color:#e8ebff}
+    .emptyState.show{display:block}
+    .emptyState .emptyIcon{font-size:40px;line-height:1;margin-bottom:10px}
+    .emptyState h2{margin:0 0 8px;font-size:20px;color:#fff3bf}
+    .emptyState p{margin:0 0 14px;font-size:15px;line-height:1.7;color:#dfe3ff}
+    .resetFilterBtn{border:none;background:linear-gradient(180deg,#ffe28a,#ffbf47);color:#2a1900;font:inherit;font-size:15px;font-weight:800;padding:12px 18px;min-height:48px;border-radius:12px;cursor:pointer}
+    .resetFilterBtn:hover{filter:brightness(1.03)}
+    .resetFilterBtn:focus-visible{outline:3px solid var(--accent2);outline-offset:3px}
+    .footer{margin-top:24px;text-align:center;color:#bfc3ef;font-size:13px;line-height:1.7}
+    .glow{position:absolute;right:-30px;top:-30px;width:120px;height:120px;border-radius:50%;background:radial-gradient(circle,#fff6,transparent 65%);filter:blur(2px);pointer-events:none}
+    .progressPanel{margin-top:14px;padding:12px 14px;border-radius:16px;background:#0d0a24c9;border:1px solid #ffffff1f;text-align:left}
+    .progressTop{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+    .progressTitle{font-size:13px;font-weight:800;color:#ffe9a6;letter-spacing:.2px}
+    .progressMeta{font-size:12px;color:#d6d9ff;font-weight:700}
+    .progressBar{height:10px;border-radius:999px;background:#ffffff14;overflow:hidden;border:1px solid #ffffff18}
+    .progressFill{height:100%;width:0%;border-radius:999px;background:linear-gradient(90deg,#7df9ff,#7dffb6);box-shadow:0 0 12px #7df9ff55;transition:width .25s ease}
+    .progressStats{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px;font-size:12px;color:#dfe2ff}
+    .progressStats span{background:#ffffff10;border:1px solid #ffffff1f;padding:4px 8px;border-radius:999px}
+    .card.is-last-played{border-color:#7df9ff88;box-shadow:0 0 0 2px #7df9ff33,0 14px 34px #00000045}
+
+    .age-legend{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+    .age-pill{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:999px;font-size:13px;font-weight:800;border:1px solid #ffffff2a;background:#ffffff12;color:#f3f4ff}
+    .age-pill-fun{background:#ffd76a1a;border-color:#ffd76a55;color:#ffe9a6}
+    .age-pill-kids{background:#7dffb61a;border-color:#7dffb655;color:#c9ffe0}
+    .age-pill-primary{background:#7df9ff1a;border-color:#7df9ff55;color:#c9faff}
+    .suggest{margin:0 0 18px;padding:16px;border-radius:20px;background:linear-gradient(135deg,#ffffff14,#ffffff08);border:1px solid #ffffff24;backdrop-filter:blur(6px)}
+    .suggest h2{margin:0 0 6px;font-size:20px;color:#ffe9a6}
+    .suggest .lead{margin:0 0 12px;color:#dfe2ff;font-size:14px;line-height:1.6}
+    .suggest-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+    .suggest-card{background:#ffffff10;border:1px solid #ffffff20;border-radius:16px;padding:14px}
+    .suggest-card h3{margin:0 0 8px;font-size:15px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+    .suggest-card p{margin:0;color:#dfe2ff;font-size:13px;line-height:1.65}
+    .suggest-card .chips{margin-top:10px;display:flex;gap:6px;flex-wrap:wrap}
+    .chip{font-size:11px;padding:4px 8px;border-radius:999px;background:#ffffff14;border:1px solid #ffffff22;color:#eef0ff;font-weight:700}
+    .chip.hot{background:#ffd76a22;border-color:#ffd76a55;color:#ffe9a6}
+    .age-badge{position:absolute;top:14px;right:14px;font-size:11px;font-weight:800;padding:5px 9px;border-radius:999px;border:1px solid #ffffff2a;background:#120d2ecc;color:#f3f4ff;backdrop-filter:blur(4px);z-index:2}
+    .age-badge.fun{color:#ffe9a6;border-color:#ffd76a55;background:#3a2a00cc}
+    .age-badge.kids{color:#c9ffe0;border-color:#7dffb655;background:#063a22cc}
+    .age-badge.primary{color:#c9faff;border-color:#7df9ff55;background:#06323acc}
+    @media (max-width:520px){
+      .wrap{padding:16px 12px 32px}
+      .hero{padding:20px 14px}
+      .sub{font-size:15px}
+      .toolbar{padding:12px}
+      .filterBtn{padding:10px 12px;font-size:13px}
+      .grid{grid-template-columns:1fr;gap:12px}
+      .card{min-height:0;padding:16px}
+      .countInfo{padding-top:2px}
+    }
+    @media (prefers-reduced-motion: reduce){
+      *,*::before,*::after{animation-duration:0.01ms !important;animation-iteration-count:1 !important;transition-duration:0.01ms !important;scroll-behavior:auto !important}
+      .card:hover,.card:active,.card:focus-visible{transform:none}
+    }
+  </style>
+</head>
+<body>
+  <div class="stars" aria-hidden="true"></div>
+  <div class="wrap">
+    <header class="hero">
+      <div class="badge">GAME BOX MINI ? 22 TR? CH?I</div>
+      <h1>G?c Game Vui</h1>
+      <p class="sub">Ch?n m?t tr? ch?i ?? gi?i tr? v? h?c t?p nh? nh?ng. T?t c? ch?y tr?c ti?p tr?n tr?nh duy?t, ch?i t?t tr?n c? ?i?n tho?i v? m?y t?nh.</p>
+      <div class="age-legend" aria-label="Nh?n ?? tu?i">
+        <span class="age-pill age-pill-fun">?? Vui nh?n ? 4+</span>
+        <span class="age-pill age-pill-kids">?? B? 3?5 tu?i</span>
+        <span class="age-pill age-pill-primary">?? Ti?u h?c 5?8 tu?i</span>
+      </div>
+      <div class="progressPanel" id="progressPanel" aria-live="polite">
+        <div class="progressTop">
+          <div class="progressTitle">Ti?n ?? c?a b?</div>
+          <div class="progressMeta" id="progressMeta">0/22 tr?</div>
+        </div>
+        <div class="progressBar" aria-hidden="true"><div class="progressFill" id="progressFill"></div></div>
+        <div class="progressStats">
+          <span id="progressDone">?? ch?i: 0/22</span>
+          <span id="progressStars">Sao: 0 ?</span>
+          <span id="progressLast">G?n nh?t: ch?a c?</span>
+        </div>
+      </div>
+
+    </header>
+
+    <section class="toolbar" aria-labelledby="tools-title">
+      <h2 id="tools-title" class="searchLabel">C?ng c? t?m ki?m v? l?c tr? ch?i</h2>
+      <div class="searchRow">
+        <label class="searchLabel" for="searchInput">T?m ki?m tr? ch?i</label>
+        <input class="searchInput" id="searchInput" name="search" type="search" inputmode="search" placeholder="T?m nhanh tr? ch?i... (v? d?: b?t sao, m?u s?c, 2048, ??ng h?)" aria-label="Tìm kiếm trò chơi theo t?n ho?c m? t?" autocomplete="off" spellcheck="false" />
+        <button class="clearBtn" id="clearSearch" type="button" aria-label="X?a t? kh?a t?m ki?m" title="X?a t?m ki?m"><span aria-hidden="true">?</span></button>
+      </div>
+      <div class="filterBar">
+        <div>
+          <div class="filterLabel" id="filter-label">L?c theo nh?m</div>
+          <div class="filters" role="group" aria-labelledby="filter-label">
+            <button class="filterBtn active" type="button" data-filter="all" aria-pressed="true">T?t c? (<span data-count="all">22</span>)</button>
+            <button class="filterBtn" type="button" data-filter="fun" aria-pressed="false">?? Vui nh?n (<span data-count="fun">8</span>)</button>
+            <button class="filterBtn" type="button" data-filter="kids" aria-pressed="false">?? 3?5 tu?i (<span data-count="kids">11</span>)</button>
+            <button class="filterBtn" type="button" data-filter="primary" aria-pressed="false">?? 5?8 tu?i (<span data-count="primary">3</span>)</button>
+          </div>
+        </div>
+        <div class="countInfo" id="countInfo" role="status" aria-live="polite" aria-atomic="true">?ang hi?n 22 / 22 tr? ch?i</div>
+      </div>
+    </section>
+
+
+    <section class="suggest" aria-label="G?i ? cho b? theo ?? tu?i">
+      <h2>?? G?i ? cho b?</h2>
+      <p class="lead">M?i b? kh?c nhau, ??y ch? l? g?i ? ?? ph? huynh ch?n nhanh tr? ph? h?p. N?n ng?i c?ng b? 5?10 ph?t ??u, ch?i 10?15 ph?t r?i ngh? m?t.</p>
+      <div class="suggest-grid">
+        <div class="suggest-card">
+          <h3><span class="age-pill age-pill-kids">?? 3?5 tu?i</span></h3>
+          <p>B?t ??u v?i tr? nh?n bi?t ??n gi?n: m?u, h?nh, ??m, con v?t. ?u ti?n thao t?c ch?m/ch?n 1 b??c, h?nh to, ph?n h?i r?.</p>
+          <div class="chips">
+            <span class="chip hot">B? Ch?n M?u</span>
+            <span class="chip">??m V?t Vui</span>
+            <span class="chip">H?nh D?ng Vui</span>
+            <span class="chip">B? ?o?n Con V?t</span>
+          </div>
+        </div>
+        <div class="suggest-card">
+          <h3><span class="age-pill age-pill-primary">?? 5?8 tu?i</span></h3>
+          <p>T?ng d?n th? th?ch: gh?p ch?, ph?p t?nh, xem gi?, nh? h?nh. Ph? h?p b? ?ang l?m quen ch? s?, ch? c?i v? t? duy logic.</p>
+          <div class="chips">
+            <span class="chip hot">Gh?p Ch? Vui</span>
+            <span class="chip">Ph?p T?nh Nhanh</span>
+            <span class="chip">Gi? N?o R?i?</span>
+            <span class="chip">L?t H?nh K? ?c</span>
+          </div>
+        </div>
+        <div class="suggest-card">
+          <h3><span class="age-pill age-pill-fun">?? Vui nh?n ? 4+</span></h3>
+          <p>Nh?m ph?n x?/gi?i tr?: n?, nh?y, b?n, ch?m, x?p s?. H?p khi b? mu?n "x? h?i"; ph? huynh n?n ??t gi?i h?n th?i gian.</p>
+          <div class="chips">
+            <span class="chip hot">B?t Sao</span>
+            <span class="chip">N? Xe</span>
+            <span class="chip">??p Chu?t</span>
+            <span class="chip">X?p S? 2048</span>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="groupSection" data-group="fun" aria-labelledby="sec-fun">
+      <div class="sectionTitle"><span id="sec-fun">?? Game vui nh?n <small style="font-weight:700;color:#d6d9ff">(4+ ? ph?n x?, gi?i tr?)</small></span><span class="sectionCount" data-sec-count="fun">8 tr? ch?i</span></div>
+      <div class="grid">
+        <a class="card" data-group="fun" data-game="bat-sao" data-best-key="star-catch-best-v1" data-best-label="K? l?c" href="./bat-sao/"><div class="glow"></div><span class="age-badge fun">4+</span><div class="icon" aria-hidden="true">?</div><h2 class="name">B?t Sao</h2><p class="desc">Di chuy?n gi? ?? h?ng sao r?i, n? bom v? l?p k? l?c ?i?m cao.</p><div class="progress" data-progress><span class="dot" aria-hidden="true"></span><span class="progress-text">Ch?a ch?i</span></div><div class="meta"><span class="tag">Ph?n x?</span><span class="play">Ch?i</span></div></a>
+        <a class="card" data-group="fun" data-game="lat-hinh" data-best-key="memory-best-moves-v1" data-best-label="K? l?c" data-best-suffix=" l??t" data-lower-better="1" href="./lat-hinh/"><div class="glow"></div><span class="age-badge fun">4+</span><div class="icon" aria-hidden="true">??</div><h2 class="name">L?t H?nh K? ?c</h2><p class="desc">L?t th? v? t?m c?c c?p gi?ng nhau. C?ng ?t l??t c?ng gi?i.</p><div class="progress" data-progress><span class="dot" aria-hidden="true"></span><span class="progress-text">Ch?a ch?i</span></div><div class="meta"><span class="tag">Tr? nh?</span><span class="play">Ch?i</span></div></a>
+        <a class="card" data-group="fun" data-game="nhay-nhay" data-best-key="jump-best-v1" data-best-label="K? l?c" href="./nhay-nhay/"><div class="glow"></div><span class="age-badge fun">4+</span><div class="icon" aria-hidden="true">??</div><h2 class="name">Nh?y Nh?y</h2><p class="desc">Nh?n ?? nh?y qua ch??ng ng?i v?t. ??n gi?n nh?ng g?y nghi?n.</p><div class="progress" data-progress><span class="dot" aria-hidden="true"></span><span class="progress-text">Ch?a ch?i</span></div><div class="meta"><span class="tag">Nhanh tay</span><span class="play">Ch?i</span></div></a>
+        <a class="card" data-group="fun" data-game="chem-hoa-qua" data-best-key="fruit-best-v1" data-best-label="K? l?c" href="./chem-hoa-qua/"><div class="glow"></div><span class="age-badge fun">4+</span><div class="icon" aria-hidden="true">??</div><h2 class="name">Ch?m Hoa Qu?</h2><p class="desc">Vu?t ?? ch?m hoa qu? bay l?n, n? bom v? gi? combo ?i?m cao.</p><div class="progress" data-progress><span class="dot" aria-hidden="true"></span><span class="progress-text">Ch?a ch?i</span></div><div class="meta"><span class="tag">Ch?m nhanh</span><span class="play">Ch?i</span></div></a>
+        <a class="card" data-group="fun" data-game="bao-ve-dai-ngan-ha" data-best-key="galaxy-best-v2" data-best-label="K? l?c" href="./bao-ve-dai-ngan-ha/"><div class="glow"></div><span class="age-badge fun">4+</span><div class="icon" aria-hidden="true">??</div><h2 class="name">B?o V? D?i Ng?n H?</h2><p class="desc">L?i phi thuy?n b?n ??ch, nh?t n?ng c?p v? kh? v? b?o v? d?i ng?n h?.</p><div class="progress" data-progress><span class="dot" aria-hidden="true"></span><span class="progress-text">Ch?a ch?i</span></div><div class="meta"><span class="tag">B?n s?ng</span><span class="play">Ch?i</span></div></a>
+        <a class="card" data-group="fun" data-game="ne-xe" data-best-key="car-best-v1" data-best-label="K? l?c" href="./ne-xe/"><div class="glow"></div><span class="age-badge fun">4+</span><div class="icon" aria-hidden="true">??</div><h2 class="name">N? Xe</h2><p class="desc">L?i xe n? ch??ng ng?i v? thu xu tr?n ???ng cao t?c.</p><div class="progress" data-progress><span class="dot" aria-hidden="true"></span><span class="progress-text">Ch?a ch?i</span></div><div class="meta"><span class="tag">T?c ??</span><span class="play">Ch?i</span></div></a>
+        <a class="card" data-group="fun" data-game="dap-chuot" data-best-key="whack-best-v1" data-best-label="K? l?c" href="./dap-chuot/"><div class="glow"></div><span class="age-badge fun">4+</span><div class="icon" aria-hidden="true">??</div><h2 class="name">??p Chu?t</h2><p class="desc">??p nhanh chu?t chui l?n ?? ghi ?i?m, c? thanh ch?nh t?c ??.</p><div class="progress" data-progress><span class="dot" aria-hidden="true"></span><span class="progress-text">Ch?a ch?i</span></div><div class="meta"><span class="tag">Nhanh tay</span><span class="play">Ch?i</span></div></a>
+        <a class="card" data-group="fun" data-game="xep-so-2048" data-best-key="2048-best-v1" data-best-label="K? l?c" href="./xep-so-2048/"><div class="glow"></div><span class="age-badge fun">4+</span><div class="icon" aria-hidden="true">??</div><h2 class="name">X?p S? 2048</h2><p class="desc">Vu?t gh?p c?c ? s? gi?ng nhau ?? t?o 2048.</p><div class="progress" data-progress><span class="dot" aria-hidden="true"></span><span class="progress-text">Ch?a ch?i</span></div><div class="meta"><span class="tag">Gi?i ??</span><span class="play">Ch?i</span></div></a>
+      </div>
+    </section>
+
+    <section class="groupSection" data-group="kids" aria-labelledby="sec-kids">
+      <div class="sectionTitle"><span id="sec-kids">?? H?c m? ch?i <small style="font-weight:700;color:#d6d9ff">(3?5 tu?i ? nh?n bi?t, l?m quen)</small></span><span class="sectionCount" data-sec-count="kids">11 tr? ch?i</span></div>
+      <div class="grid">
+        <a class="card" data-group="kids" data-game="mau-sac" data-best-key="mau-sac-best-v1" data-best-label="K? l?c" href="./mau-sac/"><div class="glow"></div><span class="age-badge kids">3?5 tu?i</span><div class="icon" aria-hidden="true">??</div><h2 class="name">B? Ch?n M?u</h2><p class="desc">12 m?u s?c + 5 ch? ??: m?u c? b?n, ?? v?t, tr?i c?y & ??ng v?t, xe c?, qu?n ?o.</p><div class="progress" data-progress><span class="dot" aria-hidden="true"></span><span class="progress-text">Ch?a ch?i</span></div><div class="meta"><span class="tag edu">M?u s?c</span><span class="play">Ch?i</span></div></a>
+        <a class="card" data-group="kids" data-game="dem-vat" data-best-key="dem-vat-best-v1" data-best-label="K? l?c" href="./dem-vat/"><div class="glow"></div><span class="age-badge kids">3?5 tu?i</span><div class="icon" aria-hidden="true">??</div><h2 class="name">??m V?t Vui</h2><p class="desc">??m ?? v?t d? th??ng v? ch?n s? ??ng t? 1 ??n 5.</p><div class="progress" data-progress><span class="dot" aria-hidden="true"></span><span class="progress-text">Ch?a ch?i</span></div><div class="meta"><span class="tag edu">??m s?</span><span class="play">Ch?i</span></div></a>
+        <a class="card" data-group="kids" data-game="hinh-vui" data-best-key="hinh-vui-best-v1" data-best-label="K? l?c" href="./hinh-vui/"><div class="glow"></div><span class="age-badge kids">3?5 tu?i</span><div class="icon" aria-hidden="true">??</div><h2 class="name">H?nh D?ng Vui</h2><p class="desc">T?m h?nh tr?n, vu?ng, tam gi?c, ng?i sao, tr?i tim theo y?u c?u.</p><div class="progress" data-progress><span class="dot" aria-hidden="true"></span><span class="progress-text">Ch?a ch?i</span></div><div class="meta"><span class="tag edu">H?nh d?ng</span><span class="play">Ch?i</span></div></a>
+        <a class="card" data-group="kids" data-game="dong-vat" data-best-key="dong-vat-best-v1" data-best-label="K? l?c" href="./dong-vat/"><div class="glow"></div><span class="age-badge kids">3?5 tu?i</span><div class="icon" aria-hidden="true">??</div><h2 class="name">B? ?o?n Con V?t</h2><p class="desc">Nghe c?u ?? vui v? ch?n ??ng con v?t. D? th??ng cho b? 3?5 tu?i.</p><div class="progress" data-progress><span class="dot" aria-hidden="true"></span><span class="progress-text">Ch?a ch?i</span></div><div class="meta"><span class="tag edu">??ng v?t</span><span class="play">Ch?i</span></div></a>
+        <a class="card" data-group="kids" data-game="to-nho" data-best-key="to-nho-best-v1" data-best-label="K? l?c" href="./to-nho/"><div class="glow"></div><span class="age-badge kids">3?5 tu?i</span><div class="icon" aria-hidden="true">??</div><h2 class="name">To Hay Nh?</h2><p class="desc">Nh?n h?nh v? ch?n con n?o to h?n ho?c nh? h?n. D? hi?u cho b? 3?5 tu?i.</p><div class="progress" data-progress><span class="dot" aria-hidden="true"></span><span class="progress-text">Ch?a ch?i</span></div><div class="meta"><span class="tag edu">So s?nh</span><span class="play">Ch?i</span></div></a>
+        <a class="card" data-group="kids" data-game="trai-cay" data-best-key="trai-cay-best-v1" data-best-label="K? l?c" href="./trai-cay/"><div class="glow"></div><span class="age-badge kids">3?5 tu?i</span><div class="icon" aria-hidden="true">??</div><h2 class="name">?? Vui Tr?i C?y</h2><p class="desc">Nghe c?u ?? vui v? ch?n ??ng tr?i c?y. B? v?a ch?i v?a h?c t?n qu?.</p><div class="progress" data-progress><span class="dot" aria-hidden="true"></span><span class="progress-text">Ch?a ch?i</span></div><div class="meta"><span class="tag edu">Tr?i c?y</span><span class="play">Ch?i</span></div></a>
+        <a class="card" data-group="kids" data-game="abc-vui" data-best-key="abc-vui-best-v1" data-best-label="K? l?c" href="./abc-vui/"><div class="glow"></div><span class="age-badge kids">3?5 tu?i</span><div class="icon" aria-hidden="true">??</div><h2 class="name">B? H?c Ch? ABC</h2><p class="desc">H?c ch? c?i ABC (A?Z chia nh?m d? ??n kh?) k?m h?nh minh h?a v? gi?ng ??c.</p><div class="progress" data-progress><span class="dot" aria-hidden="true"></span><span class="progress-text">Ch?a ch?i</span></div><div class="meta"><span class="tag edu">Ch? c?i</span><span class="play">Ch?i</span></div></a>
+        <a class="card" data-group="kids" data-game="cam-xuc" data-best-key="cam-xuc-best-v1" data-best-label="K? l?c" href="./cam-xuc/"><div class="glow"></div><span class="age-badge kids">3?5 tu?i</span><div class="icon" aria-hidden="true">??</div><h2 class="name">B? ?o?n C?m X?c</h2><p class="desc">Nh?n khu?n m?t v? ch?n c?m x?c ??ng: vui, bu?n, gi?n, ng?c nhi?n, s?.</p><div class="progress" data-progress><span class="dot" aria-hidden="true"></span><span class="progress-text">Ch?a ch?i</span></div><div class="meta"><span class="tag edu">C?m x?c</span><span class="play">Ch?i</span></div></a>
+        <a class="card" data-group="kids" data-game="phuong-tien" data-best-key="phuong-tien-best-v1" data-best-label="K? l?c" href="./phuong-tien/"><div class="glow"></div><span class="age-badge kids">3?5 tu?i</span><div class="icon" aria-hidden="true">??</div><h2 class="name">B? Bi?t Xe C?</h2><p class="desc">Nh?n bi?t xe c?u h?a, m?y bay, t?u thuy?n v? ph??ng ti?n quen thu?c.</p><div class="progress" data-progress><span class="dot" aria-hidden="true"></span><span class="progress-text">Ch?a ch?i</span></div><div class="meta"><span class="tag edu">Xe c?</span><span class="play">Ch?i</span></div></a>
+        <a class="card" data-group="kids" data-game="rau-cu-qua" data-best-key="rau-cu-qua-best-v1" data-best-label="K? l?c" href="./rau-cu-qua/"><div class="glow"></div><span class="age-badge kids">3?5 tu?i</span><div class="icon" aria-hidden="true">??</div><h2 class="name">Rau C? Qu? Vui</h2><p class="desc">T?m ??ng rau, c?, qu? quen thu?c trong b?a ?n h?ng ng?y.</p><div class="progress" data-progress><span class="dot" aria-hidden="true"></span><span class="progress-text">Ch?a ch?i</span></div><div class="meta"><span class="tag edu">Rau c?</span><span class="play">Ch?i</span></div></a>
+        <a class="card" data-group="kids" data-game="so-sanh-nho" data-best-key="so-sanh-nho-best-v1" data-best-label="K? l?c" href="./so-sanh-nho/"><div class="glow"></div><span class="age-badge kids">3?5 tu?i</span><div class="icon" aria-hidden="true">??</div><h2 class="name">B? T?m S? L?n Nh?</h2><p class="desc">Ch?n s? l?n nh?t ho?c nh? nh?t trong c?c s? 1?10. Luy?n c?m gi?c v? s?.</p><div class="progress" data-progress><span class="dot" aria-hidden="true"></span><span class="progress-text">Ch?a ch?i</span></div><div class="meta"><span class="tag edu">S? h?c</span><span class="play">Ch?i</span></div></a>
+      </div>
+    </section>
+
+    <section class="groupSection" data-group="primary" aria-labelledby="sec-primary">
+      <div class="sectionTitle"><span id="sec-primary">?? Luy?n tr? tu? <small style="font-weight:700;color:#d6d9ff">(5?8 tu?i ? t? duy, ch? s?)</small></span><span class="sectionCount" data-sec-count="primary">3 tr? ch?i</span></div>
+      <div class="grid">
+        <a class="card" data-group="primary" data-game="phep-tinh-nhanh" data-best-key="math-best-v1" data-best-label="K? l?c" href="./phep-tinh-nhanh/"><div class="glow"></div><span class="age-badge primary">5?8 tu?i</span><div class="icon" aria-hidden="true">??</div><h2 class="name">Ph?p T?nh Nhanh</h2><p class="desc">B? ch?n ??p ?n ??ng cho ph?p c?ng, tr?, nh?n ?? ghi ?i?m v? l?n c?p.</p><div class="progress" data-progress><span class="dot" aria-hidden="true"></span><span class="progress-text">Ch?a ch?i</span></div><div class="meta"><span class="tag primary">To?n</span><span class="play">Ch?i</span></div></a>
+        <a class="card" data-group="primary" data-game="ghep-chu-vui" data-best-key="word-best-v1" data-best-label="K? l?c" href="./ghep-chu-vui/"><div class="glow"></div><span class="age-badge primary">5?8 tu?i</span><div class="icon" aria-hidden="true">??</div><h2 class="name">Gh?p Ch? Vui</h2><p class="desc">Nh?n h?nh g?i ? v? gh?p ch? c?i th?nh t? ti?ng Vi?t c? d?u chu?n.</p><div class="progress" data-progress><span class="dot" aria-hidden="true"></span><span class="progress-text">Ch?a ch?i</span></div><div class="meta"><span class="tag primary">Gh?p ch?</span><span class="play">Ch?i</span></div></a>
+        <a class="card" data-group="primary" data-game="gio-nao-roi" data-best-key="clock-best-v1" data-best-label="K? l?c" href="./gio-nao-roi/"><div class="glow"></div><span class="age-badge primary">5?8 tu?i</span><div class="icon" aria-hidden="true">??</div><h2 class="name">Gi? N?o R?i?</h2><p class="desc">Nh?n ??ng h? kim v? ch?n gi? ??ng, luy?n k? n?ng xem gi?.</p><div class="progress" data-progress><span class="dot" aria-hidden="true"></span><span class="progress-text">Ch?a ch?i</span></div><div class="meta"><span class="tag primary">Xem gi?</span><span class="play">Ch?i</span></div></a>
+      </div>
+    </section>
+
+    <div class="emptyState" id="emptyState" role="status" aria-live="polite" aria-atomic="true">
+      <div class="emptyIcon" aria-hidden="true">??</div>
+      <h2>Kh?ng t?m th?y trò chơi ph? h?p</h2>
+      <p id="emptyStateText">Th? t? kh?a kh?c ho?c x?a b? l?c ?? xem t?t c? trò chơi.</p>
+      <button class="resetFilterBtn" id="resetFilters" type="button">Hi?n t?t c? tr? ch?i</button>
+    </div>
+
+    <div class="footer">M?o: th?m trang n?y v?o m?n h?nh ch?nh ?? ch?i nh? app. ? D? li?u ?i?m/c?u h?nh ch? l?u tr?n m?y (localStorage).</div>
+  </div>
+  <script src="./shared/progress.js"></script>
+  <script>
+    (() => {
+      const searchInput = document.getElementById('searchInput');
+      const clearBtn = document.getElementById('clearSearch');
+      const filterBtns = Array.from(document.querySelectorAll('.filterBtn'));
+      const sections = Array.from(document.querySelectorAll('.groupSection'));
+      const cards = Array.from(document.querySelectorAll('.card'));
+      const countInfo = document.getElementById('countInfo');
+      const emptyState = document.getElementById('emptyState');
+      const emptyStateText = document.getElementById('emptyStateText');
+      const resetFiltersBtn = document.getElementById('resetFilters');
+      const LAST_PLAYED_KEY = 'star-catch-last-played-v1';
+      const total = cards.length;
+
+      let activeFilter = 'all';
+
+      function normalize(str) {
+        return String(str || '')
+          .toLowerCase()
+          .normalize('NFD')
+          .replace(/[\u0300-\u036f]/g, '')
+          .replace(/?/g, 'd')
+          .trim();
+      }
+
+      function safeGet(key) {
+        try { return localStorage.getItem(key); } catch (_) { return null; }
+      }
+      function safeSet(key, value) {
+        try { localStorage.setItem(key, value); } catch (_) {}
+      }
+
+      function loadLastPlayed() {
+        try {
+          const raw = safeGet(LAST_PLAYED_KEY);
+          const obj = raw ? JSON.parse(raw) : {};
+          return obj && typeof obj === 'object' ? obj : {};
+        } catch (_) {
+          return {};
+        }
+      }
+
+      function markPlayed(gameId) {
+        if (!gameId) return;
+        const map = loadLastPlayed();
+        map[gameId] = Date.now();
+        safeSet(LAST_PLAYED_KEY, JSON.stringify(map));
+      }
+
+      function fmtTime(ts) {
+        try {
+          return new Date(ts).toLocaleString('vi-VN', { hour: '2-digit', minute: '2-digit', day: '2-digit', month: '2-digit' });
+        } catch (_) {
+          return '';
+        }
+      }
+
+      const lastPlayed = loadLastPlayed();
+
+      const cardIndex = cards.map((card) => {
+        const progressEl = card.querySelector('[data-progress]');
+        const progressText = card.querySelector('.progress-text');
+        return {
+          el: card,
+          group: card.dataset.group || 'fun',
+          game: card.dataset.game || '',
+          bestKey: card.dataset.bestKey || '',
+          bestLabel: card.dataset.bestLabel || 'K? l?c',
+          bestSuffix: card.dataset.bestSuffix || '',
+          lowerBetter: card.dataset.lowerBetter === '1',
+          text: normalize((card.querySelector('.name')?.textContent || '') + ' ' + (card.querySelector('.desc')?.textContent || '') + ' ' + (card.querySelector('.tag')?.textContent || '')),
+          progressEl,
+          progressText
+        };
+      });
+
+      function renderProgress(item) {
+        if (!item.progressEl || !item.progressText) return;
+        const bestRaw = item.bestKey ? safeGet(item.bestKey) : null;
+        const hasBest = bestRaw !== null && bestRaw !== '' && !Number.isNaN(Number(bestRaw)) && Number(bestRaw) > 0;
+        const playedTs = lastPlayed[item.game];
+        const played = !!playedTs || hasBest;
+
+        let parts = [];
+        if (played) {
+          parts.push(playedTs ? ('?? ch?i ' + fmtTime(playedTs)) : '?? ch?i');
+        } else {
+          parts.push('Ch?a ch?i');
+        }
+        if (hasBest) {
+          parts.push(item.bestLabel + ': ' + Number(bestRaw) + item.bestSuffix);
+        }
+
+        item.progressText.textContent = parts.join(' ? ');
+        item.progressEl.classList.toggle('played', played);
+        item.el.setAttribute('data-played', played ? '1' : '0');
+      }
+
+      function refreshProgress() {
+        const latest = loadLastPlayed();
+        for (const k in latest) lastPlayed[k] = latest[k];
+        for (const item of cardIndex) renderProgress(item);
+      }
+
+
+      // --- StarCatchProgress (shared schema v1) hub integration ---
+      function getScp() { return window.StarCatchProgress || null; }
+      function gameNameById(id) {
+        var el = document.querySelector('.card[data-game="' + id + '"] .name');
+        return el ? String(el.textContent || '').trim() : id;
+      }
+      function renderStarCatchProgress() {
+        var scp = getScp();
+        if (!scp) return;
+        var snap = scp.getSnapshot();
+        var totalN = Number(snap.total || 22);
+        var doneN = Number(snap.done || 0);
+        var starsN = Number(snap.stars || 0);
+        var pct = totalN > 0 ? Math.max(0, Math.min(100, (doneN / totalN) * 100)) : 0;
+        var meta = document.getElementById('progressMeta');
+        var fill = document.getElementById('progressFill');
+        var doneEl = document.getElementById('progressDone');
+        var starsEl = document.getElementById('progressStars');
+        var lastEl = document.getElementById('progressLast');
+        if (meta) meta.textContent = doneN + '/' + totalN + ' tr?';
+        if (fill) fill.style.width = pct + '%';
+        if (doneEl) doneEl.textContent = '?? ch?i: ' + doneN + '/' + totalN;
+        if (starsEl) starsEl.textContent = 'Sao: ' + starsN + ' ?';
+        if (lastEl) lastEl.textContent = 'G?n nh?t: ' + (snap.lastPlayed ? gameNameById(snap.lastPlayed) : 'ch?a c?');
+
+        for (const item of cardIndex) {
+          var g = scp.getGame ? scp.getGame(item.game) : null;
+          var entry = g && g.entry ? g.entry : null;
+          var played = !!(entry && (Number(entry.played || 0) > 0 || entry.lastPlayed));
+          item.el.classList.toggle('is-last-played', !!(snap.lastPlayed && item.game === snap.lastPlayed));
+          // Merge shared-schema played state into existing per-card progress label.
+          if (played && item.progressEl && item.progressText) {
+            if (item.progressText.textContent === 'Ch?a ch?i') {
+              item.progressText.textContent = '?? ch?i';
+              item.progressEl.classList.add('played');
+              item.el.setAttribute('data-played', '1');
+            }
+          }
+        }
+      }
+      function updateFilterLabels() {
+        const counts = { all: total, fun: 0, kids: 0, primary: 0 };
+        for (const item of cardIndex) counts[item.group] = (counts[item.group] || 0) + 1;
+        filterBtns.forEach((btn) => {
+          const key = btn.dataset.filter || 'all';
+          const labelMap = { all: 'Tất cả', fun: '?? Vui nhộn', kids: '?? B? 3–5 tuổi', primary: '?? Ti?u h?c 5–8 tuổi' };
+          const base = labelMap[key] || key;
+          const n = counts[key] || 0;
+          btn.setAttribute('aria-label', base + ', ' + n + ' trò chơi');
+        });
+      }
+
+      function applyFilters() {
+        const rawQ = searchInput.value || '';
+        const q = normalize(rawQ);
+        clearBtn.classList.toggle('show', rawQ.length > 0);
+
+        const groupVisible = { fun: 0, kids: 0, primary: 0 };
+        let totalVisible = 0;
+
+        for (const item of cardIndex) {
+          const matchGroup = activeFilter === 'all'

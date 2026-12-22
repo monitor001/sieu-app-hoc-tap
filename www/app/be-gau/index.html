@@ -1,0 +1,490 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'" />
+  <meta name="theme-color" content="#2e7d32" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="./icons/icon-192.png" />
+  <link rel="icon" href="./icons/icon-192.png" type="image/png" />
+  <link rel="preload" as="image" href="./assets/art/cover-hero.jpg" fetchpriority="high" />
+  <link rel="stylesheet" href="./styles.css?v=4ebb372a" />
+  <title>Bé Gấu Lời Hay - Kỹ năng sống</title>
+  <style>
+    :root {
+      --brand-soft: #e8f5e9;
+      --brand-accent: #2e7d32;
+    }
+    body { background: linear-gradient(165deg, #e8f5e9 0%, #fff8e9 45%, #e3f2fd 100%); }
+    .brand small { letter-spacing: 0.08em; color: var(--brand-accent); }
+    .hazard-label { color: #1565c0 !important; }
+    .welcome-panel { border-color: rgba(46, 125, 50, 0.2); }
+  </style>
+
+  <style>
+    .sw-update-banner{position:fixed;left:12px;right:12px;bottom:12px;z-index:9999;display:flex;gap:12px;align-items:center;justify-content:space-between;padding:12px 14px;border-radius:14px;background:#1f4d2b;color:#fff;box-shadow:0 8px 24px rgba(0,0,0,.22);font:600 14px/1.4 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+    .sw-update-banner[hidden]{display:none !important}
+    .sw-update-actions{display:flex;gap:8px;flex-shrink:0}
+    .sw-update-banner .button{padding:8px 12px;font-size:13px;border-radius:10px;border:0;cursor:pointer}
+    .sw-update-banner .button-primary{background:#ffe082;color:#1f3a1f}
+    .sw-update-banner .button-quiet{background:rgba(255,255,255,.14);color:#fff}
+    @media (max-width:640px){.sw-update-banner{flex-direction:column;align-items:stretch}.sw-update-actions{justify-content:flex-end}}
+  </style>
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#cover" aria-label="Bé Gấu Lời Hay, trang bìa">
+        <span class="brand-mark" aria-hidden="true">🐻</span>
+        <span><strong>Bé Gấu</strong><small>LỜI HAY</small></span>
+      </a>
+      <div class="topbar-tools">
+        <button id="soundToggle" class="sound-toggle" type="button" aria-pressed="true" aria-label="Bật hoặc tắt âm thanh">
+          <span class="sound-icon" aria-hidden="true">🔊</span><span id="soundToggleLabel" class="sound-label">Âm thanh: bật</span>
+        </button>
+        <div class="safety-badge"><span aria-hidden="true">🤝</span> Chơi cùng người lớn nhé!</div>
+      </div>
+    </header>
+
+    <section id="coverPanel" class="welcome-panel" aria-labelledby="coverTitle">
+      <div class="welcome-copy">
+        <p class="eyebrow">KỸ NĂNG SỐNG - LỜI HAY - CẢM XÚC</p>
+        <h1 id="coverTitle" tabindex="-1">Cùng Bé Gấu<br /><span>học lời hay<br />mỗi ngày!</span></h1>
+        <p id="coverIntro" class="welcome-text">Chờ lượt, xin phép, gọi tên cảm xúc, giữ nhà gọn gàng - mỗi bài là một thói quen tốt. Bé Gấu luôn đồng hành cùng người lớn.</p>
+        <ul class="cover-facts" aria-label="Tóm tắt khóa học">
+          <li><strong id="coverFactsModules">4</strong><span>module</span></li>
+          <li><strong id="coverFactsLessons">15</strong><span>bài học</span></li>
+          <li><strong id="coverFactsSituations">75</strong><span>tình huống</span></li>
+        </ul>
+        <div class="cover-howto">
+          <strong>Cách học (3 bước)</strong>
+          <ol>
+            <li><strong>Chọn module</strong> - chờ lượt, lời hay, cảm xúc, nhà gọn.</li>
+            <li><strong>Chọn bài</strong> - mỗi bài có 5 tình huống gần gũi.</li>
+            <li><strong>Nghe &amp; chọn đáp án</strong> - chạm để nghe, bấm "Chọn đáp án" rồi bấm "Tình huống kế tiếp".</li>
+          </ol>
+        </div>
+        <p class="cover-safety"><span aria-hidden="true">🔊</span><span>Giọng đọc <strong>tiếng Việt offline</strong> rõ ràng, ấm dịu - chạm nút loa để nghe lại bất cứ lúc nào.</span></p>
+        <p class="cover-safety"><span aria-hidden="true">🧑‍🤝‍🧑</span><span>Trò chơi bồi đắp kỹ năng cùng gia đình - luôn cần người lớn đồng hành; không quảng cáo, không thu dữ liệu cá nhân.</span></p>
+        <p class="cover-safety"><span aria-hidden="true">💛</span><span><strong>Dành cho phụ huynh:</strong> ngồi cùng bé 5-10 phút mỗi ngày, khen khi bé chọn cách ứng xử phù hợp và nhắc lại ở tình huống thật.</span></p>
+        <div class="cover-actions">
+          <button id="startCourseButton" class="button button-primary" type="button">Bắt đầu học <span aria-hidden="true">→</span></button>
+          <button id="offlineCacheButton" class="offline-cache-btn" type="button">
+            <span aria-hidden="true">⬇️</span> Tải âm thanh để học offline
+          </button>
+        </div>
+        <p id="offlineCacheStatus" class="offline-status" role="status" aria-live="polite"></p>
+      </div>
+      <div class="welcome-illustration has-cover-image">
+        <img class="welcome-cover-image" src="./assets/art/cover-hero.jpg" alt="Bác Gấu nắm tay mẹ đi học lời hay mỗi ngày" width="1000" height="750" loading="eager" decoding="async" fetchpriority="high" />
+      </div>
+    </section>
+
+    <section id="modulePanel" class="hub-panel" hidden aria-labelledby="hubTitle">
+      <button id="backToCoverButton" class="button button-quiet back-button" type="button">← Bìa khóa học</button>
+      <div class="hub-heading">
+        <div>
+          <p class="eyebrow" id="hubEyebrow">LỘ TRÌNH MẦM - 3–6 TUỔI</p>
+          <h1 id="hubTitle" tabindex="-1">Chọn module</h1>
+          <p class="hub-intro">Chọn lộ trình theo tuổi. Mỗi bài có 5 tình huống - một quy tắc nên làm.</p>
+          <div class="track-switch" role="group" aria-label="Chọn lộ trình">
+            <button type="button" class="track-btn is-active" data-track-btn="mam-3-6" aria-pressed="true">Mầm 3–6</button>
+            <button type="button" class="track-btn" data-track-btn="tieu-6-8" aria-pressed="false">Tiểu 6–8</button>
+            <button type="button" class="track-btn" data-track-btn="all" aria-pressed="false">Tất cả</button>
+          </div>
+        </div>
+        <div class="hub-progress-wrap">
+          <div class="series-score" aria-live="polite"><strong id="curriculumProgress">0 / 15</strong><span>bài đã học</span></div>
+          <p id="progressSummary" class="hub-intro" aria-live="polite" style="margin:4px 0 0;font-size:13px;font-weight:800;color:#5f6b52;"></p>
+          <button id="resetProgressButton" class="reset-progress-btn" type="button" hidden>↺ Đặt lại tiến độ</button>
+        </div>
+      </div>
+      <div class="series-progress-track" aria-hidden="true"><span id="curriculumProgressFill"></span></div>
+      <p id="nextLessonSuggestion" class="hub-intro" aria-live="polite" style="margin:0 0 14px;font-size:14px;font-weight:800;color:#7a4a1f;"></p>
+      <div id="moduleGrid" class="grade-grid" aria-label="Chọn một module kỹ năng"></div>
+    </section>
+
+    <section id="lessonPanel" class="hub-panel lesson-panel" hidden aria-labelledby="lessonPageTitle">
+      <button id="backToModules" class="button button-quiet back-button" type="button">← Danh sách module</button>
+      <div class="hub-heading lesson-heading">
+        <div>
+          <p class="eyebrow" id="lessonPageEyebrow">MODULE - BÀI HỌC</p>
+          <h1 id="lessonPageTitle" tabindex="-1">Chọn bài</h1>
+          <p id="lessonPageDescription" class="hub-intro"></p>
+        </div>
+        <div class="series-score" aria-live="polite"><strong id="gradeLessonProgress">0 / 4</strong><span>bài đã học</span></div>
+      </div>
+      <p id="lessonNextSuggestion" class="hub-intro" aria-live="polite" style="margin:0 0 14px;font-size:14px;font-weight:800;color:#7a4a1f;"></p>
+      <div id="lessonGrid" class="lesson-grid" aria-label="Các bài học của module"></div>
+    </section>
+
+    <section id="gamePanel" class="game-panel" hidden aria-labelledby="sceneTitle">
+      <div class="journey-bar">
+        <div class="journey-label"><span class="journey-dot"></span><span id="activityLabel">HÀNH TRÌNH CỦA BÉ GẤU</span></div>
+        <div class="journey-progress"><span id="sceneProgress">1 / 5</span><span class="stars" id="stars">☆ ☆ ☆ ☆ ☆</span><button id="exitActivityButton" class="exit-button" type="button">← Danh sách bài</button></div>
+      </div>
+      <div class="progress-track"><div id="progressFill" class="progress-fill"></div></div>
+
+      <div class="scene-heading">
+        <div><p class="eyebrow" id="sceneKicker">TÌNH HUỐNG 1</p><h1 id="sceneTitle" tabindex="-1">Lời hay</h1></div>
+        <span class="together-pill"><span aria-hidden="true">🤝</span> Cùng người lớn</span>
+      </div>
+
+      <div class="scene-card">
+        <div class="scene-art-wrap" id="sceneArtWrap">
+          <img id="sceneArtImage" class="scene-art-image" alt="" hidden />
+          <canvas id="sceneArt" width="960" height="380" role="img" aria-label="Bé Gấu cùng người lớn"></canvas>
+          <span class="scene-stamp" id="sceneStamp">BÉ GẤU LỜI HAY</span>
+          <div class="scene-art-overlay" id="sceneArtOverlay" hidden>
+            <span class="scene-context-pill" id="sceneContextPill"></span>
+            <span class="scene-status-pill" id="sceneStatusPill" hidden></span>
+          </div>
+        </div>
+        <div class="scene-question">
+          <span class="question-mark" aria-hidden="true">?</span>
+          <div>
+            <p id="hazardLabel" class="hazard-label">TÌNH HUỐNG</p>
+            <p id="scenePrompt">Bé Gấu nên làm gì?</p>
+          </div>
+          <button id="speakSceneButton" class="speak-button speak-button-lg" type="button" aria-label="Nghe lại tình huống" title="Nghe lại tình huống">
+            <span aria-hidden="true">🔊</span>
+            <span class="speak-button-label">Nghe lại tình huống</span>
+          </button>
+        </div>
+        <p id="lessonObjective" class="lesson-objective"></p>
+        <div class="choice-grid" id="choiceGrid" aria-label="Chọn cách giúp Bé Gấu"></div>
+        <p id="verdict" class="verdict" role="status" aria-live="polite" hidden></p>
+        <div id="feedback" class="feedback" role="status" aria-live="polite">Chạm một đáp án để nghe nội dung.</div>
+        <div class="scene-actions" id="sceneActions">
+          <button id="confirmChoiceButton" class="button button-primary" type="button" disabled>
+            Chọn đáp án <span aria-hidden="true">✓</span>
+          </button>
+          <button id="nextSceneButton" class="button button-primary" type="button" hidden>
+            Tình huống kế tiếp <span aria-hidden="true">→</span>
+          </button>
+        </div>
+      </div>
+      <p class="gentle-reminder"><span aria-hidden="true">💡</span> Trò chơi luyện lời hay - ngoài đời hãy luôn cùng người lớn. Không thu tên hay dữ liệu cá nhân.</p>
+    </section>
+
+    <section id="finishPanel" class="finish-panel" hidden aria-labelledby="finishTitle">
+      <div class="finish-art" aria-hidden="true"><span>🌟</span><span>🐻</span><span>💚</span></div>
+      <p class="eyebrow" id="finishEyebrow">MỘT BÀI ĐÃ XONG</p>
+      <h1 id="finishTitle" tabindex="-1">Hoàn thành!</h1>
+      <p class="finish-copy" id="finishCopy">Cảm ơn bé đã giúp Bé Gấu.</p>
+      <div class="finish-stars" id="finishStars" aria-label="Năm ngôi sao">⭐ ⭐ ⭐ ⭐ ⭐</div>
+      <aside class="class-reflection"><span aria-hidden="true">💬</span><div><strong>Cùng trò chuyện</strong><p id="classPrompt"></p></div></aside>
+      <aside class="class-reflection parent-note-block" id="parentNoteBlock" hidden>
+        <span aria-hidden="true">👨‍👩‍👧</span>
+        <div><strong>Dành cho phụ huynh</strong><p id="parentNote"></p></div>
+      </aside>
+      <div class="finish-actions">
+        <button id="returnHubButton" class="button button-primary" type="button">Về danh sách bài <span aria-hidden="true">→</span></button>
+        <button id="restartButton" class="button button-quiet" type="button">Học lại bài này <span aria-hidden="true">↺</span></button>
+      </div>
+      <p class="adult-note" id="finishSafetyNote">Ngoài đời, bé luôn cần người lớn đồng hành. Luyện thêm 5-10 phút theo gợi ý dành cho phụ huynh nhé.</p>
+    </section>
+  </main>
+  
+  <div id="swUpdateBanner" class="sw-update-banner" hidden role="status" aria-live="polite">
+    <span id="swUpdateText">Đã có bản cập nhật. Tải lại để dùng phiên bản mới.</span>
+    <div class="sw-update-actions">
+      <button id="swUpdateReload" class="button button-primary" type="button">Cập nhật ngay</button>
+      <button id="swUpdateDismiss" class="button button-quiet" type="button">Để sau</button>
+    </div>
+  </div>
+<footer class="footer-note"><span>🐻</span> Bé Gấu Lời Hay - Học kỹ năng cùng người lớn <span class="footer-divider">•</span> Không quảng cáo - Không thu dữ liệu cá nhân</footer>
+  <script type="module" src="./src/ui.js?v=4ebb372a"></script>
+
+  <script>
+  (() => {
+    const APP_CACHE_PREFIX = 'be-gau-loi-hay-';
+    const AUDIO_MANIFEST_URL = './src/audio-clips.js';
+    const ART_ASSETS = [
+      './assets/art/cover-hero.jpg',
+      './assets/art/playground-slide.jpg',
+      './assets/art/queue-school.jpg',
+      './assets/art/board-game.jpg',
+      './assets/art/classroom.jpg',
+      './assets/art/supermarket.jpg',
+      './assets/art/emotion-calm.jpg',
+      './assets/art/tidy-toys.jpg',
+      './assets/art/wash-hands.jpg',
+      './assets/art/shoes-door.jpg',
+      './assets/art/home-kitchen.jpg'
+    ];
+
+    function getActiveCacheName() {
+      return caches.keys().then((keys) => {
+        const matches = keys.filter((k) => k.startsWith(APP_CACHE_PREFIX));
+        // Ưu tiên cache versioned mới nhất theo sort chuỗi (v4-... ổn), fallback cache đầu.
+        matches.sort();
+        return matches[matches.length - 1] || null;
+      }).catch(() => null);
+    }
+
+    async function loadAudioSources() {
+      // Nguồn: import module audio-clips để tránh nhân bản danh sách.
+      try {
+        const mod = await import('./src/audio-clips.js');
+        const clips = mod && mod.AUDIO_CLIPS ? mod.AUDIO_CLIPS : {};
+        return Object.values(clips);
+      } catch {
+        // Fallback: fetch + parse thô khi import lỗi (hiếm).
+        try {
+          const res = await fetch(AUDIO_MANIFEST_URL, { cache: 'no-store' });
+          if (!res.ok) return [];
+          const text = await res.text();
+          const matches = [...text.matchAll(/'(\.\/assets\/audio\/[^']+\.mp3)'/g)].map((m) => m[1]);
+          return [...new Set(matches)];
+        } catch {
+          return [];
+        }
+      }
+    }
+
+    function idle(fn, timeout = 1200) {
+      if ('requestIdleCallback' in window) {
+        window.requestIdleCallback(() => fn(), { timeout });
+      } else {
+        setTimeout(fn, Math.min(timeout, 800));
+      }
+    }
+
+    function preloadImage(url) {
+      if (!url) return;
+      const img = new Image();
+      img.decoding = 'async';
+      img.loading = 'eager';
+      img.src = url;
+    }
+
+    function preloadAudioUrl(url) {
+      if (!url) return;
+      try {
+        const a = new Audio();
+        a.preload = 'auto';
+        a.src = url;
+        a.load();
+      } catch { /* bỏ qua */ }
+    }
+
+    function preloadArtSet() {
+      // Ảnh scene nhẹ (10 ảnh). Preload khi rảnh để chuyển cảnh mượt, không chặn tương tác.
+      const run = () => ART_ASSETS.forEach((u) => preloadImage(u));
+      idle(run, 1500);
+    }
+
+    function sceneIdFromAudioSrc(src) {
+      if (!src) return null;
+      const m = String(src).match(/\/assets\/audio\/([^/]+)\.mp3(?:\?|#|$)/);
+      if (!m) return null;
+      const key = m[1];
+      // key có thể là sceneId hoặc sceneId__ans-safe...
+      const mm = key.match(/^(.*-s)(\d+)(?:__.*)?$/);
+      if (!mm) return null;
+      return { base: mm[1], index: parseInt(mm[2], 10), key };
+    }
+
+    function buildSceneClipUrls(sceneBase, sceneIndex) {
+      const id = `${sceneBase}${sceneIndex}`;
+      const suffixes = ['', '__ans-safe', '__ans-try-1', '__ans-try-2', '__fb-safe', '__fb-try-1', '__fb-try-2'];
+      return suffixes.map((sfx) => `./assets/audio/${id}${sfx}.mp3`);
+    }
+
+    function preloadNextSceneAudio(currentSrc) {
+      const info = sceneIdFromAudioSrc(currentSrc);
+      if (!info) return;
+      const nextUrls = buildSceneClipUrls(info.base, info.index + 1);
+      // Preload nhẹ: chỉ warm cache/browser, chạy khi rảnh.
+      idle(() => {
+        nextUrls.forEach((u) => preloadAudioUrl(u));
+      }, 1000);
+    }
+
+    function observeAudioPlays() {
+      // Hook play() để biết scene hiện tại và preload audio scene kế tiếp.
+      const proto = window.HTMLMediaElement && window.HTMLMediaElement.prototype;
+      if (!proto || proto.__beGauPatched) return;
+      const originalPlay = proto.play;
+      proto.__beGauPatched = true;
+      proto.play = function patchedPlay(...args) {
+        try {
+          const src = this.currentSrc || this.src || '';
+          if (src.includes('/assets/audio/')) {
+            preloadNextSceneAudio(src);
+          }
+        } catch { /* bỏ qua */ }
+        return originalPlay.apply(this, args);
+      };
+    }
+
+    async function cacheAllAudioWithResume(button) {
+      const status = document.getElementById('offlineCacheStatus');
+      if (!status) return;
+      if (!('caches' in window) || location.protocol === 'file:') {
+        status.textContent = 'Trình duyệt này chưa hỗ trợ lưu offline; bác vẫn nghe giọng đọc bình thường khi có mạng.';
+        return;
+      }
+
+      const sources = await loadAudioSources();
+      if (!sources.length) {
+        status.textContent = 'Chưa tìm thấy danh sách âm thanh để tải offline.';
+        return;
+      }
+
+      button.disabled = true;
+      const cacheName = (await getActiveCacheName()) || 'be-gau-loi-hay-v4-4ebb372a';
+      let cache;
+      try {
+        cache = await caches.open(cacheName);
+      } catch {
+        status.textContent = 'Không mở được bộ nhớ offline. Hãy thử lại.';
+        button.disabled = false;
+        return;
+      }
+
+      // Resume: chỉ tải những file chưa có trong cache.
+      let already = 0;
+      const remaining = [];
+      for (const src of sources) {
+        try {
+          const hit = await cache.match(src, { ignoreSearch: true });
+          if (hit) already += 1;
+          else remaining.push(src);
+        } catch {
+          remaining.push(src);
+        }
+      }
+
+      if (remaining.length === 0) {
+        status.textContent = `✓ Đã có sẵn ${sources.length}/${sources.length} câu đọc offline. Bé học không cần mạng.`;
+        button.textContent = '✓ Đã tải âm thanh offline';
+        button.disabled = false;
+        return;
+      }
+
+      let done = already;
+      let failed = 0;
+      const total = sources.length;
+      const concurrency = 6;
+      status.textContent = `Đang tải âm thanh tiếng Việt… ${done} / ${total} (đã có ${already}, còn ${remaining.length})`;
+
+      for (let i = 0; i < remaining.length; i += concurrency) {
+        const batch = remaining.slice(i, i + concurrency);
+        const results = await Promise.allSettled(batch.map(async (src) => {
+          const req = new Request(src, { cache: 'reload' });
+          const res = await fetch(req);
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          await cache.put(src, res.clone());
+          return src;
+        }));
+
+        for (const r of results) {
+          if (r.status === 'fulfilled') done += 1;
+          else failed += 1;
+        }
+        status.textContent = `Đang tải âm thanh tiếng Việt… ${done} / ${total}${failed ? ` (lỗi ${failed})` : ''}`;
+      }
+
+      if (failed === 0) {
+        status.textContent = `✓ Đã lưu đủ ${total} câu đọc tiếng Việt. Bé học offline không cần mạng.`;
+        button.textContent = '✓ Đã tải âm thanh offline';
+        button.disabled = false;
+      } else {
+        // Cho phép bấm lại để tải tiếp phần lỗi (resume).
+        status.textContent = `Đã lưu ${done}/${total} câu đọc. Còn ${failed} file lỗi/chưa tải — bấm để tải tiếp.`;
+        button.textContent = 'Tải tiếp âm thanh offline';
+        button.disabled = false;
+      }
+    }
+
+    function bindOfflineButtonOverride() {
+      const btn = document.getElementById('offlineCacheButton');
+      if (!btn || btn.__beGauBound) return;
+      btn.__beGauBound = true;
+      // Capture phase để chặn handler cũ gắn qua addEventListener trong module.
+      btn.addEventListener('click', (event) => {
+        event.stopImmediatePropagation();
+        event.preventDefault();
+        cacheAllAudioWithResume(btn);
+      }, true);
+    }
+
+    function registerServiceWorker() {
+      if (!('serviceWorker' in navigator) || location.protocol === 'file:') return;
+      const banner = document.getElementById('swUpdateBanner');
+      const reloadBtn = document.getElementById('swUpdateReload');
+      const dismissBtn = document.getElementById('swUpdateDismiss');
+      let waitingWorker = null;
+      let refreshing = false;
+
+      function showBanner(worker) {
+        waitingWorker = worker;
+        if (banner) banner.hidden = false;
+      }
+      function hideBanner() {
+        if (banner) banner.hidden = true;
+      }
+
+      dismissBtn?.addEventListener('click', hideBanner);
+      reloadBtn?.addEventListener('click', () => {
+        if (!waitingWorker) { window.location.reload(); return; }
+        waitingWorker.postMessage({ type: 'SKIP_WAITING' });
+        hideBanner();
+      });
+
+      navigator.serviceWorker.addEventListener('controllerchange', () => {
+        if (refreshing) return;
+        refreshing = true;
+        window.location.reload();
+      });
+
+      window.addEventListener('load', async () => {
+        try {
+          const reg = await navigator.serviceWorker.register('./sw.js');
+          if (reg.waiting && navigator.serviceWorker.controller) {
+            showBanner(reg.waiting);
+          }
+          reg.addEventListener('updatefound', () => {
+            const nw = reg.installing;
+            if (!nw) return;
+            nw.addEventListener('statechange', () => {
+              if (nw.state === 'installed' && navigator.serviceWorker.controller) {
+                showBanner(nw);
+              }
+            });
+          });
+          // Kiểm tra cập nhật định kỳ nhẹ (1h/lần) khi app đang mở.
+          setInterval(() => { reg.update().catch(() => {}); }, 60 * 60 * 1000);
+        } catch (_) { /* offline/file/unsupported: bỏ qua */ }
+      });
+    }
+
+    function bindSceneImagePreload() {
+      // Khi ảnh scene đổi, preload nhẹ ảnh kế tiếp theo danh sách theme (nhỏ, 10 file).
+      const img = document.getElementById('sceneArtImage');
+      if (!img || img.__beGauObserved) return;
+      img.__beGauObserved = true;
+      let primed = false;
+      const obs = new MutationObserver(() => {
+        if (primed) return;
+        primed = true;
+        preloadArtSet();
+      });
+      obs.observe(img, { attributes: true, attributeFilter: ['src'] });
+    }
+
+    // Khởi động
+    bindOfflineButtonOverride();
+    observeAudioPlays();
+    bindSceneImagePreload();
+    preloadArtSet();
+    registerServiceWorker();
+  })();
+  </script>
+</body>
+</html>

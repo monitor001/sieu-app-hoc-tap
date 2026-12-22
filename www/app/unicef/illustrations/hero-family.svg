@@ -1,0 +1,485 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450" overflow="hidden">
+  <defs>
+    <!-- Wall & Floor Gradients -->
+    <linearGradient id="wallGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFDF7"/>
+      <stop offset="65%" stop-color="#FFF4E2"/>
+      <stop offset="100%" stop-color="#FCE8CE"/>
+    </linearGradient>
+    <linearGradient id="floorGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F2D1AB"/>
+      <stop offset="55%" stop-color="#E8BC8C"/>
+      <stop offset="100%" stop-color="#DBA772"/>
+    </linearGradient>
+    <!-- Window Sky & Sunbeam -->
+    <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#7DD3FC"/>
+      <stop offset="60%" stop-color="#BAE6FD"/>
+      <stop offset="100%" stop-color="#FEF9C3"/>
+    </linearGradient>
+    <linearGradient id="sunbeamGrad" x1="0.1" y1="0" x2="0.85" y2="1">
+      <stop offset="0%" stop-color="#FEF08A" stop-opacity="0.45"/>
+      <stop offset="55%" stop-color="#FEF9C3" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#FEF9C3" stop-opacity="0"/>
+    </linearGradient>
+    <!-- Rug & Cushion Gradients -->
+    <radialGradient id="rugGrad" cx="50%" cy="48%" r="55%">
+      <stop offset="0%" stop-color="#FFFBEB"/>
+      <stop offset="68%" stop-color="#FDE6C4"/>
+      <stop offset="100%" stop-color="#F6CE9C"/>
+    </radialGradient>
+    <radialGradient id="softShadow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#7C4D25" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="#7C4D25" stop-opacity="0"/>
+    </radialGradient>
+    <!-- Wood & Bookshelf -->
+    <linearGradient id="woodShelf" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#D99B66"/>
+      <stop offset="100%" stop-color="#C4834E"/>
+    </linearGradient>
+    <!-- Curtain -->
+    <linearGradient id="curtainGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#FFFDF5"/>
+      <stop offset="50%" stop-color="#FEF3C7"/>
+      <stop offset="100%" stop-color="#FDE68A"/>
+    </linearGradient>
+    <!-- Clothing Gradients -->
+    <linearGradient id="momTop" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#38BDF8"/>
+      <stop offset="100%" stop-color="#0284C7"/>
+    </linearGradient>
+    <linearGradient id="dadTop" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FBBF24"/>
+      <stop offset="100%" stop-color="#D97706"/>
+    </linearGradient>
+    <linearGradient id="bongDress" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FDA4AF"/>
+      <stop offset="100%" stop-color="#FB7185"/>
+    </linearGradient>
+    <linearGradient id="biOverall" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#5EEAD4"/>
+      <stop offset="100%" stop-color="#14B8A6"/>
+    </linearGradient>
+    <clipPath id="windowClip">
+      <rect x="86" y="42" width="198" height="196" rx="10"/>
+    </clipPath>
+  </defs>
+
+  <!-- ==================== LAYER 1: BACKGROUND ==================== -->
+  <!-- Wall -->
+  <rect x="0" y="0" width="800" height="305" fill="url(#wallGrad)"/>
+  <!-- Subtle warm wall vertical stripes -->
+  <g opacity="0.22" fill="#FDE6C4">
+    <rect x="0" y="0" width="26" height="305"/>
+    <rect x="58" y="0" width="26" height="305"/>
+    <rect x="330" y="0" width="26" height="305"/>
+    <rect x="390" y="0" width="26" height="305"/>
+    <rect x="450" y="0" width="26" height="305"/>
+    <rect x="510" y="0" width="26" height="305"/>
+    <rect x="756" y="0" width="26" height="305"/>
+  </g>
+  <!-- Baseboard -->
+  <rect x="0" y="286" width="800" height="20" fill="#FDF2E3" stroke="#D7B594" stroke-width="2"/>
+  <!-- Wood Floor -->
+  <rect x="0" y="305" width="800" height="145" fill="url(#floorGrad)"/>
+  <!-- Floor planks -->
+  <g stroke="#C99663" stroke-width="1.5" opacity="0.45">
+    <line x1="0" y1="338" x2="800" y2="338"/>
+    <line x1="0" y1="376" x2="800" y2="376"/>
+    <line x1="0" y1="418" x2="800" y2="418"/>
+    <line x1="150" y1="305" x2="120" y2="338"/>
+    <line x1="650" y1="305" x2="680" y2="338"/>
+    <line x1="90" y1="376" x2="55" y2="418"/>
+    <line x1="720" y1="376" x2="755" y2="418"/>
+  </g>
+
+  <!-- Large Sunlit Window (Left) -->
+  <g>
+    <!-- Window Exterior Scene -->
+    <g clip-path="url(#windowClip)">
+      <rect x="86" y="42" width="198" height="196" fill="url(#skyGrad)"/>
+      <!-- Glowing Sun -->
+      <circle cx="242" cy="82" r="24" fill="#FEF08A" opacity="0.5"/>
+      <circle cx="242" cy="82" r="15" fill="#FDE047"/>
+      <!-- Soft Clouds -->
+      <g fill="#FFFFFF" opacity="0.92">
+        <ellipse cx="145" cy="90" rx="28" ry="12"/>
+        <circle cx="134" cy="84" r="12"/>
+        <circle cx="152" cy="81" r="14"/>
+        <ellipse cx="215" cy="128" rx="22" ry="9"/>
+        <circle cx="210" cy="123" r="10"/>
+      </g>
+      <!-- Lush Garden Trees Outside -->
+      <circle cx="110" cy="215" r="46" fill="#4ADE80"/>
+      <circle cx="156" cy="222" r="38" fill="#22C55E"/>
+      <circle cx="255" cy="215" r="42" fill="#4ADE80"/>
+      <circle cx="210" cy="230" r="34" fill="#86EFAC"/>
+      <!-- Leaves peeking top left -->
+      <ellipse cx="102" cy="58" rx="22" ry="11" transform="rotate(24 102 58)" fill="#22C55E"/>
+      <ellipse cx="122" cy="48" rx="18" ry="9" transform="rotate(-12 122 48)" fill="#4ADE80"/>
+    </g>
+    <!-- Window Wooden Frame & Panes -->
+    <rect x="82" y="38" width="206" height="204" rx="12" fill="none" stroke="#92623A" stroke-width="8"/>
+    <rect x="86" y="42" width="198" height="196" rx="8" fill="none" stroke="#334155" stroke-width="2.5"/>
+    <line x1="185" y1="42" x2="185" y2="238" stroke="#92623A" stroke-width="6"/>
+    <line x1="86" y1="142" x2="284" y2="142" stroke="#92623A" stroke-width="6"/>
+    <line x1="185" y1="42" x2="185" y2="238" stroke="#334155" stroke-width="2"/>
+    <line x1="86" y1="142" x2="284" y2="142" stroke="#334155" stroke-width="2"/>
+    <!-- Window Sill -->
+    <rect x="70" y="236" width="230" height="14" rx="6" fill="#E8B884" stroke="#334155" stroke-width="2.5"/>
+    <!-- Curtain Rod -->
+    <line x1="56" y1="28" x2="314" y2="28" stroke="#784E2C" stroke-width="6" stroke-linecap="round"/>
+    <circle cx="54" cy="28" r="6" fill="#A67449" stroke="#334155" stroke-width="2"/>
+    <circle cx="316" cy="28" r="6" fill="#A67449" stroke="#334155" stroke-width="2"/>
+    <!-- Left Cream Curtain -->
+    <path d="M68,28 L122,28 C118,95 104,135 90,175 C102,215 106,255 96,282 L64,282 C58,215 62,115 68,28 Z" fill="url(#curtainGrad)" stroke="#334155" stroke-width="2.5" stroke-linejoin="round"/>
+    <path d="M84,30 C80,95 76,140 74,175 M100,30 C95,95 88,138 82,174" fill="none" stroke="#E5C07B" stroke-width="2" stroke-linecap="round"/>
+    <path d="M64,172 Q80,180 94,172" fill="none" stroke="#FB7185" stroke-width="5" stroke-linecap="round"/>
+    <!-- Right Cream Curtain -->
+    <path d="M248,28 L302,28 C308,115 312,215 306,282 L274,282 C264,255 268,215 280,175 C266,135 252,95 248,28 Z" fill="url(#curtainGrad)" stroke="#334155" stroke-width="2.5" stroke-linejoin="round"/>
+    <path d="M270,30 C275,95 282,138 288,174 M286,30 C290,95 294,140 296,175" fill="none" stroke="#E5C07B" stroke-width="2" stroke-linecap="round"/>
+    <path d="M276,172 Q290,180 306,172" fill="none" stroke="#FB7185" stroke-width="5" stroke-linecap="round"/>
+  </g>
+
+  <!-- Wall Framed Picture (Center Wall) -->
+  <g transform="translate(385, 68)">
+    <rect x="0" y="0" width="96" height="74" rx="8" fill="#D99B66" stroke="#334155" stroke-width="2.5"/>
+    <rect x="8" y="8" width="80" height="58" rx="4" fill="#FFFBEB" stroke="#B47B48" stroke-width="1.5"/>
+    <!-- Mini decorative rainbow & heart inside frame -->
+    <path d="M22,52 A26,26 0 0,1 74,52" fill="none" stroke="#FB7185" stroke-width="5" stroke-linecap="round"/>
+    <path d="M28,52 A20,20 0 0,1 68,52" fill="none" stroke="#FBBF24" stroke-width="5" stroke-linecap="round"/>
+    <path d="M34,52 A14,14 0 0,1 62,52" fill="none" stroke="#38BDF8" stroke-width="5" stroke-linecap="round"/>
+    <circle cx="24" cy="22" r="5" fill="#FDE047"/>
+  </g>
+
+  <!-- Wooden Bookshelf (Right) -->
+  <g transform="translate(562, 68)">
+    <!-- Back panel & outer wood -->
+    <rect x="0" y="0" width="186" height="226" rx="10" fill="url(#woodShelf)" stroke="#334155" stroke-width="2.5"/>
+    <rect x="12" y="14" width="162" height="58" rx="4" fill="#F7E4CC" stroke="#9C6538" stroke-width="2"/>
+    <rect x="12" y="84" width="162" height="58" rx="4" fill="#F7E4CC" stroke="#9C6538" stroke-width="2"/>
+    <rect x="12" y="154" width="162" height="58" rx="4" fill="#F7E4CC" stroke="#9C6538" stroke-width="2"/>
+    <!-- Shelf 1 Books -->
+    <rect x="20" y="24" width="15" height="46" rx="3" fill="#FB7185" stroke="#334155" stroke-width="2"/>
+    <rect x="36" y="30" width="13" height="40" rx="3" fill="#FBBF24" stroke="#334155" stroke-width="2"/>
+    <rect x="50" y="22" width="16" height="48" rx="3" fill="#38BDF8" stroke="#334155" stroke-width="2"/>
+    <rect x="67" y="28" width="14" height="42" rx="3" fill="#34D399" stroke="#334155" stroke-width="2"/>
+    <rect x="86" y="29" width="14" height="42" rx="3" transform="rotate(-14 93 50)" fill="#A78BFA" stroke="#334155" stroke-width="2"/>
+    <!-- Small decorative globe/ball on Shelf 1 -->
+    <circle cx="145" cy="52" r="16" fill="#60A5FA" stroke="#334155" stroke-width="2"/>
+    <path d="M135,44 Q146,50 140,62 M152,40 Q148,52 158,56" fill="none" stroke="#4ADE80" stroke-width="4" stroke-linecap="round"/>
+    <!-- Shelf 2 Books & Cute Toy -->
+    <rect x="20" y="98" width="44" height="12" rx="3" fill="#F472B6" stroke="#334155" stroke-width="2"/>
+    <rect x="24" y="110" width="48" height="13" rx="3" fill="#60A5FA" stroke="#334155" stroke-width="2"/>
+    <rect x="18" y="123" width="52" height="17" rx="3" fill="#FBBF24" stroke="#334155" stroke-width="2"/>
+    <rect x="108" y="96" width="15" height="44" rx="3" fill="#2DD4BF" stroke="#334155" stroke-width="2"/>
+    <rect x="124" y="92" width="14" height="48" rx="3" fill="#FB923C" stroke="#334155" stroke-width="2"/>
+    <rect x="139" y="100" width="16" height="40" rx="3" fill="#818CF8" stroke="#334155" stroke-width="2"/>
+    <rect x="156" y="95" width="12" height="45" rx="3" fill="#F43F5E" stroke="#334155" stroke-width="2"/>
+    <!-- Shelf 3 Woven Storage Basket -->
+    <rect x="22" y="168" width="76" height="42" rx="8" fill="#E8C39E" stroke="#334155" stroke-width="2"/>
+    <line x1="22" y1="182" x2="98" y2="182" stroke="#B68A5E" stroke-width="2"/>
+    <line x1="22" y1="196" x2="98" y2="196" stroke="#B68A5E" stroke-width="2"/>
+    <rect x="48" y="175" width="24" height="7" rx="3.5" fill="#9C6538"/>
+    <rect x="112" y="166" width="16" height="44" rx="3" fill="#38BDF8" stroke="#334155" stroke-width="2"/>
+    <rect x="129" y="172" width="15" height="38" rx="3" fill="#FBBF24" stroke="#334155" stroke-width="2"/>
+    <rect x="145" y="164" width="18" height="46" rx="3" fill="#34D399" stroke="#334155" stroke-width="2"/>
+    <!-- Potted Trailing Plant on Top of Shelf -->
+    <g transform="translate(112, -38)">
+      <path d="M12,14 L48,14 L43,38 L17,38 Z" fill="#F97316" stroke="#334155" stroke-width="2.5" stroke-linejoin="round"/>
+      <rect x="9" y="10" width="42" height="7" rx="3" fill="#FB923C" stroke="#334155" stroke-width="2"/>
+      <path d="M30,10 C18,-8 4,-2 8,10 C15,12 24,11 30,10 Z" fill="#22C55E" stroke="#334155" stroke-width="2"/>
+      <path d="M30,10 C28,-16 48,-12 44,4 C40,9 34,10 30,10 Z" fill="#4ADE80" stroke="#334155" stroke-width="2"/>
+      <path d="M44,12 C58,14 66,30 58,42 C52,32 48,22 44,12 Z" fill="#22C55E" stroke="#334155" stroke-width="2"/>
+    </g>
+  </g>
+
+  <!-- Potted Indoor Plant (Far Left) -->
+  <g transform="translate(16, 206)">
+    <!-- Leaves -->
+    <path d="M42,68 C22,42 12,18 28,8 C44,18 46,44 42,68 Z" fill="#22C55E" stroke="#334155" stroke-width="2.5"/>
+    <path d="M44,68 C58,36 74,18 82,28 C80,46 60,60 44,68 Z" fill="#4ADE80" stroke="#334155" stroke-width="2.5"/>
+    <path d="M40,70 C14,62 -2,52 6,38 C22,40 32,54 40,70 Z" fill="#16A34A" stroke="#334155" stroke-width="2.5"/>
+    <path d="M44,70 C62,56 84,54 88,68 C74,76 58,76 44,70 Z" fill="#22C55E" stroke="#334155" stroke-width="2.5"/>
+    <path d="M42,66 C38,34 44,2 56,2 C62,20 52,44 42,66 Z" fill="#4ADE80" stroke="#334155" stroke-width="2.5"/>
+    <!-- Terracotta Pot -->
+    <path d="M18,70 L68,70 L60,116 C59,120 55,122 50,122 L36,122 C31,122 27,120 26,116 Z" fill="#EA580C" stroke="#334155" stroke-width="2.5" stroke-linejoin="round"/>
+    <rect x="13" y="64" width="60" height="12" rx="5" fill="#FB923C" stroke="#334155" stroke-width="2.5"/>
+  </g>
+
+  <!-- Diagonal Golden Sunbeam Across Room -->
+  <polygon points="90,46 284,46 560,425 220,425" fill="url(#sunbeamGrad)" pointer-events="none"/>
+
+  <!-- ==================== LAYER 2: MIDGROUND ==================== -->
+  <!-- Cozy Woven Oval Rug -->
+  <g>
+    <ellipse cx="400" cy="368" rx="328" ry="74" fill="#D59E6A" opacity="0.45"/>
+    <ellipse cx="400" cy="364" rx="324" ry="70" fill="url(#rugGrad)" stroke="#C68E59" stroke-width="3"/>
+    <ellipse cx="400" cy="364" rx="284" ry="57" fill="none" stroke="#86EFAC" stroke-width="6" opacity="0.75"/>
+    <ellipse cx="400" cy="364" rx="250" ry="48" fill="none" stroke="#FDA4AF" stroke-width="4" stroke-dasharray="12 10" opacity="0.8"/>
+    <ellipse cx="400" cy="364" rx="215" ry="39" fill="#FFFDF5" opacity="0.65"/>
+  </g>
+
+  <!-- Ground Soft Shadows Under Family & Toys -->
+  <ellipse cx="400" cy="378" rx="225" ry="30" fill="url(#softShadow)"/>
+  <ellipse cx="662" cy="364" rx="38" ry="12" fill="url(#softShadow)"/>
+  <ellipse cx="145" cy="372" rx="52" ry="14" fill="url(#softShadow)"/>
+
+  <!-- Plush Cushions Behind Family -->
+  <rect x="165" y="276" width="66" height="58" rx="18" transform="rotate(-10 198 305)" fill="#BAE6FD" stroke="#334155" stroke-width="2.5"/>
+  <rect x="572" y="278" width="64" height="56" rx="18" transform="rotate(12 604 306)" fill="#FDE68A" stroke="#334155" stroke-width="2.5"/>
+
+  <!-- Cute Teddy Bear (Right side of rug) -->
+  <g transform="translate(632, 294)">
+    <!-- Ears -->
+    <circle cx="14" cy="14" r="10" fill="#C68B59" stroke="#334155" stroke-width="2.5"/>
+    <circle cx="14" cy="14" r="5" fill="#E8B88A"/>
+    <circle cx="48" cy="14" r="10" fill="#C68B59" stroke="#334155" stroke-width="2.5"/>
+    <circle cx="48" cy="14" r="5" fill="#E8B88A"/>
+    <!-- Body -->
+    <ellipse cx="31" cy="54" rx="22" ry="20" fill="#C68B59" stroke="#334155" stroke-width="2.5"/>
+    <ellipse cx="31" cy="55" rx="13" ry="12" fill="#E8B88A"/>
+    <!-- Legs -->
+    <ellipse cx="15" cy="68" rx="11" ry="8" fill="#C68B59" stroke="#334155" stroke-width="2.5"/>
+    <ellipse cx="47" cy="68" rx="11" ry="8" fill="#C68B59" stroke="#334155" stroke-width="2.5"/>
+    <!-- Arms -->
+    <ellipse cx="10" cy="48" rx="8" ry="6" transform="rotate(-25 10 48)" fill="#C68B59" stroke="#334155" stroke-width="2.5"/>
+    <ellipse cx="52" cy="48" rx="8" ry="6" transform="rotate(25 52 48)" fill="#C68B59" stroke="#334155" stroke-width="2.5"/>
+    <!-- Head -->
+    <circle cx="31" cy="28" r="20" fill="#C68B59" stroke="#334155" stroke-width="2.5"/>
+    <ellipse cx="31" cy="33" rx="9" ry="7" fill="#FDE6C4"/>
+    <ellipse cx="31" cy="30" rx="3.5" ry="2.5" fill="#334155"/>
+    <path d="M27,34 Q31,37 35,34" fill="none" stroke="#334155" stroke-width="1.8" stroke-linecap="round"/>
+    <circle cx="23" cy="25" r="2.5" fill="#1E293B"/>
+    <circle cx="39" cy="25" r="2.5" fill="#1E293B"/>
+    <!-- Little Red Bowtie -->
+    <polygon points="31,45 23,41 23,49" fill="#F43F5E" stroke="#334155" stroke-width="1.5"/>
+    <polygon points="31,45 39,41 39,49" fill="#F43F5E" stroke="#334155" stroke-width="1.5"/>
+    <circle cx="31" cy="45" r="2.8" fill="#FDA4AF" stroke="#334155" stroke-width="1.5"/>
+  </g>
+
+  <!-- Pastel Wooden Blocks (Left foreground of rug) -->
+  <g transform="translate(104, 332)">
+    <!-- Mint Cube -->
+    <rect x="4" y="24" width="32" height="32" rx="5" fill="#6EE7B7" stroke="#334155" stroke-width="2.5"/>
+    <circle cx="20" cy="40" r="7" fill="#D1FAE5"/>
+    <!-- Coral Cube -->
+    <rect x="38" y="26" width="32" height="32" rx="5" fill="#FDA4AF" stroke="#334155" stroke-width="2.5"/>
+    <polygon points="54,34 61,48 47,48" fill="#FFE4E6"/>
+    <!-- Yellow Roof Triangle on Top -->
+    <polygon points="37,2 58,26 16,26" fill="#FDE047" stroke="#334155" stroke-width="2.5" stroke-linejoin="round"/>
+    <!-- Sky-blue Block beside -->
+    <rect x="74" y="34" width="28" height="26" rx="5" transform="rotate(8 88 47)" fill="#7DD3FC" stroke="#334155" stroke-width="2.5"/>
+    <circle cx="88" cy="47" r="4.5" fill="#E0F2FE"/>
+  </g>
+
+  <!-- ==================== LAYER 3: FOREGROUND (FAMILY) ==================== -->
+
+  <!-- === MẸ (Left-Center, sitting warmly leaning toward children) === -->
+  <g id="mom">
+    <!-- Seated Skirt/Legs (#1E3A5F) -->
+    <path d="M190,356 C172,368 184,386 226,386 L288,382 C304,378 308,354 286,342 L222,336 Z" fill="#1E3A5F" stroke="#1E293B" stroke-width="2.8" stroke-linejoin="round"/>
+    <path d="M214,378 C240,378 264,374 282,366" fill="none" stroke="#334155" stroke-width="2.5" stroke-linecap="round"/>
+    <!-- Torso (Sky-blue top) -->
+    <path d="M212,262 C210,248 228,240 250,242 C272,244 286,258 288,284 L286,348 C260,354 224,354 202,344 C202,314 206,282 212,262 Z" fill="url(#momTop)" stroke="#1E293B" stroke-width="2.8" stroke-linejoin="round"/>
+    <!-- Soft Collar -->
+    <path d="M233,244 Q250,260 267,246" fill="#E0F2FE" stroke="#1E293B" stroke-width="2.3" stroke-linecap="round"/>
+    <!-- Back Hair Bun -->
+    <circle cx="212" cy="198" r="18" fill="#1E293B" stroke="#1E293B" stroke-width="2.5"/>
+    <path d="M204,192 Q212,186 220,192" fill="none" stroke="#334155" stroke-width="2.5" stroke-linecap="round"/>
+    <!-- Small Cream Hair Clip -->
+    <ellipse cx="225" cy="196" rx="4.5" ry="7" transform="rotate(-15 225 196)" fill="#FDE68A" stroke="#1E293B" stroke-width="1.8"/>
+    <!-- Neck -->
+    <rect x="242" y="226" width="18" height="20" rx="7" fill="#F3BC96" stroke="#1E293B" stroke-width="2.5"/>
+    <!-- Head -->
+    <circle cx="254" cy="198" r="34" fill="#FBD3B6" stroke="#1E293B" stroke-width="2.8"/>
+    <!-- Hair Cap & Neat Side Sweep -->
+    <path d="M220,198 C218,164 246,156 270,164 C284,170 290,184 287,196 C276,184 264,180 248,182 C238,184 228,192 220,198 Z" fill="#1E293B" stroke="#1E293B" stroke-width="2.5" stroke-linejoin="round"/>
+    <path d="M236,168 Q256,162 274,172" fill="none" stroke="#334155" stroke-width="2.5" stroke-linecap="round"/>
+    <!-- Ear -->
+    <circle cx="222" cy="202" r="6" fill="#FBD3B6" stroke="#1E293B" stroke-width="2.2"/>
+    <!-- Mom's Loving Face -->
+    <circle cx="246" cy="200" r="3.6" fill="#1E293B"/>
+    <circle cx="247.3" cy="198.7" r="1.3" fill="#FFFFFF"/>
+    <circle cx="271" cy="200" r="3.6" fill="#1E293B"/>
+    <circle cx="272.3" cy="198.7" r="1.3" fill="#FFFFFF"/>
+    <!-- Eyebrows -->
+    <path d="M240,190 Q246,187 252,190" fill="none" stroke="#1E293B" stroke-width="2.2" stroke-linecap="round"/>
+    <path d="M265,190 Q271,187 277,190" fill="none" stroke="#1E293B" stroke-width="2.2" stroke-linecap="round"/>
+    <!-- Blush -->
+    <ellipse cx="238" cy="209" rx="6.5" ry="4" fill="#FCA5A5" opacity="0.55"/>
+    <ellipse cx="278" cy="209" rx="6.5" ry="4" fill="#FCA5A5" opacity="0.55"/>
+    <!-- Warm Smile -->
+    <path d="M250,213 Q259,224 269,213" fill="#FB7185" stroke="#1E293B" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Mom's Left Arm (Reaching gently toward Bé Bi & the book) -->
+    <path d="M276,266 C298,282 318,302 332,320" fill="none" stroke="#0284C7" stroke-width="22" stroke-linecap="round"/>
+    <path d="M276,266 C298,282 318,302 332,320" fill="none" stroke="#38BDF8" stroke-width="17" stroke-linecap="round"/>
+    <path d="M284,258 C306,274 326,294 340,313 M268,274 C290,290 308,308 322,326" fill="none" stroke="#1E293B" stroke-width="2.6" stroke-linecap="round"/>
+    <!-- Mom's Right Arm (Resting gently near Bé Bi) -->
+    <path d="M214,274 C198,304 206,336 244,344" fill="none" stroke="#38BDF8" stroke-width="20" stroke-linecap="round"/>
+    <path d="M206,268 C188,304 198,344 244,352 M224,280 C210,304 218,326 248,334" fill="none" stroke="#1E293B" stroke-width="2.6" stroke-linecap="round"/>
+    <!-- Mom's Hand -->
+    <ellipse cx="254" cy="343" rx="11" ry="8" fill="#FBD3B6" stroke="#1E293B" stroke-width="2.4"/>
+  </g>
+
+  <!-- === BỐ (Right-Center, sitting warmly leaning toward children) === -->
+  <g id="dad">
+    <!-- Seated Navy Pants (#334155) -->
+    <path d="M510,342 C490,356 496,380 518,384 L588,388 C624,386 632,366 610,350 L562,334 Z" fill="#334155" stroke="#1E293B" stroke-width="2.8" stroke-linejoin="round"/>
+    <path d="M526,374 C550,378 576,376 598,368" fill="none" stroke="#1E293B" stroke-width="2.5" stroke-linecap="round"/>
+    <!-- Torso (Warm Mustard Shirt #F59E0B) -->
+    <path d="M512,272 C516,248 532,236 558,236 C582,236 600,252 604,280 L602,348 C574,356 536,354 510,344 Z" fill="url(#dadTop)" stroke="#1E293B" stroke-width="2.8" stroke-linejoin="round"/>
+    <!-- Shirt Collar -->
+    <path d="M536,238 L552,254 L568,238" fill="#FEF3C7" stroke="#1E293B" stroke-width="2.3" stroke-linejoin="round"/>
+    <!-- Neck -->
+    <rect x="542" y="218" width="20" height="22" rx="8" fill="#F3BC96" stroke="#1E293B" stroke-width="2.5"/>
+    <!-- Head -->
+    <circle cx="548" cy="190" r="36" fill="#FBD3B6" stroke="#1E293B" stroke-width="2.8"/>
+    <!-- Short Neat Hair -->
+    <path d="M514,186 C512,154 538,144 566,152 C584,158 590,174 584,196 C580,180 568,172 548,172 C532,172 522,178 514,186 Z" fill="#1E293B" stroke="#1E293B" stroke-width="2.5" stroke-linejoin="round"/>
+    <path d="M532,158 Q554,152 572,164" fill="none" stroke="#334155" stroke-width="2.6" stroke-linecap="round"/>
+    <!-- Ear -->
+    <circle cx="582" cy="194" r="6.5" fill="#FBD3B6" stroke="#1E293B" stroke-width="2.2"/>
+    <!-- Dad's Joyful Face -->
+    <circle cx="530" cy="192" r="3.8" fill="#1E293B"/>
+    <circle cx="531.3" cy="190.6" r="1.4" fill="#FFFFFF"/>
+    <circle cx="556" cy="192" r="3.8" fill="#1E293B"/>
+    <circle cx="557.3" cy="190.6" r="1.4" fill="#FFFFFF"/>
+    <!-- Eyebrows -->
+    <path d="M523,181 Q530,178 537,181" fill="none" stroke="#1E293B" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M549,181 Q556,178 563,181" fill="none" stroke="#1E293B" stroke-width="2.5" stroke-linecap="round"/>
+    <!-- Blush -->
+    <ellipse cx="521" cy="202" rx="6.5" ry="4" fill="#FCA5A5" opacity="0.5"/>
+    <ellipse cx="564" cy="202" rx="6.5" ry="4" fill="#FCA5A5" opacity="0.5"/>
+    <!-- Big Warm Smile -->
+    <path d="M532,205 Q543,219 556,205 Z" fill="#FB7185" stroke="#1E293B" stroke-width="2.3" stroke-linejoin="round"/>
+    <path d="M536,206 Q543,210 552,206" fill="#FFFFFF"/>
+    <!-- Dad's Outer Arm (Hugging around Bé Bông warmly) -->
+    <path d="M594,274 C612,308 598,342 560,348" fill="none" stroke="#F59E0B" stroke-width="22" stroke-linecap="round"/>
+    <path d="M604,268 C624,308 608,350 560,358 M584,280 C598,308 586,332 556,338" fill="none" stroke="#1E293B" stroke-width="2.6" stroke-linecap="round"/>
+    <ellipse cx="550" cy="348" rx="11" ry="8" fill="#FBD3B6" stroke="#1E293B" stroke-width="2.4"/>
+    <!-- Dad's Inner Arm pointing gently to the book -->
+    <path d="M518,266 C500,288 486,312 468,332" fill="none" stroke="#D97706" stroke-width="21" stroke-linecap="round"/>
+    <path d="M518,266 C500,288 486,312 468,332" fill="none" stroke="#F59E0B" stroke-width="16" stroke-linecap="round"/>
+    <path d="M510,258 C492,280 478,304 460,324 M526,274 C508,296 494,318 476,338" fill="none" stroke="#1E293B" stroke-width="2.6" stroke-linecap="round"/>
+  </g>
+
+  <!-- === BÉ BÔNG (5yo, Center-Right, Twin Pigtails + Coral Dress) === -->
+  <g id="be-bong">
+    <!-- Twin Pigtails -->
+    <path d="M424,234 C402,226 392,248 402,262 C412,268 424,256 428,244 Z" fill="#1E293B" stroke="#1E293B" stroke-width="2.4"/>
+    <path d="M484,234 C506,226 516,248 506,262 C496,268 484,256 480,244 Z" fill="#1E293B" stroke="#1E293B" stroke-width="2.4"/>
+    <!-- Red/Pink Ribbons (#F43F5E) -->
+    <circle cx="424" cy="236" r="6" fill="#F43F5E" stroke="#1E293B" stroke-width="2"/>
+    <circle cx="484" cy="236" r="6" fill="#F43F5E" stroke="#1E293B" stroke-width="2"/>
+    <!-- Seated Legs -->
+    <path d="M426,356 C418,370 432,384 460,382 L496,376 C508,370 504,354 486,350 Z" fill="#FBD3B6" stroke="#1E293B" stroke-width="2.5"/>
+    <!-- Dress (#FB7185) -->
+    <path d="M430,290 C432,278 446,274 456,274 C468,274 480,280 484,292 L498,354 C474,364 434,362 414,352 Z" fill="url(#bongDress)" stroke="#1E293B" stroke-width="2.6" stroke-linejoin="round"/>
+    <!-- Cute Yellow Collar & Little Flower -->
+    <path d="M442,276 Q456,288 470,276" fill="#FEF08A" stroke="#1E293B" stroke-width="2"/>
+    <circle cx="456" cy="312" r="6" fill="#FDE047"/>
+    <circle cx="456" cy="312" r="2.5" fill="#FB7185"/>
+    <!-- Head -->
+    <circle cx="454" cy="248" r="29" fill="#FBD3B6" stroke="#1E293B" stroke-width="2.6"/>
+    <!-- Cute Bangs -->
+    <path d="M425,244 C426,218 444,214 456,214 C472,214 484,224 483,244 C474,234 466,232 456,234 C446,232 434,234 425,244 Z" fill="#1E293B" stroke="#1E293B" stroke-width="2.4" stroke-linejoin="round"/>
+    <path d="M440,222 Q456,218 470,224" fill="none" stroke="#334155" stroke-width="2" stroke-linecap="round"/>
+    <!-- Sparkling Eyes -->
+    <circle cx="443" cy="251" r="3.6" fill="#1E293B"/>
+    <circle cx="444.2" cy="249.6" r="1.4" fill="#FFFFFF"/>
+    <circle cx="465" cy="251" r="3.6" fill="#1E293B"/>
+    <circle cx="466.2" cy="249.6" r="1.4" fill="#FFFFFF"/>
+    <!-- Rosy Cheeks -->
+    <ellipse cx="435" cy="259" rx="5.5" ry="3.5" fill="#FCA5A5" opacity="0.6"/>
+    <ellipse cx="473" cy="259" rx="5.5" ry="3.5" fill="#FCA5A5" opacity="0.6"/>
+    <!-- Excited Smile -->
+    <path d="M446,262 Q454,272 462,262 Z" fill="#F43F5E" stroke="#1E293B" stroke-width="2.1" stroke-linejoin="round"/>
+    <!-- Arms reaching eagerly toward the open book -->
+    <path d="M432,294 C420,310 416,326 420,342" fill="none" stroke="#FBD3B6" stroke-width="13" stroke-linecap="round"/>
+    <path d="M426,292 C414,308 410,326 414,342 M438,296 C428,312 424,326 427,342" fill="none" stroke="#1E293B" stroke-width="2.4" stroke-linecap="round"/>
+    <circle cx="420" cy="346" r="7" fill="#FBD3B6" stroke="#1E293B" stroke-width="2.2"/>
+    <path d="M478,296 C488,314 480,334 466,344" fill="none" stroke="#FBD3B6" stroke-width="13" stroke-linecap="round"/>
+    <path d="M484,294 C495,314 486,338 470,349 M472,300 C480,314 474,328 462,338" fill="none" stroke="#1E293B" stroke-width="2.4" stroke-linecap="round"/>
+    <circle cx="464" cy="345" r="7" fill="#FBD3B6" stroke="#1E293B" stroke-width="2.2"/>
+  </g>
+
+  <!-- === BÉ BI (2yo, Center-Left, Hair Sprout + Teal Overalls) === -->
+  <g id="be-bi">
+    <!-- Seated Chubby Legs -->
+    <ellipse cx="322" cy="370" rx="18" ry="11" fill="#FBD3B6" stroke="#1E293B" stroke-width="2.4"/>
+    <ellipse cx="364" cy="374" rx="18" ry="11" fill="#FBD3B6" stroke="#1E293B" stroke-width="2.4"/>
+    <!-- White Tee Under Overalls -->
+    <path d="M320,304 C324,292 338,288 352,290 C366,292 374,302 376,318 L372,356 L320,356 Z" fill="#FFFFFF" stroke="#1E293B" stroke-width="2.5"/>
+    <!-- Teal Overalls (#2DD4BF) -->
+    <path d="M324,316 L368,316 L376,364 C358,374 328,372 314,362 Z" fill="url(#biOverall)" stroke="#1E293B" stroke-width="2.6" stroke-linejoin="round"/>
+    <!-- Straps & Buttons -->
+    <rect x="330" y="294" width="8" height="24" rx="3" fill="#2DD4BF" stroke="#1E293B" stroke-width="2"/>
+    <rect x="356" y="294" width="8" height="24" rx="3" fill="#2DD4BF" stroke="#1E293B" stroke-width="2"/>
+    <circle cx="334" cy="318" r="2.6" fill="#FDE047" stroke="#1E293B" stroke-width="1.4"/>
+    <circle cx="360" cy="318" r="2.6" fill="#FDE047" stroke="#1E293B" stroke-width="1.4"/>
+    <!-- Pocket -->
+    <path d="M337,330 L357,330 L357,342 C357,348 337,348 337,342 Z" fill="#99F6E4" stroke="#1E293B" stroke-width="1.8"/>
+    <!-- Head -->
+    <circle cx="348" cy="264" r="27" fill="#FBD3B6" stroke="#1E293B" stroke-width="2.6"/>
+    <!-- Cute Hair + Little Sprout Tuft -->
+    <path d="M322,260 C322,238 338,232 350,232 C364,232 375,242 374,260 C364,250 356,248 346,250 C338,248 330,252 322,260 Z" fill="#1E293B" stroke="#1E293B" stroke-width="2.3" stroke-linejoin="round"/>
+    <path d="M348,233 C345,222 356,216 361,224 C355,224 352,228 352,234" fill="#1E293B" stroke="#1E293B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Baby Eyes -->
+    <circle cx="338" cy="267" r="3.5" fill="#1E293B"/>
+    <circle cx="339.2" cy="265.7" r="1.3" fill="#FFFFFF"/>
+    <circle cx="359" cy="267" r="3.5" fill="#1E293B"/>
+    <circle cx="360.2" cy="265.7" r="1.3" fill="#FFFFFF"/>
+    <!-- Rosy Baby Cheeks -->
+    <ellipse cx="330" cy="274" rx="5.5" ry="3.6" fill="#FCA5A5" opacity="0.65"/>
+    <ellipse cx="366" cy="274" rx="5.5" ry="3.6" fill="#FCA5A5" opacity="0.65"/>
+    <!-- Happy Baby Giggle -->
+    <path d="M342,276 Q349,286 356,276 Z" fill="#FB7185" stroke="#1E293B" stroke-width="2" stroke-linejoin="round"/>
+    <!-- Raised Happy Arm (Left) -->
+    <path d="M322,306 C306,298 298,284 304,274" fill="none" stroke="#FBD3B6" stroke-width="12" stroke-linecap="round"/>
+    <path d="M318,312 C300,302 292,286 298,274 M326,300 C314,294 306,284 310,276" fill="none" stroke="#1E293B" stroke-width="2.3" stroke-linecap="round"/>
+    <circle cx="304" cy="272" r="6.5" fill="#FBD3B6" stroke="#1E293B" stroke-width="2.2"/>
+    <!-- Pointing Arm (Right, toward book) -->
+    <path d="M372,312 C382,324 384,336 382,348" fill="none" stroke="#FBD3B6" stroke-width="12" stroke-linecap="round"/>
+    <path d="M378,310 C388,324 390,338 388,350 M366,316 C374,326 376,336 375,346" fill="none" stroke="#1E293B" stroke-width="2.3" stroke-linecap="round"/>
+    <circle cx="381" cy="350" r="6.5" fill="#FBD3B6" stroke="#1E293B" stroke-width="2.2"/>
+  </g>
+
+  <!-- === COLORFUL OPEN PICTURE BOOK (Center Foreground) === -->
+  <g transform="translate(324, 344)">
+    <!-- Book Shadow -->
+    <ellipse cx="78" cy="58" rx="84" ry="13" fill="#7C4D25" opacity="0.22"/>
+    <!-- Hardcover Backing -->
+    <path d="M4,42 L74,56 L152,42 L144,6 L78,18 L12,6 Z" fill="#F43F5E" stroke="#1E293B" stroke-width="2.6" stroke-linejoin="round"/>
+    <!-- Left Open Page -->
+    <path d="M12,38 C32,34 56,40 76,50 L76,12 C56,4 34,2 16,6 Z" fill="#FFFDF7" stroke="#1E293B" stroke-width="2.4" stroke-linejoin="round"/>
+    <!-- Right Open Page -->
+    <path d="M144,38 C124,34 100,40 76,50 L76,12 C98,4 122,2 140,6 Z" fill="#FFFDF7" stroke="#1E293B" stroke-width="2.4" stroke-linejoin="round"/>
+    <!-- Colorful Mini Illustrations on Left Page (Sun, Rainbow, Hill - NO TEXT) -->
+    <path d="M24,32 Q46,16 68,36 L22,36 Z" fill="#86EFAC"/>
+    <circle cx="34" cy="17" r="6" fill="#FDE047"/>
+    <path d="M42,26 A14,14 0 0,1 66,28" fill="none" stroke="#FB7185" stroke-width="3" stroke-linecap="round"/>
+    <path d="M46,27 A10,10 0 0,1 63,29" fill="none" stroke="#38BDF8" stroke-width="3" stroke-linecap="round"/>
+    <!-- Colorful Mini Illustrations on Right Page (Little Tree, Cloud, Bird - NO TEXT) -->
+    <path d="M84,36 Q108,22 134,34 L132,38 L84,42 Z" fill="#A7F3D0"/>
+    <rect x="112" y="24" width="4" height="10" fill="#B45309"/>
+    <circle cx="114" cy="20" r="8" fill="#22C55E"/>
+    <ellipse cx="98" cy="17" rx="8" ry="4.5" fill="#BAE6FD"/>
+    <circle cx="94" cy="28" r="4" fill="#FBBF24"/>
+  </g>
+
+  <!-- Dad's Gentle Hand Resting Near Book Corner -->
+  <ellipse cx="465" cy="336" rx="10" ry="7.5" fill="#FBD3B6" stroke="#1E293B" stroke-width="2.3"/>
+  <!-- Mom's Gentle Hand Resting Near Bé Bi's Shoulder -->
+  <ellipse cx="332" cy="320" rx="10" ry="7.5" fill="#FBD3B6" stroke="#1E293B" stroke-width="2.3"/>
+
+  <!-- Floating Warm Hearts & Golden Sparkles (Love & Togetherness) -->
+  <g>
+    <path d="M398,170 C398,163 388,160 385,167 C382,160 372,163 372,170 C372,178 385,186 385,186 C385,186 398,178 398,170 Z" fill="#FB7185" opacity="0.88"/>
+    <path d="M430,148 C430,143 423,141 421,146 C419,141 412,143 412,148 C412,154 421,160 421,160 C421,160 430,154 430,148 Z" fill="#FDA4AF" opacity="0.82"/>
+    <path d="M352,188 C352,184 346,182 344,186 C342,182 336,184 336,188 C336,193 344,198 344,198 C344,198 352,193 352,188 Z" fill="#FBBF24" opacity="0.85"/>
+    <!-- Sparkles -->
+    <path d="M466,182 L469,174 L472,182 L480,185 L472,188 L469,196 L466,188 L458,185 Z" fill="#FDE047"/>
+    <path d="M312,202 L314,196 L316,202 L322,204 L316,206 L314,212 L312,206 L306,204 Z" fill="#FDE047"/>
+  </g>
+</svg>

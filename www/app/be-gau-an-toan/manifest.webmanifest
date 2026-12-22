@@ -1,0 +1,19 @@
+﻿{
+  "name": "Bác Gấu An Toàn",
+  "short_name": "Bác Gấu",
+  "description": "Giáo dục an toàn sinh hoạt cho trẻ mầm non và tiểu học.",
+  "lang": "vi",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#fff8e9",
+  "theme_color": "#fff8e9",
+  "icons": [
+    {
+      "src": "./favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

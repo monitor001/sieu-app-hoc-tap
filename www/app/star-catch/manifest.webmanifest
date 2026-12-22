@@ -1,0 +1,20 @@
+{
+  "name": "GA3c Game Vui - Star Catch",
+  "short_name": "Game Vui",
+  "description": "Game Box mini: tr? ch?i gi?i tr? v? h?c t?p cho b?, ch?i tr?c ti?p tr?n tr?nh duy?t.",
+  "lang": "vi",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0f1028",
+  "theme_color": "#24124a",
+  "orientation": "any",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

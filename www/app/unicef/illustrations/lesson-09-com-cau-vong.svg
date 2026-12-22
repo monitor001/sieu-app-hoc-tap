@@ -1,0 +1,376 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450" overflow="hidden">
+  <defs>
+    <!-- Dining Room Background Gradients -->
+    <linearGradient id="diningWall" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFBEB"/>
+      <stop offset="65%" stop-color="#FEF3C7"/>
+      <stop offset="100%" stop-color="#FDE68A"/>
+    </linearGradient>
+    <radialGradient id="lampGlow" cx="50%" cy="22%" r="55%">
+      <stop offset="0%" stop-color="#FEF08A" stop-opacity="0.58"/>
+      <stop offset="60%" stop-color="#FEF08A" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#FEF08A" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="tableWood" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F3CE9B"/>
+      <stop offset="55%" stop-color="#E5B375"/>
+      <stop offset="100%" stop-color="#D49A58"/>
+    </linearGradient>
+    <linearGradient id="skyGarden" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#7DD3FC"/>
+      <stop offset="100%" stop-color="#E0F2FE"/>
+    </linearGradient>
+    <linearGradient id="plateRim" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#E2E8F0"/>
+    </linearGradient>
+    <linearGradient id="soupGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#86EFAC"/>
+      <stop offset="100%" stop-color="#22C55E"/>
+    </linearGradient>
+    <radialGradient id="dishShadow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#925E2E" stop-opacity="0.32"/>
+      <stop offset="100%" stop-color="#925E2E" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- ==================== LAYER 1: BACKGROUND (COZY VIETNAMESE DINING ROOM) ==================== -->
+  <rect x="0" y="0" width="800" height="450" fill="url(#diningWall)"/>
+  <!-- Warm ambient lamp glow -->
+  <rect x="0" y="0" width="800" height="450" fill="url(#lampGlow)"/>
+
+  <!-- Window on Left Wall -->
+  <g id="dining-window">
+    <rect x="46" y="42" width="164" height="148" rx="10" fill="url(#skyGarden)" stroke="#925E2E" stroke-width="5"/>
+    <!-- Trees outside window -->
+    <circle cx="88" cy="146" r="32" fill="#4ADE80"/>
+    <circle cx="136" cy="158" r="28" fill="#22C55E"/>
+    <circle cx="182" cy="142" r="30" fill="#4ADE80"/>
+    <circle cx="176" cy="76" r="14" fill="#FDE047"/>
+    <!-- Window pane dividers -->
+    <line x1="128" y1="42" x2="128" y2="190" stroke="#925E2E" stroke-width="4"/>
+    <line x1="46" y1="116" x2="210" y2="116" stroke="#925E2E" stroke-width="4"/>
+    <!-- Pastel mint curtains -->
+    <path d="M40 36 L80 36 Q70 110 50 198 L38 198 Z" fill="#A7F3D0" stroke="#334155" stroke-width="2.2"/>
+    <path d="M216 36 L176 36 Q186 110 206 198 L218 198 Z" fill="#A7F3D0" stroke="#334155" stroke-width="2.2"/>
+    <!-- Curtain rod -->
+    <rect x="30" y="32" width="196" height="8" rx="4" fill="#B45309" stroke="#334155" stroke-width="2"/>
+  </g>
+
+  <!-- Cozy Shelf on Right Wall with Flowers & Teapot -->
+  <g id="right-shelf">
+    <rect x="598" y="138" width="162" height="12" rx="4" fill="#C98A55" stroke="#334155" stroke-width="2.2"/>
+    <!-- Small white ceramic teapot -->
+    <ellipse cx="642" cy="122" rx="18" ry="15" fill="#FFFFFF" stroke="#334155" stroke-width="2.2"/>
+    <path d="M624 120 Q612 114 614 106" fill="none" stroke="#334155" stroke-width="3" stroke-linecap="round"/>
+    <path d="M659 114 Q672 118 662 130" fill="none" stroke="#334155" stroke-width="2.4"/>
+    <ellipse cx="642" cy="107" rx="9" ry="4" fill="#38BDF8" stroke="#334155" stroke-width="2"/>
+    <!-- Small flower vase with daisies -->
+    <path d="M706 138 L712 108 L732 108 L738 138 Z" fill="#7DD3FC" stroke="#334155" stroke-width="2.2"/>
+    <line x1="718" y1="108" x2="710" y2="86" stroke="#16A34A" stroke-width="2.5"/>
+    <line x1="726" y1="108" x2="736" y2="84" stroke="#16A34A" stroke-width="2.5"/>
+    <circle cx="710" cy="84" r="7" fill="#FFFFFF" stroke="#F59E0B" stroke-width="2"/>
+    <circle cx="710" cy="84" r="3" fill="#FBBF24"/>
+    <circle cx="736" cy="82" r="7" fill="#FEF08A" stroke="#F97316" stroke-width="2"/>
+    <circle cx="736" cy="82" r="3" fill="#F97316"/>
+  </g>
+
+  <!-- Hanging Dining Pendant Lamp (Top Center) -->
+  <g id="pendant-lamp">
+    <line x1="400" y1="0" x2="400" y2="42" stroke="#334155" stroke-width="3"/>
+    <path d="M358 76 Q400 32 442 76 Z" fill="#F59E0B" stroke="#334155" stroke-width="2.6" stroke-linejoin="round"/>
+    <ellipse cx="400" cy="76" rx="42" ry="7" fill="#FEF08A" stroke="#334155" stroke-width="2"/>
+  </g>
+
+  <!-- ==================== LAYER 2: FAMILY CHARACTERS BEHIND TABLE ==================== -->
+
+  <!-- MOM (Left side of table, sky-blue blouse, low bun hair, warmly smiling) -->
+  <g id="mom-character">
+    <!-- Chair back -->
+    <rect x="108" y="216" width="124" height="90" rx="14" fill="#B87642" stroke="#334155" stroke-width="2.6"/>
+    <!-- Mom's Torso (Sky blue #38BDF8) -->
+    <path d="M126 232 Q170 218 216 234 L228 312 L114 312 Z" fill="#38BDF8" stroke="#1E293B" stroke-width="2.8" stroke-linejoin="round"/>
+    <!-- Collar V detail -->
+    <path d="M154 226 L172 246 L190 226" fill="#E0F2FE" stroke="#1E293B" stroke-width="2.2" stroke-linejoin="round"/>
+    <!-- Neck -->
+    <rect x="160" y="198" width="22" height="28" rx="8" fill="#F3BC96" stroke="#1E293B" stroke-width="2.4"/>
+    <!-- Low hair bun behind head -->
+    <circle cx="132" cy="184" r="19" fill="#1E293B" stroke="#1E293B" stroke-width="2.2"/>
+    <path d="M140 170 Q150 182 142 196" fill="none" stroke="#FB7185" stroke-width="4" stroke-linecap="round"/>
+    <!-- Mom's Head -->
+    <g transform="translate(174, 166) rotate(5)">
+      <ellipse cx="0" cy="0" rx="34" ry="37" fill="#FBD3B6" stroke="#1E293B" stroke-width="2.8"/>
+      <!-- Soft rosy cheeks -->
+      <ellipse cx="-14" cy="10" rx="7.5" ry="4.5" fill="#FCA5A5" opacity="0.55"/>
+      <ellipse cx="18" cy="10" rx="7.5" ry="4.5" fill="#FCA5A5" opacity="0.55"/>
+      <!-- Smooth dark hair parted gracefully -->
+      <path d="M-35 2 Q-38 -34 -4 -39 Q32 -40 35 -6 Q24 -18 8 -20 Q-14 -16 -24 2 Q-28 12 -34 10 Z" fill="#1E293B" stroke="#1E293B" stroke-width="2.2"/>
+      <path d="M-12 -28 Q6 -34 22 -22" fill="none" stroke="#334155" stroke-width="3" stroke-linecap="round"/>
+      <!-- Warm gentle eyes looking at Be Bong -->
+      <circle cx="-4" cy="-2" r="4" fill="#1E293B"/>
+      <circle cx="-2.6" cy="-3.4" r="1.5" fill="#FFFFFF"/>
+      <circle cx="18" cy="-2" r="4" fill="#1E293B"/>
+      <circle cx="19.4" cy="-3.4" r="1.5" fill="#FFFFFF"/>
+      <!-- Gentle smile -->
+      <path d="M-2 14 Q8 23 19 14" fill="none" stroke="#1E293B" stroke-width="2.5" stroke-linecap="round"/>
+    </g>
+    <!-- Mom's hand holding wooden chopsticks gently -->
+    <path d="M214 252 Q242 268 252 292" fill="none" stroke="#38BDF8" stroke-width="22" stroke-linecap="round"/>
+    <path d="M214 242 Q244 260 258 286" fill="none" stroke="#1E293B" stroke-width="2.5" stroke-linecap="round"/>
+    <circle cx="256" cy="296" r="11" fill="#FBD3B6" stroke="#1E293B" stroke-width="2.4"/>
+    <line x1="244" y1="286" x2="296" y2="306" stroke="#92400E" stroke-width="3" stroke-linecap="round"/>
+    <line x1="242" y1="294" x2="294" y2="312" stroke="#B45309" stroke-width="3" stroke-linecap="round"/>
+  </g>
+
+  <!-- DAD (Right side of table, warm mustard yellow shirt #F59E0B, cheerful & encouraging) -->
+  <g id="dad-character">
+    <!-- Chair back -->
+    <rect x="568" y="216" width="124" height="90" rx="14" fill="#B87642" stroke="#334155" stroke-width="2.6"/>
+    <!-- Dad's Torso (Mustard yellow #F59E0B) -->
+    <path d="M582 230 Q630 214 678 232 L690 314 L570 314 Z" fill="#F59E0B" stroke="#1E293B" stroke-width="2.8" stroke-linejoin="round"/>
+    <path d="M610 226 Q630 242 650 226" fill="none" stroke="#FEF3C7" stroke-width="3.2" stroke-linecap="round"/>
+    <!-- Neck -->
+    <rect x="618" y="196" width="24" height="28" rx="8" fill="#F3BC96" stroke="#1E293B" stroke-width="2.4"/>
+    <!-- Dad's Head -->
+    <g transform="translate(626, 162) rotate(-5)">
+      <circle cx="35" cy="4" r="8" fill="#FBD3B6" stroke="#1E293B" stroke-width="2.4"/>
+      <ellipse cx="0" cy="0" rx="35" ry="38" fill="#FBD3B6" stroke="#1E293B" stroke-width="2.8"/>
+      <ellipse cx="-18" cy="11" rx="7.5" ry="4.5" fill="#FCA5A5" opacity="0.55"/>
+      <ellipse cx="14" cy="11" rx="7" ry="4.5" fill="#FCA5A5" opacity="0.45"/>
+      <!-- Neat short dark hair -->
+      <path d="M-36 -6 Q-36 -38 2 -42 Q36 -40 37 -4 Q32 4 28 -4 Q16 -20 -6 -20 Q-24 -18 -34 -2 Z" fill="#1E293B" stroke="#1E293B" stroke-width="2.2"/>
+      <path d="M-16 -30 Q2 -36 18 -26" fill="none" stroke="#334155" stroke-width="3.5" stroke-linecap="round"/>
+      <!-- Eyebrows & joyful eyes -->
+      <path d="M-24 -12 Q-17 -16 -10 -12" fill="none" stroke="#1E293B" stroke-width="2.4" stroke-linecap="round"/>
+      <path d="M-2 -12 Q5 -16 12 -12" fill="none" stroke="#1E293B" stroke-width="2.4" stroke-linecap="round"/>
+      <circle cx="-16" cy="-2" r="4.2" fill="#1E293B"/>
+      <circle cx="-17.4" cy="-3.4" r="1.5" fill="#FFFFFF"/>
+      <circle cx="5" cy="-2" r="4.2" fill="#1E293B"/>
+      <circle cx="3.6" cy="-3.4" r="1.5" fill="#FFFFFF"/>
+      <!-- Big warm laugh/smile -->
+      <path d="M-18 14 Q-6 26 8 14 Z" fill="#FFFFFF" stroke="#1E293B" stroke-width="2.4" stroke-linejoin="round"/>
+    </g>
+    <!-- Dad's encouraging hand gesture -->
+    <path d="M582 252 Q554 268 544 292" fill="none" stroke="#F59E0B" stroke-width="22" stroke-linecap="round"/>
+    <path d="M582 242 Q550 260 538 286" fill="none" stroke="#1E293B" stroke-width="2.5" stroke-linecap="round"/>
+    <circle cx="540" cy="294" r="11" fill="#FBD3B6" stroke="#1E293B" stroke-width="2.4"/>
+  </g>
+
+  <!-- BE BONG (Center, sitting happily in booster chair, twin pigtails with red bows, coral shirt, holding spoon!) -->
+  <g id="be-bong-character">
+    <!-- Booster Chair Back -->
+    <rect x="342" y="218" width="116" height="84" rx="16" fill="#38BDF8" stroke="#334155" stroke-width="2.6"/>
+    <!-- Twin Pigtails -->
+    <circle cx="354" cy="176" r="17" fill="#1E293B" stroke="#1E293B" stroke-width="2.2"/>
+    <circle cx="446" cy="176" r="17" fill="#1E293B" stroke="#1E293B" stroke-width="2.2"/>
+    <!-- Red Bows (#F43F5E) -->
+    <g fill="#F43F5E" stroke="#1E293B" stroke-width="2">
+      <ellipse cx="362" cy="166" rx="8" ry="5" transform="rotate(-28 362 166)"/>
+      <ellipse cx="370" cy="174" rx="8" ry="5" transform="rotate(24 370 174)"/>
+      <circle cx="366" cy="170" r="3.5" fill="#FDA4AF"/>
+      <ellipse cx="438" cy="166" rx="8" ry="5" transform="rotate(28 438 166)"/>
+      <ellipse cx="430" cy="174" rx="8" ry="5" transform="rotate(-24 430 174)"/>
+      <circle cx="434" cy="170" r="3.5" fill="#FDA4AF"/>
+    </g>
+
+    <!-- Be Bong's Torso (Coral pink #FB7185 + cute meal bib) -->
+    <path d="M358 242 Q400 230 442 242 L450 310 L350 310 Z" fill="#FB7185" stroke="#1E293B" stroke-width="2.8" stroke-linejoin="round"/>
+    <!-- Cute cream bib with tiny smiling sun -->
+    <path d="M376 244 Q400 250 424 244 L428 286 Q400 298 372 286 Z" fill="#FFFBEB" stroke="#1E293B" stroke-width="2.2"/>
+    <circle cx="400" cy="268" r="8" fill="#FDE047" stroke="#F59E0B" stroke-width="1.5"/>
+
+    <!-- Be Bong's Head -->
+    <g transform="translate(400, 194)">
+      <circle cx="-32" cy="6" r="7" fill="#FBD3B6" stroke="#1E293B" stroke-width="2.4"/>
+      <circle cx="32" cy="6" r="7" fill="#FBD3B6" stroke="#1E293B" stroke-width="2.4"/>
+      <ellipse cx="0" cy="4" rx="33" ry="32" fill="#FBD3B6" stroke="#1E293B" stroke-width="2.8"/>
+      <!-- Rosy cheeks -->
+      <ellipse cx="-18" cy="13" rx="8" ry="5" fill="#FCA5A5" opacity="0.6"/>
+      <ellipse cx="18" cy="13" rx="8" ry="5" fill="#FCA5A5" opacity="0.6"/>
+      <!-- Cute Bangs -->
+      <path d="M-33 2 Q-34 -28 0 -30 Q34 -28 33 2 Q24 -12 10 -12 Q0 -6 -10 -12 Q-24 -12 -33 2 Z" fill="#1E293B" stroke="#1E293B" stroke-width="2.2"/>
+      <path d="M-16 -20 Q0 -26 16 -20" fill="none" stroke="#334155" stroke-width="3" stroke-linecap="round"/>
+      <!-- Delighted joyful eyes -->
+      <circle cx="-12" cy="3" r="4.5" fill="#1E293B"/>
+      <circle cx="-10.6" cy="1.5" r="1.7" fill="#FFFFFF"/>
+      <circle cx="12" cy="3" r="4.5" fill="#1E293B"/>
+      <circle cx="13.4" cy="1.5" r="1.7" fill="#FFFFFF"/>
+      <!-- Big happy open smile -->
+      <path d="M-11 16 Q0 28 11 16 Z" fill="#F43F5E" stroke="#1E293B" stroke-width="2.3" stroke-linejoin="round"/>
+      <path d="M-6 22 Q0 25 6 22" fill="none" stroke="#FDA4AF" stroke-width="2" stroke-linecap="round"/>
+    </g>
+
+    <!-- Be Bong's Arms: Left resting near table, Right holding spoon proudly! -->
+    <path d="M358 258 Q336 276 340 298" fill="none" stroke="#FB7185" stroke-width="18" stroke-linecap="round"/>
+    <path d="M358 258 Q336 276 340 298" fill="none" stroke="#1E293B" stroke-width="2.4" stroke-linecap="round"/>
+    <circle cx="342" cy="300" r="9.5" fill="#FBD3B6" stroke="#1E293B" stroke-width="2.3"/>
+
+    <!-- Right arm holding spoon -->
+    <path d="M442 258 Q466 276 458 302" fill="none" stroke="#FB7185" stroke-width="18" stroke-linecap="round"/>
+    <path d="M442 258 Q466 276 458 302" fill="none" stroke="#1E293B" stroke-width="2.4" stroke-linecap="round"/>
+  </g>
+
+  <!-- ==================== LAYER 3: FOREGROUND (WOODEN DINING TABLE & RAINBOW 4-COLOR PLATE) ==================== -->
+  <!-- Light Wooden Dining Table -->
+  <path d="M22 308 Q400 286 778 308 L800 450 L0 450 Z" fill="url(#tableWood)" stroke="#334155" stroke-width="3"/>
+  <!-- Soft Gingham Table Runner -->
+  <path d="M268 296 L532 296 L568 450 L232 450 Z" fill="#FFFBEB" opacity="0.72"/>
+  <path d="M268 296 L284 296 L252 450 L232 450 Z" fill="#BAE6FD" opacity="0.65"/>
+  <path d="M516 296 L532 296 L568 450 L548 450 Z" fill="#BAE6FD" opacity="0.65"/>
+
+  <!-- Shadows under dishes -->
+  <ellipse cx="400" cy="378" rx="112" ry="54" fill="url(#dishShadow)"/>
+  <ellipse cx="204" cy="356" rx="54" ry="26" fill="url(#dishShadow)"/>
+  <ellipse cx="628" cy="368" rx="76" ry="34" fill="url(#dishShadow)"/>
+
+  <!-- 1. BOWL OF GREEN VEGETABLE SOUP (Left of center) -->
+  <g id="soup-bowl" transform="translate(202, 344)">
+    <path d="M-46 0 Q-44 32 0 34 Q44 32 46 0 Z" fill="#FFFFFF" stroke="#1E293B" stroke-width="2.5"/>
+    <path d="M-36 16 Q0 24 36 16" fill="none" stroke="#38BDF8" stroke-width="3" stroke-linecap="round"/>
+    <ellipse cx="0" cy="0" rx="46" ry="20" fill="#FFFFFF" stroke="#1E293B" stroke-width="2.5"/>
+    <ellipse cx="0" cy="2" rx="39" ry="15" fill="url(#soupGrad)"/>
+    <!-- Floating leafy greens & carrot slices in soup -->
+    <ellipse cx="-14" cy="2" rx="11" ry="5" fill="#15803D"/>
+    <ellipse cx="14" cy="-2" rx="10" ry="4.5" fill="#16A34A"/>
+    <circle cx="2" cy="5" r="5" fill="#FB923C" stroke="#EA580C" stroke-width="1.2"/>
+    <circle cx="-22" cy="-3" r="4" fill="#FB923C"/>
+    <!-- Ceramic soup ladle resting inside -->
+    <path d="M18 0 L38 -20" stroke="#FFFBEB" stroke-width="6" stroke-linecap="round"/>
+    <path d="M18 0 L38 -20" stroke="#1E293B" stroke-width="2" stroke-linecap="round"/>
+    <!-- Gentle warm steam wisps -->
+    <path d="M-12 -14 Q-16 -26 -10 -36" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" opacity="0.8"/>
+    <path d="M6 -16 Q10 -28 4 -38" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" opacity="0.8"/>
+  </g>
+
+  <!-- Clear Water Glass (Top-left near Mom) -->
+  <g id="water-glass" transform="translate(110, 326)">
+    <path d="M-14 -16 L-11 22 Q0 26 11 22 L14 -16 Z" fill="#E0F2FE" opacity="0.85" stroke="#1E293B" stroke-width="2.2"/>
+    <path d="M-12 -2 L-10 20 Q0 24 10 20 L12 -2 Z" fill="#7DD3FC" opacity="0.7"/>
+    <ellipse cx="0" cy="-16" rx="14" ry="4.5" fill="#FFFFFF" stroke="#1E293B" stroke-width="2"/>
+  </g>
+
+  <!-- 2. HERO CENTERPIECE: 4-COLOR RAINBOW DIVIDED PLATE -->
+  <g id="rainbow-plate" transform="translate(400, 368)">
+    <!-- Outer Ceramic Divided Plate -->
+    <ellipse cx="0" cy="4" rx="108" ry="56" fill="#94A3B8" opacity="0.35"/>
+    <ellipse cx="0" cy="0" rx="106" ry="54" fill="url(#plateRim)" stroke="#1E293B" stroke-width="3"/>
+    <ellipse cx="0" cy="0" rx="95" ry="46" fill="#F8FAFC" stroke="#2DD4BF" stroke-width="3"/>
+
+    <!-- 4-Section Dividers -->
+    <line x1="-94" y1="0" x2="94" y2="0" stroke="#CBD5E1" stroke-width="5" stroke-linecap="round"/>
+    <line x1="0" y1="-45" x2="0" y2="45" stroke="#CBD5E1" stroke-width="5" stroke-linecap="round"/>
+
+    <!-- QUADRANT 1 (Top-Left): Fluffy White Rice with tiny sesame dots -->
+    <g id="food-rice">
+      <path d="M-78 -4 Q-72 -34 -16 -38 Q-6 -38 -6 -6 Z" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.8"/>
+      <circle cx="-54" cy="-16" r="14" fill="#FFFFFF"/>
+      <circle cx="-32" cy="-22" r="15" fill="#FFFFFF"/>
+      <circle cx="-18" cy="-14" r="11" fill="#FFFFFF"/>
+      <!-- Little rice texture arcs & sesame -->
+      <path d="M-56 -20 Q-50 -24 -44 -20" fill="none" stroke="#E2E8F0" stroke-width="1.8" stroke-linecap="round"/>
+      <path d="M-36 -26 Q-30 -30 -24 -26" fill="none" stroke="#E2E8F0" stroke-width="1.8" stroke-linecap="round"/>
+      <circle cx="-48" cy="-16" r="1.4" fill="#334155"/>
+      <circle cx="-32" cy="-20" r="1.4" fill="#334155"/>
+      <circle cx="-24" cy="-12" r="1.4" fill="#334155"/>
+      <circle cx="-39" cy="-11" r="1.4" fill="#334155"/>
+      <!-- Soft warm steam from rice -->
+      <path d="M-42 -36 Q-46 -46 -40 -54" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" opacity="0.85"/>
+    </g>
+
+    <!-- QUADRANT 2 (Top-Right): Golden Pan-Seared Fish & Rolled Egg (Yellow/Gold) -->
+    <g id="food-protein">
+      <!-- Golden fish fillet -->
+      <path d="M10 -10 Q24 -36 68 -24 Q82 -16 74 -6 Q44 -4 10 -10 Z" fill="#FBBF24" stroke="#B45309" stroke-width="2.2"/>
+      <path d="M24 -16 Q38 -24 52 -16" fill="none" stroke="#D97706" stroke-width="2" stroke-linecap="round"/>
+      <path d="M36 -11 Q50 -18 64 -11" fill="none" stroke="#D97706" stroke-width="2" stroke-linecap="round"/>
+      <!-- Rolled Omelette slices -->
+      <ellipse cx="26" cy="-24" rx="14" ry="8" fill="#FEF08A" stroke="#D97706" stroke-width="2"/>
+      <ellipse cx="26" cy="-24" rx="7" ry="3.5" fill="none" stroke="#F59E0B" stroke-width="1.6"/>
+      <ellipse cx="48" cy="-28" rx="13" ry="7.5" fill="#FDE047" stroke="#D97706" stroke-width="2"/>
+      <ellipse cx="48" cy="-28" rx="6" ry="3" fill="none" stroke="#F59E0B" stroke-width="1.6"/>
+    </g>
+
+    <!-- QUADRANT 3 (Bottom-Left): Fresh Green Broccoli & Leafy Greens -->
+    <g id="food-greens">
+      <!-- Broccoli floret 1 -->
+      <rect x="-56" y="18" width="9" height="14" rx="3" fill="#86EFAC" stroke="#15803D" stroke-width="1.8"/>
+      <circle cx="-60" cy="15" r="10" fill="#22C55E" stroke="#15803D" stroke-width="2"/>
+      <circle cx="-48" cy="13" r="11" fill="#16A34A" stroke="#15803D" stroke-width="2"/>
+      <circle cx="-54" cy="21" r="8" fill="#4ADE80" stroke="#15803D" stroke-width="1.6"/>
+      <!-- Broccoli floret 2 -->
+      <rect x="-26" y="20" width="9" height="14" rx="3" fill="#86EFAC" stroke="#15803D" stroke-width="1.8"/>
+      <circle cx="-28" cy="16" r="10" fill="#16A34A" stroke="#15803D" stroke-width="2"/>
+      <circle cx="-16" cy="17" r="10" fill="#22C55E" stroke="#15803D" stroke-width="2"/>
+      <circle cx="-22" cy="24" r="8" fill="#4ADE80" stroke="#15803D" stroke-width="1.6"/>
+      <!-- Extra crisp green leaf -->
+      <ellipse cx="-74" cy="14" rx="11" ry="6" transform="rotate(-18 -74 14)" fill="#4ADE80" stroke="#15803D" stroke-width="1.8"/>
+    </g>
+
+    <!-- QUADRANT 4 (Bottom-Right): Vibrant Orange Flower Carrots & Pumpkin Cubes -->
+    <g id="food-orange">
+      <!-- Golden-orange pumpkin chunks -->
+      <rect x="46" y="10" width="24" height="16" rx="5" fill="#F97316" stroke="#C2410C" stroke-width="2"/>
+      <path d="M46 22 Q58 29 70 22" fill="none" stroke="#15803D" stroke-width="3" stroke-linecap="round"/>
+      <rect x="16" y="20" width="22" height="15" rx="5" fill="#FB923C" stroke="#C2410C" stroke-width="2"/>
+      <!-- Flower-cut carrot medallions -->
+      <g transform="translate(26, 13)">
+        <circle cx="0" cy="0" r="10" fill="#F97316" stroke="#C2410C" stroke-width="1.8"/>
+        <circle cx="0" cy="0" r="4.5" fill="#FDBA74"/>
+      </g>
+      <g transform="translate(54, 28)">
+        <circle cx="0" cy="0" r="9" fill="#FB923C" stroke="#C2410C" stroke-width="1.8"/>
+        <circle cx="0" cy="0" r="4" fill="#FED7AA"/>
+      </g>
+    </g>
+
+    <!-- Center Divider Button Dot -->
+    <circle cx="0" cy="0" r="6" fill="#2DD4BF" stroke="#FFFFFF" stroke-width="2"/>
+  </g>
+
+  <!-- Be Bong's Hand & Spoon Scooping Yummy Food (Foreground above plate) -->
+  <g id="spoon-in-action">
+    <!-- Spoon handle -->
+    <path d="M462 302 L426 336" stroke="#38BDF8" stroke-width="9" stroke-linecap="round"/>
+    <path d="M462 302 L426 336" stroke="#1E293B" stroke-width="2.4" stroke-linecap="round"/>
+    <!-- Spoon bowl with tiny bite of rice & carrot -->
+    <ellipse cx="418" cy="342" rx="14" ry="8" transform="rotate(-24 418 342)" fill="#E0F2FE" stroke="#1E293B" stroke-width="2.4"/>
+    <circle cx="417" cy="340" r="6" fill="#FFFFFF"/>
+    <circle cx="421" cy="339" r="3" fill="#F97316"/>
+    <!-- Be Bong's right hand holding spoon -->
+    <circle cx="458" cy="304" r="10" fill="#FBD3B6" stroke="#1E293B" stroke-width="2.4"/>
+  </g>
+
+  <!-- 3. FRESH FRUIT PLATTER (Right side: Bananas & Juicy Orange Slices) -->
+  <g id="fruit-platter" transform="translate(634, 356)">
+    <!-- Ceramic fruit dish -->
+    <ellipse cx="0" cy="6" rx="74" ry="30" fill="#FFFFFF" stroke="#1E293B" stroke-width="2.6"/>
+    <ellipse cx="0" cy="6" rx="62" ry="22" fill="#FEF9C3" stroke="#FDE047" stroke-width="1.8"/>
+    <!-- Bunch of sweet yellow bananas -->
+    <path d="M-46 6 Q-32 -22 14 -20 Q-8 -6 -22 12 Q-38 18 -46 6 Z" fill="#FDE047" stroke="#1E293B" stroke-width="2.3" stroke-linejoin="round"/>
+    <path d="M-36 14 Q-16 -14 26 -14 Q4 2 -10 18 Q-26 24 -36 14 Z" fill="#FACC15" stroke="#1E293B" stroke-width="2.3" stroke-linejoin="round"/>
+    <!-- Banana stem tip -->
+    <rect x="14" y="-22" width="12" height="7" rx="3" fill="#854D0E" stroke="#1E293B" stroke-width="1.8"/>
+    <!-- Juicy Orange Wedges -->
+    <g transform="translate(28, 12)">
+      <path d="M-22 0 A22 22 0 0 0 22 0 Z" fill="#F97316" stroke="#1E293B" stroke-width="2.2"/>
+      <path d="M-17 0 A17 17 0 0 0 17 0 Z" fill="#FDBA74"/>
+      <line x1="0" y1="0" x2="-10" y2="14" stroke="#FFFBEB" stroke-width="1.8"/>
+      <line x1="0" y1="0" x2="0" y2="17" stroke="#FFFBEB" stroke-width="1.8"/>
+      <line x1="0" y1="0" x2="10" y2="14" stroke="#FFFBEB" stroke-width="1.8"/>
+    </g>
+    <!-- Whole bright orange behind -->
+    <circle cx="42" cy="-2" r="15" fill="#FB923C" stroke="#1E293B" stroke-width="2.2"/>
+    <ellipse cx="47" cy="-16" rx="7" ry="3.5" transform="rotate(-24 47 -16)" fill="#22C55E" stroke="#1E293B" stroke-width="1.6"/>
+  </g>
+
+  <!-- Mom's small rice bowl (Bottom-Left) -->
+  <g transform="translate(104, 388)">
+    <path d="M-32 0 Q-30 24 0 26 Q30 24 32 0 Z" fill="#FFFFFF" stroke="#1E293B" stroke-width="2.4"/>
+    <ellipse cx="0" cy="0" rx="32" ry="12" fill="#FFFFFF" stroke="#1E293B" stroke-width="2.4"/>
+    <path d="M-24 0 Q0 -16 24 0 Z" fill="#F8FAFC"/>
+  </g>
+
+  <!-- Floating Joyful Sparkles & Heart -->
+  <path d="M294 148 C294 140 284 138 284 146 C284 152 294 159 294 159 C294 159 304 152 304 146 C304 138 294 140 294 148 Z" fill="#FB7185" opacity="0.85"/>
+  <path d="M510 144 L513 151 L520 154 L513 157 L510 164 L507 157 L500 154 L507 151 Z" fill="#FBBF24"/>
+</svg>

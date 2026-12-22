@@ -1,0 +1,10 @@
+﻿node_modules/
+dist-apk/
+android/
+.DS_Store
+Thumbs.db
+*.log
+*.tmp
+*.apk
+*.aab
+**/_stale_*/

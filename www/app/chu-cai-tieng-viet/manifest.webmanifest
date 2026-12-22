@@ -1,0 +1,31 @@
+{
+  "id": "./",
+  "name": "29 Ch? C?i Ti?ng Vi?t - H?c ch?, t?p t? & gh?p v?n",
+  "short_name": "29 Ch? C?i",
+  "description": "?ng d?ng offline cho b? 4-6 tu?i: h?c 29 ch? c?i ti?ng Vi?t, t?p t? n?t ch?m, gh?p v?n 3 c?p ?? v? l?m b?i t?p vui c? gi?ng ??c m?u.",
+  "lang": "vi",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f0f9ff",
+  "theme_color": "#0ea5e9",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "maskable"
+    }
+  ],
+  "categories": [
+    "education",
+    "kids"
+  ]
+}

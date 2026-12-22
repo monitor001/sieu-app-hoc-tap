@@ -1,0 +1,24 @@
+{
+  "appId": "com.hocbe.sieuapp",
+  "appName": "Siêu App Bé Học",
+  "webDir": "www",
+  "android": {
+    "allowMixedContent": false,
+    "backgroundColor": "#fffaf0",
+    "webContentsDebuggingEnabled": false
+  },
+  "plugins": {
+    "SplashScreen": {
+      "launchAutoHide": true,
+      "backgroundColor": "#fffaf0",
+      "showSpinner": false
+    },
+    "StatusBar": {
+      "style": "DARK",
+      "backgroundColor": "#fffaf0"
+    }
+  },
+  "server": {
+    "androidScheme": "https"
+  }
+}

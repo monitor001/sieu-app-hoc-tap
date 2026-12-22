@@ -1,0 +1,2275 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chọn Màu Đúng - Bé Vui Học Màu</title>
+  <style>
+    :root {
+      --bg1: #fff8e7;
+      --bg2: #ffeef6;
+      --card: #ffffff;
+      --ink: #4a3b5c;
+      --muted: #7a6b8a;
+      --accent: #ff8fb1;
+      --good: #4ecb71;
+      --shadow: 0 10px 30px rgba(90, 60, 110, 0.12);
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body { margin: 0; padding: 0; }
+    body {
+      font-family: "Trebuchet MS", "Segoe UI", "Nunito", Arial, sans-serif;
+      color: var(--ink);
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at 10% 10%, #fff1a8 0 120px, transparent 121px),
+        radial-gradient(circle at 90% 15%, #c9f2ff 0 140px, transparent 141px),
+        radial-gradient(circle at 20% 85%, #ffd6e8 0 130px, transparent 131px),
+        linear-gradient(180deg, var(--bg1), var(--bg2));
+      display: flex;
+      justify-content: center;
+      padding: 14px;
+      overflow-x: hidden;
+    }
+    .app {
+      width: min(980px, 100%);
+      position: relative;
+    }
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+    .back {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      color: #6a4c7a;
+      background: rgba(255,255,255,0.92);
+      padding: 9px 14px;
+      border-radius: 999px;
+      font-weight: 800;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+      font-size: 15px;
+      border: 2px solid #ffe0ea;
+      min-height: 44px;
+      touch-action: manipulation;
+    }
+    .back:active { transform: scale(0.98); }
+    .stats {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .sound-btn {
+      appearance: none;
+      background: rgba(255,255,255,0.94);
+      border: 2px solid #f3e8ff;
+      color: #6b4f86;
+      border-radius: 999px;
+      min-width: 44px;
+      min-height: 44px;
+      padding: 0 11px;
+      font-size: 20px;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+      touch-action: manipulation;
+    }
+    .sound-btn:active { transform: scale(0.96); }
+    .sound-btn[aria-pressed="false"] { opacity: 0.7; background: #f6f2f9; }
+    .pill {
+      background: rgba(255,255,255,0.92);
+      padding: 9px 14px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 15px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+      border: 2px solid #f3e8ff;
+      color: #6b4f86;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      white-space: nowrap;
+    }
+    .pill .star { color: #ffb300; margin-right: 4px; }
+    .card {
+      background: rgba(255,255,255,0.92);
+      backdrop-filter: blur(4px);
+      border-radius: 30px;
+      padding: 18px 16px 22px;
+      box-shadow: var(--shadow);
+      border: 3px solid #fff;
+      position: relative;
+      overflow: hidden;
+    }
+    .title-wrap {
+      text-align: center;
+      margin-bottom: 10px;
+    }
+    .eyebrow {
+      display: inline-block;
+      background: #fff0f6;
+      color: #d45d8a;
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 13px;
+      letter-spacing: 0.5px;
+      margin-bottom: 6px;
+      border: 2px dashed #ffc2d8;
+    }
+    h1 {
+      margin: 0;
+      font-size: clamp(25px, 4.8vw, 40px);
+      line-height: 1.15;
+      color: #5a3d7a;
+      text-shadow: 2px 2px 0 #fff;
+    }
+
+    /* Mode Selector Tabs */
+    .mode-bar {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin: 12px auto 12px;
+      max-width: 820px;
+    }
+    .mode-tab {
+      appearance: none;
+      -webkit-appearance: none;
+      border: 3px solid #f1e3fa;
+      background: #ffffff;
+      color: #5d4578;
+      border-radius: 999px;
+      padding: 8px 14px;
+      min-height: 44px;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 3px 0 #e9daf4;
+      transition: transform 0.1s ease, background 0.15s ease, border-color 0.15s ease;
+      touch-action: manipulation;
+    }
+    .mode-tab:hover { background: #fff5fa; border-color: #ffc2dc; }
+    .mode-tab:active { transform: translateY(2px); }
+    .mode-tab:focus-visible { outline: 4px solid #9ad0ff; outline-offset: 2px; }
+    .mode-tab.active {
+      background: linear-gradient(180deg, #ff99c2, #ff6fa8);
+      color: #fff;
+      border-color: #ff85b5;
+      box-shadow: 0 3px 0 #d64781;
+    }
+
+    .question-box {
+      margin: 8px auto 8px;
+      text-align: center;
+      background: linear-gradient(180deg, #fff, #fff9fb);
+      border: 3px solid #ffe3ee;
+      border-radius: 26px;
+      padding: 14px 14px;
+      max-width: 760px;
+      box-shadow: 0 6px 0 #ffeaf1;
+    }
+    .question-meta {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 6px;
+    }
+    .round-style-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: #f5ecff;
+      color: #6a429c;
+      border: 2px solid #e3d0ff;
+      border-radius: 999px;
+      padding: 3px 11px;
+      font-size: 13px;
+      font-weight: 800;
+    }
+    .question-label {
+      font-size: clamp(15px, 2.8vw, 19px);
+      color: #7a6791;
+      font-weight: 700;
+    }
+    .question-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .question-row[hidden],
+    .mix-row[hidden] {
+      display: none !important;
+    }
+    .mix-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 4px;
+    }
+    .mix-equation {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .mix-chip {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      background: #ffffff;
+      border: 3px solid #ecdff6;
+      border-radius: 20px;
+      padding: 6px 12px 7px;
+      min-width: 76px;
+      box-shadow: 0 4px 10px rgba(90, 60, 110, 0.08);
+      transition: transform 0.25s ease, border-color 0.25s ease, background 0.25s ease;
+    }
+    .mix-chip--soft {
+      background: #eef3fa;
+    }
+    .mix-chip--mystery {
+      border-style: dashed;
+      border-color: #c5a3f5;
+      background: linear-gradient(180deg, #faf5ff, #f2e8ff);
+    }
+    .mix-chip--revealed {
+      animation: pop 0.55s ease;
+      border-style: solid;
+    }
+    .mix-drop {
+      width: 44px;
+      height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .mix-drop svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+      filter: drop-shadow(0 3px 4px rgba(0,0,0,0.12));
+    }
+    .mix-qmark {
+      font-size: 32px;
+      font-weight: 900;
+      color: #845ef7;
+      line-height: 1;
+    }
+    .mix-label {
+      font-size: 13px;
+      font-weight: 900;
+      line-height: 1.1;
+      letter-spacing: 0.2px;
+      white-space: nowrap;
+    }
+    .mix-op {
+      font-size: clamp(24px, 4.5vw, 34px);
+      font-weight: 900;
+      color: #7c5ca8;
+      line-height: 1;
+      padding: 0 2px;
+    }
+    .question {
+      font-size: clamp(22px, 4.8vw, 40px);
+      font-weight: 900;
+      line-height: 1.25;
+      margin: 0;
+      color: #4a3563;
+    }
+    .color-name {
+      display: inline-block;
+      padding: 2px 14px;
+      border-radius: 16px;
+      background: #fff;
+      border: 3px solid rgba(0,0,0,0.12);
+      transform: rotate(-1deg);
+      transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+    }
+    .listen-btn {
+      appearance: none;
+      border: 2px solid #ffd1e3;
+      background: linear-gradient(180deg, #fff5f9, #ffe4ef);
+      color: #b83b72;
+      border-radius: 999px;
+      padding: 9px 15px;
+      font-family: inherit;
+      font-size: 16px;
+      font-weight: 900;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 44px;
+      box-shadow: 0 4px 0 #f7c8dc;
+      touch-action: manipulation;
+      transition: transform 0.1s ease, box-shadow 0.1s ease;
+    }
+    .listen-btn:active { transform: translateY(2px); box-shadow: 0 2px 0 #f7c8dc; }
+    .feedback {
+      min-height: 44px;
+      margin: 10px 0 6px;
+      text-align: center;
+      font-size: clamp(18px, 3.5vw, 26px);
+      font-weight: 900;
+      color: #7a6791;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 4px 10px;
+      transition: all 0.2s ease;
+    }
+    .feedback.good { color: #2f9e57; transform: scale(1.03); }
+    .feedback.try { color: #e07a2f; }
+    .board {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      max-width: 760px;
+      margin: 6px auto 0;
+      padding: 6px;
+    }
+    .tile {
+      appearance: none;
+      -webkit-appearance: none;
+      border: 3px solid #f4e6f7;
+      background: linear-gradient(180deg, #ffffff, #fcf9fe);
+      padding: 0;
+      margin: 0;
+      cursor: pointer;
+      border-radius: 26px;
+      min-height: 152px;
+      position: relative;
+      touch-action: manipulation;
+      -webkit-user-select: none;
+      user-select: none;
+      transition: transform 0.12s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+      outline: none;
+      box-shadow: 0 6px 14px rgba(90, 60, 110, 0.08);
+      font-family: inherit;
+      color: inherit;
+    }
+    .tile.tile--soft-contrast {
+      background: linear-gradient(180deg, #eef3fa, #e3ecf7);
+      border-color: #d2dfee;
+    }
+    .tile:hover { border-color: #ffc7df; box-shadow: 0 8px 18px rgba(90, 60, 110, 0.12); }
+    .tile:active { transform: scale(0.97); }
+    .tile:focus-visible {
+      box-shadow: 0 0 0 5px #fff, 0 0 0 10px #9ad0ff;
+    }
+    .shape-wrap {
+      width: 100%;
+      height: 100%;
+      min-height: 152px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px 8px;
+      pointer-events: none;
+    }
+    .shape {
+      width: min(132px, 24vw);
+      height: min(132px, 24vw);
+      max-width: 148px;
+      max-height: 148px;
+      min-width: 96px;
+      min-height: 96px;
+      position: relative;
+      transition: transform 0.2s ease, filter 0.2s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .shape svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+      filter: drop-shadow(0 8px 10px rgba(0,0,0,0.12));
+      overflow: visible;
+      transition: transform 0.2s ease;
+    }
+    .tile:hover .shape { transform: scale(1.05) rotate(-2deg); }
+
+    /* Object mode tile */
+    .obj-visual {
+      width: min(104px, 22vw);
+      height: min(104px, 22vw);
+      min-width: 78px;
+      min-height: 78px;
+      border-radius: 26px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: clamp(54px, 11vw, 72px);
+      line-height: 1;
+      transition: transform 0.2s ease;
+      filter: drop-shadow(0 6px 8px rgba(0,0,0,0.12));
+    }
+    .obj-visual svg {
+      width: 86%;
+      height: 86%;
+      display: block;
+    }
+    .obj-name {
+      font-size: clamp(15px, 2.8vw, 19px);
+      font-weight: 900;
+      color: #55426c;
+      line-height: 1.15;
+      text-align: center;
+      padding: 2px 6px;
+    }
+    .tile:hover .obj-visual { transform: scale(1.08) rotate(-3deg); }
+
+    .tile.correct {
+      border-color: #82de97 !important;
+      background: linear-gradient(180deg, #f2fff6, #e4ffec) !important;
+      box-shadow: 0 0 0 3px #c2f2ce, 0 10px 20px rgba(60, 180, 90, 0.16);
+    }
+    .tile.correct .shape,
+    .tile.correct .obj-visual {
+      animation: pop 0.55s ease;
+    }
+    .tile.wrong {
+      border-color: #ffc2a1 !important;
+      background: linear-gradient(180deg, #fff8f4, #fff0e8) !important;
+    }
+    .tile.wrong .shape,
+    .tile.wrong .obj-visual {
+      animation: shake 0.35s ease;
+    }
+    .tile[disabled] { cursor: default; }
+    .tile[disabled]:hover { transform: none; box-shadow: 0 6px 14px rgba(90, 60, 110, 0.08); }
+    .tile[disabled]:hover .shape,
+    .tile[disabled]:hover .obj-visual { transform: none; }
+
+    .controls {
+      margin-top: 16px;
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .btn {
+      appearance: none;
+      border: none;
+      border-radius: 999px;
+      padding: 12px 22px;
+      font-size: 18px;
+      font-weight: 900;
+      cursor: pointer;
+      font-family: inherit;
+      box-shadow: 0 6px 0 rgba(0,0,0,0.08);
+      transition: transform 0.1s ease, box-shadow 0.1s ease;
+      min-width: 148px;
+      min-height: 50px;
+      touch-action: manipulation;
+    }
+    .btn:active { transform: translateY(2px); box-shadow: 0 4px 0 rgba(0,0,0,0.08); }
+    .btn-replay {
+      background: linear-gradient(180deg, #ffe082, #ffcc4d);
+      color: #6a4b00;
+      border: 2px solid #ffefad;
+    }
+    .btn-mode-next {
+      background: linear-gradient(180deg, #c5b4ff, #a38bff);
+      color: #ffffff;
+      border: 2px solid #dfd4ff;
+    }
+    .btn-next {
+      background: linear-gradient(180deg, #b9f6ca, #7ee6a0);
+      color: #1f6a3a;
+      border: 2px solid #dcffe8;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .progress {
+      margin: 14px auto 0;
+      max-width: 760px;
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+      flex-wrap: wrap;
+      padding: 0 8px;
+    }
+    .dot {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #eadff3;
+      border: 2px solid #f6f0fa;
+      transition: all 0.25s ease;
+    }
+    .dot.done {
+      background: #7be495;
+      border-color: #c9f7d7;
+      transform: scale(1.05);
+    }
+    .dot.current {
+      background: #ffcc66;
+      border-color: #ffe7a6;
+      transform: scale(1.15);
+    }
+
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(74, 53, 99, 0.36);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 50;
+      pointer-events: none;
+    }
+    .overlay.show { display: flex; pointer-events: auto; }
+    .win-card {
+      background: linear-gradient(180deg, #ffffff, #fff7fb);
+      border: 4px solid #ffd6e8;
+      border-radius: 30px;
+      padding: 26px 20px;
+      max-width: 540px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 16px 40px rgba(100, 60, 110, 0.22);
+      animation: popIn 0.35s ease;
+    }
+    .win-stars {
+      font-size: clamp(32px, 7vw, 52px);
+      line-height: 1.2;
+      margin-bottom: 8px;
+      filter: drop-shadow(0 4px 0 rgba(255, 200, 0, 0.15));
+    }
+    .win-card h2 {
+      margin: 0 0 10px;
+      font-size: clamp(28px, 6vw, 44px);
+      color: #d94f8a;
+      line-height: 1.15;
+    }
+    .win-card p {
+      margin: 0 0 16px;
+      font-size: clamp(18px, 3.6vw, 23px);
+      color: #6f5a86;
+      font-weight: 700;
+      line-height: 1.4;
+    }
+    .win-score {
+      display: inline-block;
+      background: #fff3a8;
+      color: #8a6200;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-weight: 900;
+      font-size: 20px;
+      margin-bottom: 18px;
+      border: 2px solid #ffe680;
+    }
+    .win-actions {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .confetti {
+      position: fixed;
+      top: -20px;
+      width: 12px;
+      height: 18px;
+      border-radius: 4px;
+      pointer-events: none;
+      z-index: 60;
+      animation: fall linear forwards;
+    }
+
+    @keyframes pop {
+      0% { transform: scale(1); }
+      35% { transform: scale(1.18) rotate(-4deg); }
+      65% { transform: scale(0.96) rotate(2deg); }
+      100% { transform: scale(1); }
+    }
+    @keyframes shake {
+      0%, 100% { transform: translateX(0) rotate(0); }
+      20% { transform: translateX(-8px) rotate(-2deg); }
+      40% { transform: translateX(8px) rotate(2deg); }
+      60% { transform: translateX(-6px) rotate(-1deg); }
+      80% { transform: translateX(6px) rotate(1deg); }
+    }
+    @keyframes popIn {
+      from { transform: scale(0.9); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+    @keyframes fall {
+      to { transform: translateY(110vh) rotate(720deg); opacity: 0.9; }
+    }
+
+    @media (max-width: 700px) {
+      .board { gap: 12px; }
+      .tile, .shape-wrap { min-height: 132px; }
+      .shape { min-width: 88px; min-height: 88px; }
+      .card { padding: 15px 12px 18px; }
+      .mode-tab { font-size: 14px; padding: 7px 11px; min-height: 40px; }
+    }
+    @media (max-width: 480px) {
+      body { padding: 10px 8px; }
+      .board {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+        max-width: 420px;
+      }
+      .tile, .shape-wrap { min-height: 126px; }
+      .shape {
+        width: min(106px, 30vw);
+        height: min(106px, 30vw);
+        min-width: 82px;
+        min-height: 82px;
+      }
+      .obj-visual {
+        width: 74px;
+        height: 74px;
+        min-width: 70px;
+        min-height: 70px;
+        font-size: 50px;
+      }
+      .obj-name { font-size: 15px; }
+      .pill { font-size: 14px; padding: 8px 10px; }
+      .back { font-size: 14px; padding: 8px 11px; }
+      .btn { width: 100%; max-width: 280px; }
+      .question-box { padding: 12px 10px; }
+      .listen-btn { font-size: 15px; padding: 8px 13px; }
+      .mode-bar { gap: 6px; }
+      .mode-tab { font-size: 13px; padding: 8px 12px; min-height: 44px; }
+      .mix-equation { gap: 5px; }
+      .mix-chip { min-width: 64px; padding: 5px 8px 6px; border-radius: 16px; }
+      .mix-drop { width: 34px; height: 34px; }
+      .mix-qmark { font-size: 26px; }
+      .mix-label { font-size: 11px; }
+      .mix-op { font-size: 22px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <div class="topbar">
+      <a class="back" href="../index.html#games" aria-label="Quay lại danh sách trò chơi">← Trò chơi</a>
+      <div class="stats">
+        <button class="sound-btn" id="soundBtn" type="button" aria-label="Tắt âm thanh" aria-pressed="true">🔊</button>
+        <div class="pill" aria-live="polite"><span class="star">⭐</span><span id="score">0</span>/10</div>
+        <div class="pill">Câu: <span id="round">1</span>/10</div>
+      </div>
+    </div>
+
+    <main class="card" role="main">
+      <div class="title-wrap">
+        <div class="eyebrow">12 MÀU SẮC · 5 KIỂU CHƠI VUI</div>
+        <h1>Chọn Màu Đúng</h1>
+      </div>
+
+      <div class="mode-bar" id="modeBar" role="tablist" aria-label="Chọn kiểu chơi màu sắc"></div>
+
+      <div class="question-box">
+        <div class="question-meta">
+          <span class="round-style-pill" id="roundStylePill">🎨 Bảng màu cơ bản</span>
+          <span class="question-label" id="questionLabel">Nghe nào, mình cùng tìm màu nhé!</span>
+        </div>
+        <div class="question-row" id="standardQuestionRow">
+          <p class="question" id="question"><span id="promptPrefix">Con tìm ô màu</span> <span class="color-name" id="colorName">ĐỎ</span> nhé!</p>
+          <button class="listen-btn" id="listenBtn" type="button" aria-label="Nghe lại câu hỏi">🔊 Nghe lại</button>
+        </div>
+        <div class="mix-row" id="mixQuestionRow" hidden>
+          <div class="mix-equation" id="mixEquation" aria-live="polite"></div>
+          <button class="listen-btn" id="mixListenBtn" type="button" aria-label="Nghe lại câu hỏi pha màu">🔊 Nghe lại</button>
+        </div>
+      </div>
+
+      <div class="feedback" id="feedback" aria-live="polite">Bé bấm vào ô đúng nha!</div>
+
+      <div class="board" id="board" aria-label="Các ô màu để chọn"></div>
+
+      <div class="progress" id="progress" aria-label="Tiến độ 10 câu"></div>
+
+      <div class="controls">
+        <button class="btn btn-replay" id="replayBtn" type="button">🔄 Chơi lại</button>
+        <button class="btn btn-mode-next" id="nextModeBtn" type="button">✨ Đổi kiểu chơi</button>
+      </div>
+    </main>
+  </div>
+
+  <div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-label="Chúc mừng" aria-hidden="true">
+    <div class="win-card">
+      <div class="win-stars" aria-hidden="true">🌟 ⭐ 🌟 ⭐ 🌟</div>
+      <h2>Con giỏi quá!</h2>
+      <p id="winDesc">Con đã chọn đúng hết 10 câu rồi. Tuyệt lắm!</p>
+      <div class="win-score">Con nhận được <span id="finalScore">10</span>/10 sao ⭐</div>
+      <div class="win-actions">
+        <button class="btn btn-replay" id="playAgainBtn" type="button">🔄 Chơi lại</button>
+        <button class="btn btn-mode-next" id="winNextModeBtn" type="button">✨ Kiểu chơi tiếp</button>
+        <a class="btn btn-next" href="../index.html#games">🏠 Về trò chơi</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      var COLORS = [
+        {
+          id: 'do', name: 'ĐỎ', spoken: 'đỏ',
+          hex: '#ff4747', lightHex: '#ff7878', border: '#cf2323', text: '#c92a2a', badgeBg: '#ffe8e8',
+          objects: [
+            { emoji: '🍎', name: 'Quả táo' },
+            { emoji: '🍓', name: 'Dâu tây' },
+            { emoji: '🐞', name: 'Bọ rùa' },
+            { emoji: '🍒', name: 'Quả anh đào' },
+            { emoji: '🍅', name: 'Cà chua' },
+            { emoji: '🌶️', name: 'Quả ớt' },
+            { emoji: '🚒', name: 'Xe cứu hỏa' },
+            { emoji: '🌹', name: 'Hoa hồng đỏ' }
+          ]
+        },
+        {
+          id: 'vang', name: 'VÀNG', spoken: 'vàng',
+          hex: '#ffd43b', lightHex: '#ffe680', border: '#d99b00', text: '#a16c00', badgeBg: '#fff6cc', isLight: true,
+          objects: [
+            { emoji: '🍌', name: 'Quả chuối' },
+            { emoji: '🌻', name: 'Hướng dương' },
+            { emoji: '🐥', name: 'Gà con' },
+            { emoji: '🍋', name: 'Quả chanh' },
+            { emoji: '🌽', name: 'Bắp ngô' },
+            { emoji: '🧀', name: 'Phô mai' },
+            { emoji: '⭐', name: 'Ngôi sao' },
+            { emoji: '🚕', name: 'Xe taxi' }
+          ]
+        },
+        {
+          id: 'xanhduong', name: 'XANH DƯƠNG', spoken: 'xanh dương',
+          hex: '#339af0', lightHex: '#74c0fc', border: '#1864ab', text: '#1864ab', badgeBg: '#e3f2ff',
+          objects: [
+            { emoji: '🐳', name: 'Cá voi' },
+            { emoji: '🐬', name: 'Cá heo' },
+            { emoji: '🌊', name: 'Sóng biển' },
+            { emoji: '🧢', name: 'Mũ lưỡi trai' },
+            { emoji: '👖', name: 'Quần bò' },
+            { emoji: '📘', name: 'Quyển sách' },
+            { emoji: '🦋', name: 'Chú bướm' },
+            { svgType: 'bucket', name: 'Xô đi biển' }
+          ]
+        },
+        {
+          id: 'xanhla', name: 'XANH LÁ', spoken: 'xanh lá',
+          hex: '#40c057', lightHex: '#74dc87', border: '#2b8a3e', text: '#2b8a3e', badgeBg: '#e3fae8',
+          objects: [
+            { emoji: '🐸', name: 'Chú ếch' },
+            { emoji: '🥦', name: 'Bông cải' },
+            { emoji: '🍀', name: 'Cỏ bốn lá' },
+            { emoji: '🐢', name: 'Chú rùa' },
+            { emoji: '🍐', name: 'Quả lê' },
+            { emoji: '🥑', name: 'Quả bơ' },
+            { emoji: '🥒', name: 'Dưa chuột' },
+            { emoji: '🌵', name: 'Xương rồng' }
+          ]
+        },
+        {
+          id: 'cam', name: 'CAM', spoken: 'cam',
+          hex: '#ff881a', lightHex: '#ffb066', border: '#cc5c00', text: '#c95400', badgeBg: '#fff0df',
+          objects: [
+            { emoji: '🥕', name: 'Củ cà rốt' },
+            { emoji: '🍊', name: 'Quả cam' },
+            { emoji: '🎃', name: 'Quả bí ngô' },
+            { emoji: '🦊', name: 'Chú cáo' },
+            { emoji: '🏀', name: 'Bóng rổ' },
+            { emoji: '📙', name: 'Quyển vở' },
+            { svgType: 'juice', name: 'Ly nước cam' },
+            { svgType: 'cone', name: 'Chóp giao thông' }
+          ]
+        },
+        {
+          id: 'tim', name: 'TÍM', spoken: 'tím',
+          hex: '#9775fa', lightHex: '#bfa8ff', border: '#6741d9', text: '#6741d9', badgeBg: '#f1ebff',
+          objects: [
+            { emoji: '🍇', name: 'Chùm nho' },
+            { emoji: '🍆', name: 'Cà tím' },
+            { emoji: '☂️', name: 'Chiếc ô' },
+            { emoji: '🔮', name: 'Quả cầu phép' },
+            { svgType: 'flowerpot', name: 'Hoa oải hương' },
+            { svgType: 'hat', name: 'Mũ phù thủy' },
+            { svgType: 'gift', name: 'Hộp quà tím' },
+            { svgType: 'octo', name: 'Bạch tuộc' }
+          ]
+        },
+        {
+          id: 'hong', name: 'HỒNG', spoken: 'hồng',
+          hex: '#ff7eb6', lightHex: '#ffa8ce', border: '#d6336c', text: '#c2255c', badgeBg: '#ffe8f2',
+          objects: [
+            { emoji: '🌸', name: 'Hoa anh đào' },
+            { emoji: '🐷', name: 'Chú heo' },
+            { emoji: '🎀', name: 'Chiếc nơ' },
+            { emoji: '🌷', name: 'Hoa tulip' },
+            { emoji: '🌺', name: 'Hoa dâm bụt' },
+            { emoji: '🧁', name: 'Bánh kem nhỏ' },
+            { svgType: 'donut', name: 'Bánh vòng' },
+            { svgType: 'icecream', name: 'Que kem dâu' }
+          ]
+        },
+        {
+          id: 'nau', name: 'NÂU', spoken: 'nâu',
+          hex: '#9c6644', lightHex: '#be8a68', border: '#6e4328', text: '#73472c', badgeBg: '#f5ebe4',
+          objects: [
+            { emoji: '🐻', name: 'Chú gấu' },
+            { emoji: '🍫', name: 'Sô-cô-la' },
+            { emoji: '🍪', name: 'Bánh quy' },
+            { emoji: '🌰', name: 'Hạt dẻ' },
+            { emoji: '🥔', name: 'Khoai tây' },
+            { emoji: '🐵', name: 'Chú khỉ' },
+            { emoji: '🥥', name: 'Quả dừa' },
+            { emoji: '🦉', name: 'Chú cú mèo' }
+          ]
+        },
+        {
+          id: 'den', name: 'ĐEN', spoken: 'đen',
+          hex: '#2b303a', lightHex: '#4f5766', border: '#12151a', text: '#222730', badgeBg: '#e8ecf0', isDark: true,
+          objects: [
+            { emoji: '🎩', name: 'Mũ ảo thuật' },
+            { emoji: '🐜', name: 'Chú kiến' },
+            { emoji: '🕶️', name: 'Kính râm' },
+            { emoji: '🐾', name: 'Dấu chân' },
+            { emoji: '🎥', name: 'Máy quay phim' },
+            { svgType: 'cat', name: 'Chú mèo mun' },
+            { svgType: 'wheel', name: 'Bánh xe' },
+            { svgType: 'cap', name: 'Mũ len đen' }
+          ]
+        },
+        {
+          id: 'trang', name: 'TRẮNG', spoken: 'trắng',
+          hex: '#ffffff', lightHex: '#ffffff', border: '#8d99a6', text: '#495057', badgeBg: '#eef2f6', isLight: true, isWhite: true,
+          objects: [
+            { emoji: '⛄', name: 'Người tuyết' },
+            { emoji: '☁️', name: 'Đám mây' },
+            { emoji: '🐑', name: 'Chú cừu' },
+            { emoji: '🥛', name: 'Ly sữa' },
+            { emoji: '🐇', name: 'Thỏ trắng' },
+            { emoji: '🕊️', name: 'Chim bồ câu' },
+            { emoji: '🍚', name: 'Bát cơm' },
+            { svgType: 'paperplane', name: 'Máy bay giấy' }
+          ]
+        },
+        {
+          id: 'xanhngoc', name: 'XANH NGỌC', spoken: 'xanh ngọc',
+          hex: '#20c997', lightHex: '#63e6be', border: '#099268', text: '#099268', badgeBg: '#e0faf2',
+          objects: [
+            { svgType: 'gem', name: 'Viên ngọc' },
+            { svgType: 'cup', name: 'Chiếc cốc' },
+            { svgType: 'fish', name: 'Chú cá nhỏ' },
+            { svgType: 'shell', name: 'Vỏ sò ngọc' },
+            { svgType: 'leaf', name: 'Chiếc lá ngọc' },
+            { svgType: 'icepop', name: 'Que kem bạc hà' },
+            { svgType: 'bag', name: 'Túi xách ngọc' }
+          ]
+        },
+        {
+          id: 'xam', name: 'XÁM', spoken: 'xám',
+          hex: '#868e96', lightHex: '#adb5bd', border: '#495057', text: '#495057', badgeBg: '#eceff2',
+          objects: [
+            { emoji: '🐘', name: 'Chú voi' },
+            { emoji: '🐭', name: 'Chú chuột' },
+            { emoji: '🐨', name: 'Gấu túi' },
+            { emoji: '🐺', name: 'Chú sói' },
+            { emoji: '🦏', name: 'Chú tê giác' },
+            { emoji: '🦈', name: 'Chú cá mập' },
+            { svgType: 'rock', name: 'Hòn đá cuội' },
+            { svgType: 'robot', name: 'Bạn rô-bốt' }
+          ]
+        }
+      ];
+
+      var COLOR_MAP = {};
+      for (var ci = 0; ci < COLORS.length; ci++) {
+        COLOR_MAP[COLORS[ci].id] = COLORS[ci];
+      }
+
+      var MODES = [
+        { id: 'basic', icon: '🎨', label: 'Bảng màu', fullLabel: '🎨 Bảng màu cơ bản' },
+        { id: 'objects', icon: '🍎', label: 'Đồ vật', fullLabel: '🍎 Đồ vật & Trái cây' },
+        { id: 'funshapes', icon: '🎈', label: 'Hình vẽ', fullLabel: '🎈 Hình vẽ sắc màu' },
+        { id: 'mixing', icon: '🧪', label: 'Pha màu', fullLabel: '🧪 Pha màu kỳ diệu' },
+        { id: 'mixed', icon: '🌈', label: 'Hỗn hợp', fullLabel: '🌈 Hỗn hợp vui nhộn' }
+      ];
+
+      var BASIC_STYLES = ['swatch', 'splat', 'brush', 'drop', 'crayon', 'dab', 'jar', 'palette'];
+      var MIX_TILE_STYLES = ['drop', 'jar', 'splat', 'palette', 'dab', 'swatch'];
+      var FUN_SHAPES = [
+        'balloon', 'star', 'heart', 'cloud', 'flower', 'butterfly',
+        'car', 'rocket', 'fish', 'crown', 'lollipop', 'house'
+      ];
+      var FUN_SHAPE_NAMES = {
+        balloon: 'Bóng bay',
+        star: 'Ngôi sao',
+        heart: 'Trái tim',
+        cloud: 'Đám mây',
+        flower: 'Bông hoa',
+        butterfly: 'Con bướm',
+        car: 'Ô tô con',
+        rocket: 'Tên lửa',
+        fish: 'Con cá nhỏ',
+        crown: 'Vương miện',
+        lollipop: 'Kẹo mút',
+        house: 'Ngôi nhà'
+      };
+
+      var MIX_RECIPES = [
+        { a: 'do', b: 'vang', result: 'cam' },
+        { a: 'xanhduong', b: 'vang', result: 'xanhla' },
+        { a: 'do', b: 'xanhduong', result: 'tim' },
+        { a: 'do', b: 'trang', result: 'hong' },
+        { a: 'den', b: 'trang', result: 'xam' },
+        { a: 'xanhla', b: 'xanhduong', result: 'xanhngoc' },
+        { a: 'cam', b: 'den', result: 'nau' },
+        { a: 'do', b: 'xanhla', result: 'nau' }
+      ];
+
+      var TOTAL_ROUNDS = 10;
+      var OPTION_COUNT = 6;
+      var PRAISES = [
+        'Giỏi lắm! 🌟',
+        'Đúng rồi! 🎉',
+        'Tuyệt vời! 💖',
+        'Con chọn đúng rồi! ⭐',
+        'Hay quá! 🌈',
+        'Xuất sắc luôn! 🥳'
+      ];
+      var STORAGE_KEY = 'art-kids-games-v1';
+      var GAME_ID = 'chon-mau';
+
+      var scoreEl = document.getElementById('score');
+      var roundEl = document.getElementById('round');
+      var colorNameEl = document.getElementById('colorName');
+      var promptPrefixEl = document.getElementById('promptPrefix');
+      var roundStylePillEl = document.getElementById('roundStylePill');
+      var questionLabelEl = document.getElementById('questionLabel');
+      var standardQuestionRowEl = document.getElementById('standardQuestionRow');
+      var mixQuestionRowEl = document.getElementById('mixQuestionRow');
+      var mixEquationEl = document.getElementById('mixEquation');
+      var feedbackEl = document.getElementById('feedback');
+      var boardEl = document.getElementById('board');
+      var progressEl = document.getElementById('progress');
+      var modeBarEl = document.getElementById('modeBar');
+      var replayBtn = document.getElementById('replayBtn');
+      var nextModeBtn = document.getElementById('nextModeBtn');
+      var playAgainBtn = document.getElementById('playAgainBtn');
+      var winNextModeBtn = document.getElementById('winNextModeBtn');
+      var overlayEl = document.getElementById('overlay');
+      var finalScoreEl = document.getElementById('finalScore');
+      var winDescEl = document.getElementById('winDesc');
+      var listenBtn = document.getElementById('listenBtn');
+      var mixListenBtn = document.getElementById('mixListenBtn');
+      var soundBtn = document.getElementById('soundBtn');
+
+      var state = {
+        mode: 'basic',
+        roundStyle: 'basic',
+        score: 0,
+        round: 1,
+        currentRound: null,
+        target: null,
+        options: [],
+        locked: false,
+        rounds: [],
+        objectBags: {},
+        funShapeBag: [],
+        basicStyleBag: []
+      };
+
+      var svgSeq = 0;
+      var roundTimer = null;
+      var confettiTimers = [];
+      var starTimers = [];
+      var soundTimers = [];
+      var audioCtx = null;
+      var soundOn = true;
+
+      function nextUid() {
+        svgSeq += 1;
+        return 'cm' + svgSeq;
+      }
+
+      function capitalizeFirst(str) {
+        if (!str) return '';
+        return str.charAt(0).toUpperCase() + str.slice(1);
+      }
+
+      function ensureAudio() {
+        try {
+          if (!audioCtx) {
+            var Ctx = window.AudioContext || window.webkitAudioContext;
+            if (Ctx) audioCtx = new Ctx();
+          }
+          if (audioCtx && audioCtx.state === 'suspended') {
+            audioCtx.resume().catch(function () {});
+          }
+        } catch (e) {}
+      }
+
+      function playTone(freq, dur, type, vol) {
+        if (!soundOn) return;
+        try {
+          ensureAudio();
+          if (!audioCtx) return;
+          var osc = audioCtx.createOscillator();
+          var gain = audioCtx.createGain();
+          osc.type = type || 'sine';
+          osc.frequency.value = freq;
+          var t = audioCtx.currentTime;
+          gain.gain.setValueAtTime(0.0001, t);
+          gain.gain.exponentialRampToValueAtTime(vol || 0.14, t + 0.015);
+          gain.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(t);
+          osc.stop(t + dur + 0.03);
+        } catch (e) {}
+      }
+
+      function playCorrectSound() {
+        playTone(587.33, 0.1, 'triangle', 0.15);
+        var id = setTimeout(function () {
+          playTone(880, 0.16, 'triangle', 0.15);
+        }, 85);
+        soundTimers.push(id);
+      }
+
+      function playWrongSound() {
+        playTone(260, 0.12, 'sine', 0.11);
+        var id = setTimeout(function () {
+          playTone(215, 0.14, 'sine', 0.1);
+        }, 95);
+        soundTimers.push(id);
+      }
+
+      function playWinMelody() {
+        var notes = [523.25, 659.25, 783.99, 1046.5];
+        for (var i = 0; i < notes.length; i++) {
+          (function (freq, delay) {
+            var id = setTimeout(function () {
+              playTone(freq, 0.18, 'triangle', 0.16);
+            }, delay);
+            soundTimers.push(id);
+          })(notes[i], i * 125);
+        }
+      }
+
+      // Giọng đọc VieNeu-TTS sinh sẵn (games/audio/chon-mau/<slug>.mp3), tái sử dụng một Audio đã unlock.
+      var SILENT_WAV = 'data:audio/wav;base64,UklGRigAAABXQVZFZm10IBIAAAABAAEARKwAAIhYAQACABAAAABkYXRhAgAAAAEA';
+      var speechAudio = null;
+      var speechUnlocked = false;
+      var speechBusy = false;
+
+      function getSpeechAudio() {
+        if (!speechAudio && typeof Audio === 'function') {
+          speechAudio = new Audio();
+          speechAudio.preload = 'auto';
+        }
+        return speechAudio;
+      }
+
+      function unlockSpeechAudio() {
+        if (speechUnlocked || speechBusy) return;
+        try {
+          var audio = getSpeechAudio();
+          if (!audio) return;
+          speechBusy = true;
+          audio.onended = null;
+          audio.onerror = null;
+          audio.src = SILENT_WAV;
+          var p = audio.play();
+          if (p && p.then) {
+            p.then(function () {
+              speechUnlocked = true;
+              speechBusy = false;
+            }).catch(function () {
+              speechBusy = false;
+            });
+          } else {
+            speechUnlocked = true;
+            speechBusy = false;
+          }
+        } catch (e) {
+          speechBusy = false;
+        }
+      }
+
+      function speechSlug(text) {
+        return String(text).normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'D')
+          .toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_+|_+$/g, '');
+      }
+
+      function clearSoundTimers() {
+        for (var k = 0; k < soundTimers.length; k++) {
+          clearTimeout(soundTimers[k]);
+        }
+        soundTimers = [];
+      }
+
+      function stopClip() {
+        speechBusy = false;
+        if (speechAudio) {
+          try {
+            speechAudio.onended = null;
+            speechAudio.onerror = null;
+            speechAudio.pause();
+            speechAudio.currentTime = 0;
+          } catch (e) {}
+        }
+      }
+
+      function stopSpeech() {
+        stopClip();
+      }
+
+      function getPromptConfig(styleId) {
+        if (styleId === 'objects') {
+          return {
+            pill: '🍎 Đồ vật & Trái cây',
+            sub: 'Tìm trái cây, con vật hoặc đồ vật mang đúng màu nha!',
+            prefix: 'Con tìm đồ vật màu',
+            spokenPrefix: 'Con tìm đồ vật màu '
+          };
+        }
+        if (styleId === 'funshapes') {
+          return {
+            pill: '🎈 Hình vẽ sắc màu',
+            sub: 'Tìm hình vẽ đáng yêu có màu đúng nha!',
+            prefix: 'Con tìm hình vẽ màu',
+            spokenPrefix: 'Con tìm hình vẽ màu '
+          };
+        }
+        if (styleId === 'mixing') {
+          return {
+            pill: '🧪 Pha màu kỳ diệu',
+            sub: 'Pha hai giọt màu bên dưới sẽ ra màu gì nhỉ?',
+            prefix: '',
+            spokenPrefix: ''
+          };
+        }
+        return {
+          pill: '🎨 Bảng màu cơ bản',
+          sub: 'Nghe nào, mình cùng tìm ô màu đúng nhé!',
+          prefix: 'Con tìm ô màu',
+          spokenPrefix: 'Con tìm ô màu '
+        };
+      }
+
+      function buildSpokenText(roundObj) {
+        if (!roundObj || !roundObj.target) return '';
+        if (roundObj.style === 'mixing' && roundObj.mix) {
+          var aSpoken = roundObj.mix.a.spoken || roundObj.mix.a.name.toLowerCase();
+          var bSpoken = roundObj.mix.b.spoken || roundObj.mix.b.name.toLowerCase();
+          return capitalizeFirst(aSpoken) + ' pha với ' + bSpoken + ' ra màu gì?';
+        }
+        var cfg = getPromptConfig(roundObj.style);
+        return cfg.spokenPrefix + (roundObj.target.spoken || roundObj.target.name.toLowerCase()) + ' nhé!';
+      }
+
+      function speakPrompt(roundObj, force) {
+        if (!roundObj || !roundObj.target) return;
+        if (!soundOn && !force) return;
+        var text = buildSpokenText(roundObj);
+        if (!text) return;
+        stopSpeech();
+        try {
+          var clip = getSpeechAudio();
+          if (!clip) return;
+          speechBusy = true;
+          clip.onended = function () {
+            speechBusy = false;
+          };
+          clip.onerror = function () {
+            speechBusy = false;
+          };
+          clip.src = 'audio/chon-mau/' + speechSlug(text) + '.mp3';
+          var played = clip.play();
+          if (played && played.then) {
+            played.then(function () {
+              speechUnlocked = true;
+            }).catch(function () {
+              speechBusy = false;
+            });
+          } else {
+            speechUnlocked = true;
+          }
+        } catch (e) {
+          speechBusy = false;
+        }
+      }
+
+      function toggleSound() {
+        soundOn = !soundOn;
+        soundBtn.textContent = soundOn ? '🔊' : '🔇';
+        soundBtn.setAttribute('aria-pressed', soundOn ? 'true' : 'false');
+        soundBtn.setAttribute('aria-label', soundOn ? 'Tắt âm thanh' : 'Bật âm thanh');
+        if (!soundOn) {
+          clearSoundTimers();
+          stopSpeech();
+        } else {
+          ensureAudio();
+          if (state.currentRound && !overlayEl.classList.contains('show')) {
+            speakPrompt(state.currentRound, false);
+          } else {
+            unlockSpeechAudio();
+            playTone(640, 0.08, 'sine', 0.12);
+          }
+        }
+      }
+
+      function shuffle(arr) {
+        var copy = arr.slice();
+        for (var i = copy.length - 1; i > 0; i--) {
+          var j = Math.floor(Math.random() * (i + 1));
+          var tmp = copy[i];
+          copy[i] = copy[j];
+          copy[j] = tmp;
+        }
+        return copy;
+      }
+
+      function getModeObj(modeId) {
+        for (var i = 0; i < MODES.length; i++) {
+          if (MODES[i].id === modeId) return MODES[i];
+        }
+        return MODES[0];
+      }
+
+      function renderModeTabs() {
+        modeBarEl.innerHTML = '';
+        for (var i = 0; i < MODES.length; i++) {
+          (function (m) {
+            var btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'mode-tab' + (m.id === state.mode ? ' active' : '');
+            btn.setAttribute('role', 'tab');
+            btn.setAttribute('aria-selected', m.id === state.mode ? 'true' : 'false');
+            btn.textContent = m.icon + ' ' + m.label;
+            btn.title = m.fullLabel;
+            btn.addEventListener('click', function () {
+              if (state.mode === m.id) return;
+              ensureAudio();
+              state.mode = m.id;
+              renderModeTabs();
+              resetGame(true);
+            });
+            modeBarEl.appendChild(btn);
+          })(MODES[i]);
+        }
+      }
+
+      function switchToNextMode() {
+        var idx = 0;
+        for (var i = 0; i < MODES.length; i++) {
+          if (MODES[i].id === state.mode) {
+            idx = i;
+            break;
+          }
+        }
+        state.mode = MODES[(idx + 1) % MODES.length].id;
+        renderModeTabs();
+        resetGame(true);
+      }
+
+      function buildStylePlan(modeId) {
+        var styles = [];
+        if (modeId !== 'mixed') {
+          for (var i = 0; i < TOTAL_ROUNDS; i++) styles.push(modeId);
+          return styles;
+        }
+        var base = ['basic', 'objects', 'funshapes', 'mixing'];
+        var bag = shuffle(base);
+        while (styles.length < TOTAL_ROUNDS) {
+          if (bag.length === 0) bag = shuffle(base);
+          var candidate = bag.shift();
+          if (styles.length > 0 && candidate === styles[styles.length - 1] && bag.length > 0) {
+            bag.push(candidate);
+            candidate = bag.shift();
+          }
+          styles.push(candidate);
+        }
+        return styles;
+      }
+
+      function buildRoundsPlan(modeId) {
+        var styles = buildStylePlan(modeId);
+        var colorBag = shuffle(COLORS.slice());
+        var mixBag = shuffle(MIX_RECIPES.slice());
+        var mixPass = 0;
+        var rounds = [];
+        var prevTargetId = null;
+
+        for (var i = 0; i < TOTAL_ROUNDS; i++) {
+          var st = styles[i];
+          if (st === 'mixing') {
+            if (mixBag.length === 0) {
+              mixBag = shuffle(MIX_RECIPES.slice());
+              mixPass += 1;
+            }
+            var pickIdx = 0;
+            for (var m = 0; m < mixBag.length; m++) {
+              if (mixBag[m].result !== prevTargetId) {
+                pickIdx = m;
+                break;
+              }
+            }
+            var rec = mixBag.splice(pickIdx, 1)[0];
+            var flip = mixPass > 0 ? true : (Math.random() < 0.35);
+            var colA = COLOR_MAP[flip ? rec.b : rec.a];
+            var colB = COLOR_MAP[flip ? rec.a : rec.b];
+            var colRes = COLOR_MAP[rec.result];
+            rounds.push({
+              style: 'mixing',
+              target: colRes,
+              mix: { a: colA, b: colB, result: colRes }
+            });
+            prevTargetId = colRes.id;
+          } else {
+            if (colorBag.length === 0) colorBag = shuffle(COLORS.slice());
+            var cIdx = 0;
+            for (var c = 0; c < colorBag.length; c++) {
+              if (colorBag[c].id !== prevTargetId) {
+                cIdx = c;
+                break;
+              }
+            }
+            var col = colorBag.splice(cIdx, 1)[0];
+            rounds.push({
+              style: st,
+              target: col,
+              mix: null
+            });
+            prevTargetId = col.id;
+          }
+        }
+        return rounds;
+      }
+
+      function pickOptions(roundObj) {
+        var target = roundObj.target;
+        if (roundObj.style === 'mixing' && roundObj.mix) {
+          var picks = [target];
+          var usedIds = {};
+          usedIds[target.id] = true;
+          if (!usedIds[roundObj.mix.a.id]) {
+            picks.push(roundObj.mix.a);
+            usedIds[roundObj.mix.a.id] = true;
+          }
+          if (!usedIds[roundObj.mix.b.id]) {
+            picks.push(roundObj.mix.b);
+            usedIds[roundObj.mix.b.id] = true;
+          }
+          var rest = shuffle(COLORS.filter(function (c) { return !usedIds[c.id]; }));
+          while (picks.length < OPTION_COUNT && rest.length > 0) {
+            picks.push(rest.shift());
+          }
+          return shuffle(picks);
+        }
+        var others = shuffle(COLORS.filter(function (c) { return c.id !== target.id; }));
+        var opts = [target].concat(others.slice(0, OPTION_COUNT - 1));
+        return shuffle(opts);
+      }
+
+      function pickObjectForColor(color) {
+        if (!state.objectBags[color.id] || state.objectBags[color.id].length === 0) {
+          state.objectBags[color.id] = shuffle(color.objects.slice());
+        }
+        return state.objectBags[color.id].shift();
+      }
+
+      function drawFromBag(bagKey, masterList, count) {
+        var result = [];
+        var usedThisRound = {};
+        while (result.length < count) {
+          if (!state[bagKey] || state[bagKey].length === 0) {
+            state[bagKey] = shuffle(masterList.slice());
+          }
+          var idx = -1;
+          for (var i = 0; i < state[bagKey].length; i++) {
+            if (!usedThisRound[state[bagKey][i]]) {
+              idx = i;
+              break;
+            }
+          }
+          if (idx === -1) {
+            state[bagKey] = shuffle(masterList.slice());
+            idx = 0;
+          }
+          var item = state[bagKey].splice(idx, 1)[0];
+          usedThisRound[item] = true;
+          result.push(item);
+        }
+        return result;
+      }
+
+      function svgBasicPaint(kind, color) {
+        var uid = nextUid();
+        var topCol = color.isWhite ? '#ffffff' : color.lightHex;
+        var botCol = color.isWhite ? '#edf1f6' : color.hex;
+        var stroke = color.border;
+        var sw = color.isWhite ? '4' : (color.isLight ? '3.5' : '3');
+        var shine = color.isWhite ? 'rgba(255,255,255,0.92)' : (color.isDark ? 'rgba(255,255,255,0.28)' : 'rgba(255,255,255,0.52)');
+        var defs = '<defs><linearGradient id="g' + uid + '" x1="0" y1="0" x2="0" y2="1">' +
+          '<stop offset="0%" stop-color="' + topCol + '"/><stop offset="100%" stop-color="' + botCol + '"/></linearGradient></defs>';
+
+        if (kind === 'brush') {
+          return '<svg viewBox="0 0 110 110" aria-hidden="true">' + defs +
+            '<path d="M14 68 C16 40 36 22 72 22 C88 22 98 30 96 44 C94 58 80 72 64 78 C46 86 24 90 16 80 C12 76 13 72 14 68 Z" fill="url(#g' + uid + ')" stroke="' + stroke + '" stroke-width="' + sw + '" stroke-linejoin="round"/>' +
+            '<path d="M26 52 C34 38 52 32 70 33" fill="none" stroke="' + shine + '" stroke-width="6" stroke-linecap="round"/>' +
+            '<circle cx="92" cy="78" r="7" fill="url(#g' + uid + ')" stroke="' + stroke + '" stroke-width="2.5"/>' +
+            '<circle cx="22" cy="28" r="5" fill="url(#g' + uid + ')" stroke="' + stroke + '" stroke-width="2"/></svg>';
+        }
+        if (kind === 'splat') {
+          return '<svg viewBox="0 0 110 110" aria-hidden="true">' + defs +
+            '<path d="M55 12 C64 12 65 24 72 25 C80 26 88 18 93 24 C98 30 89 40 90 48 C91 56 102 60 98 70 C94 79 81 74 75 80 C69 86 73 98 62 98 C52 98 51 87 43 86 C35 85 26 94 20 87 C14 80 23 70 21 62 C19 54 9 50 13 40 C17 30 29 36 35 29 C41 22 45 12 55 12 Z" fill="url(#g' + uid + ')" stroke="' + stroke + '" stroke-width="' + sw + '" stroke-linejoin="round"/>' +
+            '<ellipse cx="44" cy="40" rx="11" ry="7" transform="rotate(-18 44 40)" fill="' + shine + '"/></svg>';
+        }
+        if (kind === 'drop') {
+          return '<svg viewBox="0 0 110 110" aria-hidden="true">' + defs +
+            '<path d="M55 10 C55 10 90 48 90 69 C90 88 74 100 55 100 C36 100 20 88 20 69 C20 48 55 10 55 10 Z" fill="url(#g' + uid + ')" stroke="' + stroke + '" stroke-width="' + sw + '" stroke-linejoin="round"/>' +
+            '<ellipse cx="42" cy="64" rx="7" ry="13" transform="rotate(14 42 64)" fill="' + shine + '"/></svg>';
+        }
+        if (kind === 'crayon') {
+          return '<svg viewBox="0 0 110 110" aria-hidden="true">' + defs +
+            '<g transform="rotate(-35 55 55)">' +
+            '<rect x="35" y="34" width="40" height="62" rx="8" fill="url(#g' + uid + ')" stroke="' + stroke + '" stroke-width="' + sw + '"/>' +
+            '<polygon points="37,34 55,10 73,34" fill="url(#g' + uid + ')" stroke="' + stroke + '" stroke-width="' + sw + '" stroke-linejoin="round"/>' +
+            '<rect x="36" y="48" width="38" height="24" fill="rgba(255,255,255,0.34)" stroke="' + stroke + '" stroke-width="2"/>' +
+            '<line x1="42" y1="54" x2="68" y2="54" stroke="' + stroke + '" stroke-width="2.5" stroke-linecap="round"/>' +
+            '<line x1="42" y1="66" x2="68" y2="66" stroke="' + stroke + '" stroke-width="2.5" stroke-linecap="round"/>' +
+            '</g></svg>';
+        }
+        if (kind === 'dab') {
+          return '<svg viewBox="0 0 110 110" aria-hidden="true">' + defs +
+            '<circle cx="55" cy="55" r="42" fill="url(#g' + uid + ')" stroke="' + stroke + '" stroke-width="' + sw + '"/>' +
+            '<ellipse cx="40" cy="36" rx="13" ry="8" transform="rotate(-24 40 36)" fill="' + shine + '"/></svg>';
+        }
+        if (kind === 'jar') {
+          var lidFill = color.isWhite ? '#dde6f0' : '#f5f7fa';
+          return '<svg viewBox="0 0 110 110" aria-hidden="true">' + defs +
+            '<path d="M30 22 C30 12 80 12 80 22" fill="none" stroke="#8d99a6" stroke-width="4" stroke-linecap="round"/>' +
+            '<rect x="20" y="30" width="70" height="66" rx="14" fill="url(#g' + uid + ')" stroke="' + stroke + '" stroke-width="' + sw + '"/>' +
+            '<rect x="14" y="21" width="82" height="14" rx="7" fill="' + lidFill + '" stroke="' + stroke + '" stroke-width="3"/>' +
+            '<path d="M24 35 Q29 56 36 44 Q42 35 47 50 Q53 64 60 44 Q66 34 72 48 Q78 57 85 35 Z" fill="url(#g' + uid + ')" stroke="' + stroke + '" stroke-width="2.4" stroke-linejoin="round"/>' +
+            '<rect x="29" y="54" width="8" height="28" rx="4" fill="' + shine + '"/>' +
+            '<circle cx="66" cy="74" r="5" fill="' + shine + '"/></svg>';
+        }
+        if (kind === 'palette') {
+          var holeFill = color.isWhite ? '#e3ecf7' : '#ffffff';
+          return '<svg viewBox="0 0 110 110" aria-hidden="true">' + defs +
+            '<path d="M55 15 C83 15 98 33 96 55 C94 72 80 77 72 72 C64 68 62 77 65 86 C68 94 56 97 44 95 C22 92 12 73 14 52 C16 30 32 15 55 15 Z" fill="url(#g' + uid + ')" stroke="' + stroke + '" stroke-width="' + sw + '" stroke-linejoin="round"/>' +
+            '<circle cx="77" cy="56" r="8.5" fill="' + holeFill + '" stroke="' + stroke + '" stroke-width="3"/>' +
+            '<circle cx="34" cy="40" r="8" fill="' + shine + '"/>' +
+            '<circle cx="54" cy="30" r="7.5" fill="' + shine + '"/>' +
+            '<circle cx="73" cy="35" r="7" fill="' + shine + '"/>' +
+            '<circle cx="31" cy="63" r="7.5" fill="' + shine + '"/>' +
+            '<circle cx="46" cy="80" r="6.5" fill="' + shine + '"/></svg>';
+        }
+        // swatch (rounded square)
+        return '<svg viewBox="0 0 110 110" aria-hidden="true">' + defs +
+          '<rect x="14" y="14" width="82" height="82" rx="24" fill="url(#g' + uid + ')" stroke="' + stroke + '" stroke-width="' + sw + '"/>' +
+          '<ellipse cx="38" cy="33" rx="14" ry="8" transform="rotate(-14 38 33)" fill="' + shine + '"/></svg>';
+      }
+
+      function svgFunShape(kind, color) {
+        var uid = nextUid();
+        var topCol = color.isWhite ? '#ffffff' : color.lightHex;
+        var botCol = color.isWhite ? '#edf1f6' : color.hex;
+        var stroke = color.border;
+        var sw = color.isWhite ? '4' : (color.isLight ? '3.5' : '3');
+        var faceCol = color.isDark ? '#f1f3f5' : '#3a2c44';
+        var cheekCol = color.isDark ? 'rgba(255,160,190,0.55)' : 'rgba(255,110,150,0.35)';
+        var shine = color.isWhite ? 'rgba(255,255,255,0.92)' : (color.isDark ? 'rgba(255,255,255,0.28)' : 'rgba(255,255,255,0.52)');
+        var winCol = color.isWhite ? '#dceaf7' : '#e8f6ff';
+        var defs = '<defs><linearGradient id="f' + uid + '" x1="0" y1="0" x2="0" y2="1">' +
+          '<stop offset="0%" stop-color="' + topCol + '"/><stop offset="100%" stop-color="' + botCol + '"/></linearGradient></defs>';
+
+        if (kind === 'balloon') {
+          return '<svg viewBox="0 0 110 118" aria-hidden="true">' + defs +
+            '<path d="M55 88 Q49 97 57 104 Q63 110 53 116" fill="none" stroke="' + stroke + '" stroke-width="3" stroke-linecap="round"/>' +
+            '<polygon points="49,86 61,86 55,78" fill="url(#f' + uid + ')" stroke="' + stroke + '" stroke-width="2.5" stroke-linejoin="round"/>' +
+            '<ellipse cx="55" cy="46" rx="34" ry="38" fill="url(#f' + uid + ')" stroke="' + stroke + '" stroke-width="' + sw + '"/>' +
+            '<ellipse cx="40" cy="30" rx="8" ry="13" transform="rotate(18 40 30)" fill="' + shine + '"/>' +
+            '<circle cx="44" cy="48" r="3.4" fill="' + faceCol + '"/><circle cx="66" cy="48" r="3.4" fill="' + faceCol + '"/>' +
+            '<path d="M47 56 Q55 63 63 56" fill="none" stroke="' + faceCol + '" stroke-width="3" stroke-linecap="round"/></svg>';
+        }
+        if (kind === 'star') {
+          return '<svg viewBox="0 0 110 110" aria-hidden="true">' + defs +
+            '<polygon points="55,8 68,38 100,40 75,61 84,94 55,75 26,94 35,61 10,40 42,38" fill="url(#f' + uid + ')" stroke="' + stroke + '" stroke-width="' + sw + '" stroke-linejoin="round"/>' +
+            '<ellipse cx="44" cy="34" rx="7" ry="4.5" fill="' + shine + '"/>' +
+            '<circle cx="46" cy="54" r="3.2" fill="' + faceCol + '"/><circle cx="64" cy="54" r="3.2" fill="' + faceCol + '"/>' +
+            '<path d="M48 62 Q55 68 62 62" fill="none" stroke="' + faceCol + '" stroke-width="2.8" stroke-linecap="round"/></svg>';
+        }
+        if (kind === 'heart') {
+          return '<svg viewBox="0 0 110 110" aria-hidden="true">' + defs +
+            '<path d="M55 94 C22 72 10 52 10 35 C10 20 22 10 36 10 C45 10 52 15 55 24 C58 15 65 10 74 10 C88 10 100 20 100 35 C100 52 88 72 55 94 Z" fill="url(#f' + uid + ')" stroke="' + stroke + '" stroke-width="' + sw + '" stroke-linejoin="round"/>' +
+            '<ellipse cx="34" cy="30" rx="9" ry="6" transform="rotate(-18 34 30)" fill="' + shine + '"/>' +
+            '<circle cx="44" cy="48" r="3.4" fill="' + faceCol + '"/><circle cx="66" cy="48" r="3.4" fill="' + faceCol + '"/>' +
+            '<path d="M47 57 Q55 64 63 57" fill="none" stroke="' + faceCol + '" stroke-width="3" stroke-linecap="round"/></svg>';
+        }
+        if (kind === 'cloud') {
+          return '<svg viewBox="0 0 110 110" aria-hidden="true">' + defs +
+            '<path d="M28 80 H82 C93 80 101 72 101 62 C101 53 94 46 85 45 C83 31 71 21 56 21 C43 21 32 30 29 42 C18 43 9 51 9 62 C9 72 17 80 28 80 Z" fill="url(#f' + uid + ')" stroke="' + stroke + '" stroke-width="' + sw + '" stroke-linejoin="round"/>' +
+            '<ellipse cx="46" cy="34" rx="10" ry="6" fill="' + shine + '"/>' +
+            '<circle cx="44" cy="57" r="3.4" fill="' + faceCol + '"/><circle cx="66" cy="57" r="3.4" fill="' + faceCol + '"/>' +
+            '<circle cx="36" cy="63" r="4.5" fill="' + cheekCol + '"/><circle cx="74" cy="63" r="4.5" fill="' + cheekCol + '"/>' +
+            '<path d="M48 64 Q55 71 62 64" fill="none" stroke="' + faceCol + '" stroke-width="3" stroke-linecap="round"/></svg>';
+        }
+        if (kind === 'flower') {
+          return '<svg viewBox="0 0 110 110" aria-hidden="true">' + defs +
+            '<circle cx="55" cy="25" r="18" fill="url(#f' + uid + ')" stroke="' + stroke + '" stroke-width="' + sw + '"/>' +
+            '<circle cx="83" cy="45" r="18" fill="url(#f' + uid + ')" stroke="' + stroke + '" stroke-width="' + sw + '"/>' +
+            '<circle cx="72" cy="79" r="18" fill="url(#f' + uid + ')" stroke="' + stroke + '" stroke-width="' + sw + '"/>' +
+            '<circle cx="38" cy="79" r="18" fill="url(#f' + uid + ')" stroke="' + stroke + '" stroke-width="' + sw + '"/>' +
+            '<circle cx="27" cy="45" r="18" fill="url(#f' + uid + ')" stroke="' + stroke + '" stroke-width="' + sw + '"/>' +
+            '<circle cx="55" cy="55" r="18" fill="' + (color.isLight ? '#fff8d6' : '#fffdf5') + '" stroke="' + stroke + '" stroke-width="3"/>' +
+            '<circle cx="49" cy="53" r="2.8" fill="#3a2c44"/><circle cx="61" cy="53" r="2.8" fill="#3a2c44"/>' +
+            '<path d="M50 60 Q55 65 60 60" fill="none" stroke="#3a2c44" stroke-width="2.6" stroke-linecap="round"/></svg>';
+        }
+        if (kind === 'butterfly') {
+          return '<svg viewBox="0 0 110 110" aria-hidden="true">' + defs +
+            '<path d="M52 50 C34 18 10 20 12 45 C14 62 32 62 50 56 Z" fill="url(#f' + uid + ')" stroke="' + stroke + '" stroke-width="' + sw + '" stroke-linejoin="round"/>' +
+            '<path d="M58 50 C76 18 100 20 98 45 C96 62 78 62 60 56 Z" fill="url(#f' + uid + ')" stroke="' + stroke + '" stroke-width="' + sw + '" stroke-linejoin="round"/>' +
+            '<path d="M52 58 C34 62 18 76 26 89 C34 100 50 86 53 66 Z" fill="url(#f' + uid + ')" stroke="' + stroke + '" stroke-width="' + sw + '" stroke-linejoin="round"/>' +
+            '<path d="M58 58 C76 62 92 76 84 89 C76 100 60 86 57 66 Z" fill="url(#f' + uid + ')" stroke="' + stroke + '" stroke-width="' + sw + '" stroke-linejoin="round"/>' +
+            '<rect x="50" y="34" width="10" height="44" rx="5" fill="#4a3563"/>' +
+            '<path d="M53 35 Q45 20 38 22" fill="none" stroke="#4a3563" stroke-width="2.8" stroke-linecap="round"/>' +
+            '<path d="M57 35 Q65 20 72 22" fill="none" stroke="#4a3563" stroke-width="2.8" stroke-linecap="round"/></svg>';
+        }
+        if (kind === 'car') {
+          return '<svg viewBox="0 0 110 110" aria-hidden="true">' + defs +
+            '<path d="M12 69 C12 56 18 51 28 50 L37 33 C41 26 48 25 60 25 C71 25 78 29 83 49 L92 51 C98 53 100 59 100 67 V74 C100 78 96 80 91 80 H19 C14 80 12 76 12 69 Z" fill="url(#f' + uid + ')" stroke="' + stroke + '" stroke-width="' + sw + '" stroke-linejoin="round"/>' +
+            '<path d="M40 48 L45 34 C47 31 51 30 56 30 V48 Z" fill="' + winCol + '" stroke="' + stroke + '" stroke-width="2.4" stroke-linejoin="round"/>' +
+            '<path d="M62 30 C69 30 73 33 76 48 H62 Z" fill="' + winCol + '" stroke="' + stroke + '" stroke-width="2.4" stroke-linejoin="round"/>' +
+            '<circle cx="92" cy="61" r="4.5" fill="#ffe066" stroke="#b38600" stroke-width="1.8"/>' +
+            '<ellipse cx="32" cy="58" rx="9" ry="3.5" fill="' + shine + '"/>' +
+            '<circle cx="32" cy="80" r="12" fill="#3a3545" stroke="#1f1b26" stroke-width="3"/>' +
+            '<circle cx="32" cy="80" r="5" fill="#e9ecef"/>' +
+            '<circle cx="78" cy="80" r="12" fill="#3a3545" stroke="#1f1b26" stroke-width="3"/>' +
+            '<circle cx="78" cy="80" r="5" fill="#e9ecef"/>' +
+            '<path d="M49 67 Q55 72 61 67" fill="none" stroke="' + faceCol + '" stroke-width="2.6" stroke-linecap="round"/></svg>';
+        }
+        if (kind === 'rocket') {
+          return '<svg viewBox="0 0 110 110" aria-hidden="true">' + defs +
+            '<path d="M46 82 Q55 104 64 82 Q55 91 46 82 Z" fill="#ff922b" stroke="#d9480f" stroke-width="2.2" stroke-linejoin="round"/>' +
+            '<path d="M50 82 Q55 95 60 82 Z" fill="#ffe066"/>' +
+            '<path d="M36 58 L16 74 L24 84 L38 78 Z" fill="url(#f' + uid + ')" stroke="' + stroke + '" stroke-width="' + sw + '" stroke-linejoin="round"/>' +
+            '<path d="M74 58 L94 74 L86 84 L72 78 Z" fill="url(#f' + uid + ')" stroke="' + stroke + '" stroke-width="' + sw + '" stroke-linejoin="round"/>' +
+            '<path d="M55 10 C72 22 77 45 74 80 H36 C33 45 38 22 55 10 Z" fill="url(#f' + uid + ')" stroke="' + stroke + '" stroke-width="' + sw + '" stroke-linejoin="round"/>' +
+            '<ellipse cx="45" cy="30" rx="5" ry="10" transform="rotate(14 45 30)" fill="' + shine + '"/>' +
+            '<circle cx="55" cy="49" r="12" fill="' + winCol + '" stroke="' + stroke + '" stroke-width="3"/>' +
+            '<circle cx="51" cy="47" r="2.3" fill="#3a2c44"/><circle cx="59" cy="47" r="2.3" fill="#3a2c44"/>' +
+            '<path d="M51 53 Q55 57 59 53" fill="none" stroke="#3a2c44" stroke-width="2.2" stroke-linecap="round"/>' +
+            '<rect x="42" y="76" width="26" height="7" rx="3" fill="' + stroke + '"/></svg>';
+        }
+        if (kind === 'fish') {
+          return '<svg viewBox="0 0 110 110" aria-hidden="true">' + defs +
+            '<path d="M40 34 C46 18 62 18 66 34 Z" fill="url(#f' + uid + ')" stroke="' + stroke + '" stroke-width="' + sw + '" stroke-linejoin="round"/>' +
+            '<polygon points="73,56 99,34 93,56 99,78" fill="url(#f' + uid + ')" stroke="' + stroke + '" stroke-width="' + sw + '" stroke-linejoin="round"/>' +
+            '<ellipse cx="48" cy="56" rx="34" ry="25" fill="url(#f' + uid + ')" stroke="' + stroke + '" stroke-width="' + sw + '"/>' +
+            '<ellipse cx="46" cy="42" rx="14" ry="5" fill="' + shine + '"/>' +
+            '<circle cx="30" cy="49" r="6" fill="#ffffff" stroke="' + stroke + '" stroke-width="2.2"/>' +
+            '<circle cx="29" cy="49" r="3" fill="#2b2135"/>' +
+            '<circle cx="36" cy="58" r="4" fill="' + cheekCol + '"/>' +
+            '<path d="M21 61 Q27 66 33 61" fill="none" stroke="' + faceCol + '" stroke-width="2.6" stroke-linecap="round"/>' +
+            '<path d="M50 46 Q59 56 50 66" fill="none" stroke="' + shine + '" stroke-width="3.6" stroke-linecap="round"/>' +
+            '<circle cx="12" cy="36" r="3.5" fill="#d0ebff" stroke="#74c0fc" stroke-width="1.5"/>' +
+            '<circle cx="17" cy="24" r="2.5" fill="#d0ebff" stroke="#74c0fc" stroke-width="1.4"/></svg>';
+        }
+        if (kind === 'crown') {
+          return '<svg viewBox="0 0 110 110" aria-hidden="true">' + defs +
+            '<path d="M18 82 L14 36 L38 54 L55 24 L72 54 L96 36 L92 82 Q55 90 18 82 Z" fill="url(#f' + uid + ')" stroke="' + stroke + '" stroke-width="' + sw + '" stroke-linejoin="round"/>' +
+            '<circle cx="14" cy="32" r="6" fill="url(#f' + uid + ')" stroke="' + stroke + '" stroke-width="2.8"/>' +
+            '<circle cx="55" cy="20" r="7" fill="url(#f' + uid + ')" stroke="' + stroke + '" stroke-width="2.8"/>' +
+            '<circle cx="96" cy="32" r="6" fill="url(#f' + uid + ')" stroke="' + stroke + '" stroke-width="2.8"/>' +
+            '<ellipse cx="36" cy="60" rx="7" ry="4" transform="rotate(-15 36 60)" fill="' + shine + '"/>' +
+            '<path d="M21 75 Q55 82 89 75" fill="none" stroke="' + shine + '" stroke-width="3" stroke-linecap="round"/>' +
+            '<circle cx="45" cy="63" r="3.2" fill="' + faceCol + '"/><circle cx="65" cy="63" r="3.2" fill="' + faceCol + '"/>' +
+            '<path d="M49 70 Q55 75 61 70" fill="none" stroke="' + faceCol + '" stroke-width="2.8" stroke-linecap="round"/></svg>';
+        }
+        if (kind === 'lollipop') {
+          return '<svg viewBox="0 0 110 118" aria-hidden="true">' + defs +
+            '<rect x="51" y="72" width="8" height="40" rx="4" fill="#fff4e6" stroke="#b08968" stroke-width="2.5"/>' +
+            '<polygon points="55,79 41,72 41,86" fill="url(#f' + uid + ')" stroke="' + stroke + '" stroke-width="2.4" stroke-linejoin="round"/>' +
+            '<polygon points="55,79 69,72 69,86" fill="url(#f' + uid + ')" stroke="' + stroke + '" stroke-width="2.4" stroke-linejoin="round"/>' +
+            '<circle cx="55" cy="79" r="4" fill="url(#f' + uid + ')" stroke="' + stroke + '" stroke-width="2"/>' +
+            '<circle cx="55" cy="43" r="32" fill="url(#f' + uid + ')" stroke="' + stroke + '" stroke-width="' + sw + '"/>' +
+            '<path d="M55 43 C55 35 64 35 64 43 C64 53 45 53 45 42 C45 28 72 28 72 44 C72 60 44 65 35 53" fill="none" stroke="' + shine + '" stroke-width="4.8" stroke-linecap="round"/>' +
+            '<circle cx="42" cy="27" r="5" fill="' + shine + '"/></svg>';
+        }
+        // house
+        return '<svg viewBox="0 0 110 110" aria-hidden="true">' + defs +
+          '<rect x="72" y="20" width="12" height="22" rx="3" fill="url(#f' + uid + ')" stroke="' + stroke + '" stroke-width="' + sw + '"/>' +
+          '<rect x="22" y="48" width="66" height="48" rx="8" fill="url(#f' + uid + ')" stroke="' + stroke + '" stroke-width="' + sw + '"/>' +
+          '<polygon points="12,52 55,15 98,52" fill="url(#f' + uid + ')" stroke="' + stroke + '" stroke-width="' + sw + '" stroke-linejoin="round"/>' +
+          '<path d="M30 44 L55 24 L74 39" fill="none" stroke="' + shine + '" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>' +
+          '<circle cx="55" cy="39" r="7" fill="' + winCol + '" stroke="' + stroke + '" stroke-width="2.5"/>' +
+          '<rect x="44" y="64" width="22" height="32" rx="10" fill="#fffdf7" stroke="' + stroke + '" stroke-width="2.8"/>' +
+          '<circle cx="60" cy="80" r="2.5" fill="' + stroke + '"/>' +
+          '<rect x="28" y="62" width="10" height="10" rx="2.5" fill="' + winCol + '" stroke="' + stroke + '" stroke-width="2.2"/>' +
+          '<rect x="72" y="62" width="10" height="10" rx="2.5" fill="' + winCol + '" stroke="' + stroke + '" stroke-width="2.2"/></svg>';
+      }
+
+      function svgColorObject(svgType, color) {
+        var uid = nextUid();
+        var topCol = color.isWhite ? '#ffffff' : color.lightHex;
+        var botCol = color.isWhite ? '#e9eff6' : color.hex;
+        var stroke = color.border;
+        var faceCol = color.isDark ? '#f1f3f5' : '#2f243a';
+        var shine = color.isWhite ? 'rgba(255,255,255,0.92)' : (color.isDark ? 'rgba(255,255,255,0.28)' : 'rgba(255,255,255,0.58)');
+        var defs = '<defs><linearGradient id="o' + uid + '" x1="0" y1="0" x2="0" y2="1">' +
+          '<stop offset="0%" stop-color="' + topCol + '"/><stop offset="100%" stop-color="' + botCol + '"/></linearGradient></defs>';
+
+        if (svgType === 'cup') {
+          return '<svg viewBox="0 0 100 100" aria-hidden="true">' + defs +
+            '<path d="M72 36 C86 36 86 64 72 64" fill="none" stroke="' + stroke + '" stroke-width="8" stroke-linecap="round"/>' +
+            '<path d="M22 26 H74 V66 C74 80 63 88 48 88 C33 88 22 80 22 66 Z" fill="url(#o' + uid + ')" stroke="' + stroke + '" stroke-width="4" stroke-linejoin="round"/>' +
+            '<ellipse cx="48" cy="26" rx="26" ry="7" fill="#c3fae8" stroke="' + stroke + '" stroke-width="3.5"/>' +
+            '<circle cx="40" cy="54" r="3" fill="' + faceCol + '"/><circle cx="56" cy="54" r="3" fill="' + faceCol + '"/>' +
+            '<path d="M43 62 Q48 67 53 62" fill="none" stroke="' + faceCol + '" stroke-width="2.8" stroke-linecap="round"/></svg>';
+        }
+        if (svgType === 'fish') {
+          return '<svg viewBox="0 0 100 100" aria-hidden="true">' + defs +
+            '<polygon points="72,50 94,30 90,50 94,70" fill="url(#o' + uid + ')" stroke="' + stroke + '" stroke-width="3.5" stroke-linejoin="round"/>' +
+            '<ellipse cx="46" cy="50" rx="34" ry="24" fill="url(#o' + uid + ')" stroke="' + stroke + '" stroke-width="3.5"/>' +
+            '<circle cx="29" cy="45" r="4.5" fill="#fff"/><circle cx="28" cy="45" r="2.5" fill="#0b5345"/>' +
+            '<path d="M20 55 Q27 60 33 55" fill="none" stroke="#0b5345" stroke-width="2.8" stroke-linecap="round"/>' +
+            '<path d="M46 38 Q54 50 46 62" fill="none" stroke="rgba(255,255,255,0.65)" stroke-width="3.5" stroke-linecap="round"/></svg>';
+        }
+        if (svgType === 'gem') {
+          return '<svg viewBox="0 0 100 100" aria-hidden="true">' + defs +
+            '<polygon points="24,18 76,18 92,40 50,88 8,40" fill="url(#o' + uid + ')" stroke="' + stroke + '" stroke-width="4" stroke-linejoin="round"/>' +
+            '<polyline points="8,40 92,40" fill="none" stroke="#c3fae8" stroke-width="3"/>' +
+            '<polyline points="24,18 36,40 50,88 64,40 76,18" fill="none" stroke="rgba(255,255,255,0.65)" stroke-width="2.8" stroke-linejoin="round"/></svg>';
+        }
+        if (svgType === 'shell') {
+          return '<svg viewBox="0 0 100 100" aria-hidden="true">' + defs +
+            '<path d="M50 86 L34 86 L38 74 C16 70 10 48 16 32 C22 18 36 14 50 14 C64 14 78 18 84 32 C90 48 84 70 62 74 L66 86 Z" fill="url(#o' + uid + ')" stroke="' + stroke + '" stroke-width="4" stroke-linejoin="round"/>' +
+            '<path d="M50 72 V18 M50 72 L30 22 M50 72 L70 22 M50 72 L18 40 M50 72 L82 40" fill="none" stroke="' + shine + '" stroke-width="3" stroke-linecap="round"/></svg>';
+        }
+        if (svgType === 'leaf') {
+          return '<svg viewBox="0 0 100 100" aria-hidden="true">' + defs +
+            '<path d="M18 82 C16 40 42 14 84 16 C86 58 60 84 18 82 Z" fill="url(#o' + uid + ')" stroke="' + stroke + '" stroke-width="4" stroke-linejoin="round"/>' +
+            '<path d="M14 86 L72 28" fill="none" stroke="' + stroke + '" stroke-width="3.6" stroke-linecap="round"/>' +
+            '<path d="M36 64 L34 46 M50 50 L48 34 M42 58 L60 56" fill="none" stroke="' + shine + '" stroke-width="3" stroke-linecap="round"/></svg>';
+        }
+        if (svgType === 'icepop') {
+          return '<svg viewBox="0 0 100 100" aria-hidden="true">' + defs +
+            '<rect x="44" y="66" width="12" height="24" rx="5" fill="#f3d5b5" stroke="#a67c52" stroke-width="3"/>' +
+            '<path d="M28 68 V36 C28 20 38 12 50 12 C62 12 72 20 72 36 V68 Z" fill="url(#o' + uid + ')" stroke="' + stroke + '" stroke-width="4" stroke-linejoin="round"/>' +
+            '<rect x="38" y="24" width="6" height="32" rx="3" fill="' + shine + '"/>' +
+            '<rect x="56" y="24" width="6" height="32" rx="3" fill="' + shine + '"/></svg>';
+        }
+        if (svgType === 'bag') {
+          return '<svg viewBox="0 0 100 100" aria-hidden="true">' + defs +
+            '<path d="M36 34 C36 16 64 16 64 34" fill="none" stroke="' + stroke + '" stroke-width="5" stroke-linecap="round"/>' +
+            '<rect x="18" y="34" width="64" height="52" rx="14" fill="url(#o' + uid + ')" stroke="' + stroke + '" stroke-width="4"/>' +
+            '<path d="M22 46 Q50 62 78 46" fill="none" stroke="' + shine + '" stroke-width="4" stroke-linecap="round"/>' +
+            '<circle cx="50" cy="57" r="5" fill="#fff9db" stroke="' + stroke + '" stroke-width="2.5"/></svg>';
+        }
+        if (svgType === 'bucket') {
+          return '<svg viewBox="0 0 100 100" aria-hidden="true">' + defs +
+            '<path d="M24 30 C24 10 76 10 76 30" fill="none" stroke="' + stroke + '" stroke-width="4.5" stroke-linecap="round"/>' +
+            '<polygon points="20,32 80,32 70,86 30,86" fill="url(#o' + uid + ')" stroke="' + stroke + '" stroke-width="4" stroke-linejoin="round"/>' +
+            '<rect x="16" y="26" width="68" height="12" rx="6" fill="url(#o' + uid + ')" stroke="' + stroke + '" stroke-width="3.5"/>' +
+            '<polygon points="50,48 54,57 64,58 56,64 58,74 50,69 42,74 44,64 36,58 46,57" fill="#ffe066" stroke="' + stroke + '" stroke-width="2"/></svg>';
+        }
+        if (svgType === 'juice') {
+          return '<svg viewBox="0 0 100 100" aria-hidden="true">' + defs +
+            '<path d="M62 28 L72 10 L82 14" fill="none" stroke="#ff595e" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>' +
+            '<polygon points="24,26 76,26 68,88 32,88" fill="#fff8eb" stroke="' + stroke + '" stroke-width="4" stroke-linejoin="round"/>' +
+            '<polygon points="28,38 72,38 66,84 34,84" fill="url(#o' + uid + ')"/>' +
+            '<ellipse cx="50" cy="38" rx="22" ry="5" fill="#ffd8a8" stroke="' + stroke + '" stroke-width="2"/>' +
+            '<rect x="35" y="48" width="6" height="26" rx="3" fill="' + shine + '"/></svg>';
+        }
+        if (svgType === 'cone') {
+          return '<svg viewBox="0 0 100 100" aria-hidden="true">' + defs +
+            '<rect x="14" y="78" width="72" height="12" rx="6" fill="url(#o' + uid + ')" stroke="' + stroke + '" stroke-width="3.5"/>' +
+            '<polygon points="44,16 56,16 74,78 26,78" fill="url(#o' + uid + ')" stroke="' + stroke + '" stroke-width="4" stroke-linejoin="round"/>' +
+            '<polygon points="39,36 61,36 65,48 35,48" fill="#ffffff" stroke="' + stroke + '" stroke-width="2"/>' +
+            '<polygon points="32,58 68,58 71,68 29,68" fill="#ffffff" stroke="' + stroke + '" stroke-width="2"/></svg>';
+        }
+        if (svgType === 'flowerpot') {
+          return '<svg viewBox="0 0 100 100" aria-hidden="true">' + defs +
+            '<line x1="50" y1="86" x2="50" y2="42" stroke="#40c057" stroke-width="5" stroke-linecap="round"/>' +
+            '<path d="M50 74 Q32 66 28 54 Q42 54 50 66 Z" fill="#40c057" stroke="#2b8a3e" stroke-width="2.5"/>' +
+            '<path d="M50 74 Q68 66 72 54 Q58 54 50 66 Z" fill="#40c057" stroke="#2b8a3e" stroke-width="2.5"/>' +
+            '<circle cx="50" cy="22" r="11" fill="url(#o' + uid + ')" stroke="' + stroke + '" stroke-width="3"/>' +
+            '<circle cx="38" cy="34" r="10" fill="url(#o' + uid + ')" stroke="' + stroke + '" stroke-width="3"/>' +
+            '<circle cx="62" cy="34" r="10" fill="url(#o' + uid + ')" stroke="' + stroke + '" stroke-width="3"/>' +
+            '<circle cx="42" cy="48" r="10" fill="url(#o' + uid + ')" stroke="' + stroke + '" stroke-width="3"/>' +
+            '<circle cx="58" cy="48" r="10" fill="url(#o' + uid + ')" stroke="' + stroke + '" stroke-width="3"/>' +
+            '<circle cx="50" cy="36" r="8" fill="#ffe066" stroke="' + stroke + '" stroke-width="2.5"/></svg>';
+        }
+        if (svgType === 'hat') {
+          return '<svg viewBox="0 0 100 100" aria-hidden="true">' + defs +
+            '<ellipse cx="50" cy="76" rx="40" ry="12" fill="url(#o' + uid + ')" stroke="' + stroke + '" stroke-width="4"/>' +
+            '<path d="M24 72 L46 16 C48 12 56 14 60 22 L76 72 Z" fill="url(#o' + uid + ')" stroke="' + stroke + '" stroke-width="4" stroke-linejoin="round"/>' +
+            '<path d="M28 64 Q50 72 72 64" fill="none" stroke="#ffd43b" stroke-width="7" stroke-linecap="round"/>' +
+            '<polygon points="50,36 53,43 60,44 55,48 56,55 50,51 44,55 45,48 40,44 47,43" fill="#ffe066"/></svg>';
+        }
+        if (svgType === 'gift') {
+          return '<svg viewBox="0 0 100 100" aria-hidden="true">' + defs +
+            '<path d="M50 30 C36 12 24 22 34 32 M50 30 C64 12 76 22 66 32" fill="none" stroke="#ffd43b" stroke-width="6" stroke-linecap="round"/>' +
+            '<rect x="18" y="34" width="64" height="52" rx="10" fill="url(#o' + uid + ')" stroke="' + stroke + '" stroke-width="4"/>' +
+            '<rect x="14" y="28" width="72" height="16" rx="6" fill="url(#o' + uid + ')" stroke="' + stroke + '" stroke-width="3.5"/>' +
+            '<rect x="44" y="28" width="12" height="58" fill="#ffd43b" stroke="' + stroke + '" stroke-width="2.2"/></svg>';
+        }
+        if (svgType === 'octo') {
+          return '<svg viewBox="0 0 100 100" aria-hidden="true">' + defs +
+            '<path d="M26 60 C16 74 16 86 24 86 C32 86 34 74 38 66 C40 78 42 88 50 88 C58 88 60 78 62 66 C66 74 68 86 76 86 C84 86 84 74 74 60 Z" fill="url(#o' + uid + ')" stroke="' + stroke + '" stroke-width="3.5" stroke-linejoin="round"/>' +
+            '<circle cx="50" cy="44" r="28" fill="url(#o' + uid + ')" stroke="' + stroke + '" stroke-width="4"/>' +
+            '<ellipse cx="38" cy="28" rx="8" ry="5" transform="rotate(-20 38 28)" fill="' + shine + '"/>' +
+            '<circle cx="39" cy="45" r="4" fill="#fff"/><circle cx="39" cy="45" r="2.2" fill="#2b2135"/>' +
+            '<circle cx="61" cy="45" r="4" fill="#fff"/><circle cx="61" cy="45" r="2.2" fill="#2b2135"/>' +
+            '<path d="M44 54 Q50 60 56 54" fill="none" stroke="#2b2135" stroke-width="3" stroke-linecap="round"/></svg>';
+        }
+        if (svgType === 'donut') {
+          return '<svg viewBox="0 0 100 100" aria-hidden="true">' + defs +
+            '<circle cx="50" cy="50" r="38" fill="#f2c68d" stroke="#b07d44" stroke-width="3.5"/>' +
+            '<path d="M50 13 C72 13 87 28 87 48 C87 58 80 62 74 58 C68 54 66 64 58 64 C52 64 48 58 42 63 C35 68 24 62 20 56 C14 48 13 44 13 48 C13 28 28 13 50 13 Z" fill="url(#o' + uid + ')" stroke="' + stroke + '" stroke-width="3.5"/>' +
+            '<circle cx="50" cy="50" r="34" fill="none" stroke="url(#o' + uid + ')" stroke-width="14"/>' +
+            '<circle cx="50" cy="50" r="14" fill="#fffdf9" stroke="' + stroke + '" stroke-width="3.5"/>' +
+            '<line x1="30" y1="30" x2="36" y2="26" stroke="#fff3bf" stroke-width="4" stroke-linecap="round"/>' +
+            '<line x1="64" y1="28" x2="71" y2="33" stroke="#a5d8ff" stroke-width="4" stroke-linecap="round"/>' +
+            '<line x1="72" y1="54" x2="76" y2="61" stroke="#b2f2bb" stroke-width="4" stroke-linecap="round"/>' +
+            '<line x1="28" y1="64" x2="35" y2="69" stroke="#ffe066" stroke-width="4" stroke-linecap="round"/></svg>';
+        }
+        if (svgType === 'icecream') {
+          return '<svg viewBox="0 0 100 100" aria-hidden="true">' + defs +
+            '<polygon points="34,54 66,54 50,92" fill="#f3c68f" stroke="#b07d44" stroke-width="3.5" stroke-linejoin="round"/>' +
+            '<circle cx="36" cy="46" r="16" fill="url(#o' + uid + ')" stroke="' + stroke + '" stroke-width="3.5"/>' +
+            '<circle cx="64" cy="46" r="16" fill="url(#o' + uid + ')" stroke="' + stroke + '" stroke-width="3.5"/>' +
+            '<circle cx="50" cy="30" r="18" fill="url(#o' + uid + ')" stroke="' + stroke + '" stroke-width="3.5"/>' +
+            '<ellipse cx="44" cy="24" rx="6" ry="4" fill="' + shine + '"/>' +
+            '<circle cx="50" cy="14" r="5" fill="#ff4747" stroke="#c92a2a" stroke-width="2"/></svg>';
+        }
+        if (svgType === 'cat') {
+          return '<svg viewBox="0 0 100 100" aria-hidden="true">' + defs +
+            '<polygon points="22,42 18,14 44,28" fill="url(#o' + uid + ')" stroke="' + stroke + '" stroke-width="3.5" stroke-linejoin="round"/>' +
+            '<polygon points="78,42 82,14 56,28" fill="url(#o' + uid + ')" stroke="' + stroke + '" stroke-width="3.5" stroke-linejoin="round"/>' +
+            '<ellipse cx="50" cy="56" rx="34" ry="30" fill="url(#o' + uid + ')" stroke="' + stroke + '" stroke-width="4"/>' +
+            '<circle cx="37" cy="52" r="5.5" fill="#ffe066"/><circle cx="37" cy="52" r="2.5" fill="#12151a"/>' +
+            '<circle cx="63" cy="52" r="5.5" fill="#ffe066"/><circle cx="63" cy="52" r="2.5" fill="#12151a"/>' +
+            '<polygon points="46,60 54,60 50,65" fill="#ffa8ce"/>' +
+            '<path d="M43 68 Q50 73 57 68" fill="none" stroke="#f1f3f5" stroke-width="2.6" stroke-linecap="round"/>' +
+            '<line x1="12" y1="58" x2="26" y2="60" stroke="#4f5766" stroke-width="2.5" stroke-linecap="round"/>' +
+            '<line x1="74" y1="60" x2="88" y2="58" stroke="#4f5766" stroke-width="2.5" stroke-linecap="round"/></svg>';
+        }
+        if (svgType === 'wheel') {
+          return '<svg viewBox="0 0 100 100" aria-hidden="true">' + defs +
+            '<circle cx="50" cy="50" r="38" fill="url(#o' + uid + ')" stroke="' + stroke + '" stroke-width="4"/>' +
+            '<circle cx="50" cy="50" r="20" fill="#dee2e6" stroke="' + stroke + '" stroke-width="3.5"/>' +
+            '<circle cx="50" cy="50" r="7" fill="' + stroke + '"/>' +
+            '<circle cx="50" cy="36" r="2.8" fill="#495057"/><circle cx="50" cy="64" r="2.8" fill="#495057"/>' +
+            '<circle cx="36" cy="50" r="2.8" fill="#495057"/><circle cx="64" cy="50" r="2.8" fill="#495057"/></svg>';
+        }
+        if (svgType === 'cap') {
+          return '<svg viewBox="0 0 100 100" aria-hidden="true">' + defs +
+            '<circle cx="50" cy="18" r="9" fill="url(#o' + uid + ')" stroke="' + stroke + '" stroke-width="3.5"/>' +
+            '<path d="M20 68 C20 34 34 24 50 24 C66 24 80 34 80 68 Z" fill="url(#o' + uid + ')" stroke="' + stroke + '" stroke-width="4"/>' +
+            '<rect x="14" y="64" width="72" height="18" rx="9" fill="url(#o' + uid + ')" stroke="' + stroke + '" stroke-width="4"/>' +
+            '<line x1="30" y1="67" x2="30" y2="79" stroke="' + shine + '" stroke-width="3" stroke-linecap="round"/>' +
+            '<line x1="50" y1="67" x2="50" y2="79" stroke="' + shine + '" stroke-width="3" stroke-linecap="round"/>' +
+            '<line x1="70" y1="67" x2="70" y2="79" stroke="' + shine + '" stroke-width="3" stroke-linecap="round"/></svg>';
+        }
+        if (svgType === 'paperplane') {
+          return '<svg viewBox="0 0 100 100" aria-hidden="true">' + defs +
+            '<polygon points="10,48 88,16 66,84 46,62" fill="url(#o' + uid + ')" stroke="' + stroke + '" stroke-width="4" stroke-linejoin="round"/>' +
+            '<polygon points="46,62 88,16 38,56" fill="#dce4ee" stroke="' + stroke + '" stroke-width="3" stroke-linejoin="round"/>' +
+            '<polyline points="46,62 46,79 58,69" fill="#cfd9e6" stroke="' + stroke + '" stroke-width="3" stroke-linejoin="round"/></svg>';
+        }
+        if (svgType === 'rock') {
+          return '<svg viewBox="0 0 100 100" aria-hidden="true">' + defs +
+            '<path d="M16 74 C10 56 22 30 44 24 C64 18 86 32 88 54 C90 72 78 82 54 84 C32 86 20 82 16 74 Z" fill="url(#o' + uid + ')" stroke="' + stroke + '" stroke-width="4" stroke-linejoin="round"/>' +
+            '<ellipse cx="42" cy="38" rx="12" ry="6" transform="rotate(-18 42 38)" fill="' + shine + '"/>' +
+            '<circle cx="40" cy="56" r="3.4" fill="#2b2135"/><circle cx="62" cy="56" r="3.4" fill="#2b2135"/>' +
+            '<path d="M45 64 Q51 70 57 64" fill="none" stroke="#2b2135" stroke-width="3" stroke-linecap="round"/></svg>';
+        }
+        // robot
+        return '<svg viewBox="0 0 100 100" aria-hidden="true">' + defs +
+          '<line x1="50" y1="26" x2="50" y2="14" stroke="' + stroke + '" stroke-width="4" stroke-linecap="round"/>' +
+          '<circle cx="50" cy="12" r="5" fill="#ffd43b" stroke="' + stroke + '" stroke-width="2.5"/>' +
+          '<rect x="12" y="44" width="10" height="18" rx="5" fill="url(#o' + uid + ')" stroke="' + stroke + '" stroke-width="3"/>' +
+          '<rect x="78" y="44" width="10" height="18" rx="5" fill="url(#o' + uid + ')" stroke="' + stroke + '" stroke-width="3"/>' +
+          '<rect x="20" y="26" width="60" height="58" rx="16" fill="url(#o' + uid + ')" stroke="' + stroke + '" stroke-width="4"/>' +
+          '<rect x="30" y="38" width="40" height="22" rx="8" fill="#e9ecef" stroke="' + stroke + '" stroke-width="2.8"/>' +
+          '<circle cx="41" cy="49" r="4" fill="#339af0"/><circle cx="59" cy="49" r="4" fill="#339af0"/>' +
+          '<rect x="36" y="68" width="28" height="7" rx="3.5" fill="#dee2e6" stroke="' + stroke + '" stroke-width="2.2"/></svg>';
+      }
+
+      function createMixDropChip(color, isMystery) {
+        var chip = document.createElement('div');
+        if (isMystery) {
+          chip.className = 'mix-chip mix-chip--mystery';
+          chip.id = 'mixResultChip';
+          chip.innerHTML = '<div class="mix-drop" aria-hidden="true"><span class="mix-qmark">?</span></div>' +
+            '<div class="mix-label" style="color:#7048e8">MÀU GÌ?</div>';
+          return chip;
+        }
+        chip.className = 'mix-chip' + (color.isWhite ? ' mix-chip--soft' : '');
+        chip.style.borderColor = color.border;
+        chip.innerHTML = '<div class="mix-drop" aria-hidden="true">' + svgBasicPaint('drop', color) + '</div>' +
+          '<div class="mix-label" style="color:' + color.text + '">' + color.name + '</div>';
+        return chip;
+      }
+
+      function renderMixEquation(mix) {
+        mixEquationEl.innerHTML = '';
+        mixEquationEl.appendChild(createMixDropChip(mix.a, false));
+
+        var plus = document.createElement('span');
+        plus.className = 'mix-op';
+        plus.textContent = '+';
+        plus.setAttribute('aria-hidden', 'true');
+        mixEquationEl.appendChild(plus);
+
+        mixEquationEl.appendChild(createMixDropChip(mix.b, false));
+
+        var eq = document.createElement('span');
+        eq.className = 'mix-op';
+        eq.textContent = '=';
+        eq.setAttribute('aria-hidden', 'true');
+        mixEquationEl.appendChild(eq);
+
+        mixEquationEl.appendChild(createMixDropChip(null, true));
+      }
+
+      function revealMixResult(color) {
+        var resultChip = document.getElementById('mixResultChip');
+        if (!resultChip || !color) return;
+        resultChip.className = 'mix-chip mix-chip--revealed' + (color.isWhite ? ' mix-chip--soft' : '');
+        resultChip.style.borderColor = color.border;
+        resultChip.style.background = color.isWhite ? '#eef3fa' : color.badgeBg;
+        resultChip.innerHTML = '<div class="mix-drop" aria-hidden="true">' + svgBasicPaint('drop', color) + '</div>' +
+          '<div class="mix-label" style="color:' + color.text + '">' + color.name + '</div>';
+      }
+
+      function renderProgress() {
+        progressEl.innerHTML = '';
+        for (var i = 1; i <= TOTAL_ROUNDS; i++) {
+          var dot = document.createElement('div');
+          var cls = 'dot';
+          if (i < state.round) cls += ' done';
+          else if (i === state.round && state.round <= TOTAL_ROUNDS) cls += ' current';
+          dot.className = cls;
+          dot.title = 'Câu ' + i;
+          progressEl.appendChild(dot);
+        }
+      }
+
+      function updateHeader() {
+        scoreEl.textContent = String(state.score);
+        roundEl.textContent = String(Math.min(state.round, TOTAL_ROUNDS));
+      }
+
+      function setFeedback(text, type) {
+        feedbackEl.textContent = text;
+        feedbackEl.className = 'feedback' + (type ? ' ' + type : '');
+      }
+
+      function renderRound(shouldSpeak) {
+        state.locked = false;
+        state.currentRound = state.rounds[state.round - 1];
+        state.target = state.currentRound.target;
+        state.roundStyle = state.currentRound.style;
+        state.options = pickOptions(state.currentRound);
+
+        var cfg = getPromptConfig(state.roundStyle);
+        roundStylePillEl.textContent = cfg.pill;
+        questionLabelEl.textContent = cfg.sub;
+
+        if (state.roundStyle === 'mixing' && state.currentRound.mix) {
+          standardQuestionRowEl.hidden = true;
+          mixQuestionRowEl.hidden = false;
+          renderMixEquation(state.currentRound.mix);
+          setFeedback('Pha hai màu trên ra màu nào? Bé bấm chọn nhé! 🧪', '');
+        } else {
+          standardQuestionRowEl.hidden = false;
+          mixQuestionRowEl.hidden = true;
+          promptPrefixEl.textContent = cfg.prefix;
+          colorNameEl.textContent = state.target.name;
+          colorNameEl.style.color = state.target.text;
+          colorNameEl.style.borderColor = state.target.border;
+          colorNameEl.style.background = state.target.badgeBg;
+          setFeedback('Bé bấm vào ô đúng nha!', '');
+        }
+
+        boardEl.innerHTML = '';
+
+        var basicKinds = state.roundStyle === 'mixing'
+          ? shuffle(MIX_TILE_STYLES.slice())
+          : drawFromBag('basicStyleBag', BASIC_STYLES, OPTION_COUNT);
+        var funKinds = state.roundStyle === 'funshapes'
+          ? drawFromBag('funShapeBag', FUN_SHAPES, OPTION_COUNT)
+          : [];
+
+        state.options.forEach(function (color, index) {
+          var btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'tile' + (color.isWhite ? ' tile--soft-contrast' : '');
+          btn.setAttribute('data-color', color.id);
+
+          var wrap = document.createElement('div');
+          wrap.className = 'shape-wrap';
+          var chosenMeta = null;
+
+          if (state.roundStyle === 'objects') {
+            var chosenObj = pickObjectForColor(color);
+            chosenMeta = { type: 'object', name: chosenObj.name };
+            btn.setAttribute('aria-label', chosenObj.name);
+            btn.title = chosenObj.name;
+
+            var vis = document.createElement('div');
+            vis.className = 'obj-visual';
+            vis.setAttribute('aria-hidden', 'true');
+            if (chosenObj.svgType) {
+              vis.innerHTML = svgColorObject(chosenObj.svgType, color);
+            } else {
+              vis.textContent = chosenObj.emoji;
+            }
+            var lbl = document.createElement('div');
+            lbl.className = 'obj-name';
+            lbl.textContent = chosenObj.name;
+
+            wrap.appendChild(vis);
+            wrap.appendChild(lbl);
+          } else if (state.roundStyle === 'funshapes') {
+            var shapeKind = funKinds[index % funKinds.length];
+            var shapeLabel = FUN_SHAPE_NAMES[shapeKind] || 'Hình vẽ';
+            chosenMeta = { type: 'shape', name: shapeLabel };
+            btn.setAttribute('aria-label', shapeLabel + ' màu ' + color.name);
+            btn.title = shapeLabel + ' màu ' + color.name;
+
+            var funShape = document.createElement('div');
+            funShape.className = 'shape';
+            funShape.innerHTML = svgFunShape(shapeKind, color);
+            wrap.appendChild(funShape);
+          } else {
+            btn.setAttribute('aria-label', 'Màu ' + color.name);
+            btn.title = 'Màu ' + color.name;
+
+            var basicShape = document.createElement('div');
+            basicShape.className = 'shape';
+            basicShape.innerHTML = svgBasicPaint(basicKinds[index % basicKinds.length], color);
+            wrap.appendChild(basicShape);
+          }
+
+          btn.appendChild(wrap);
+          btn.addEventListener('click', function () {
+            onPick(btn, color, chosenMeta);
+          });
+          boardEl.appendChild(btn);
+        });
+
+        updateHeader();
+        renderProgress();
+        if (shouldSpeak) speakPrompt(state.currentRound, false);
+      }
+
+      function onPick(btn, color, chosenMeta) {
+        if (state.locked) return;
+        ensureAudio();
+        if (color.id === state.target.id) {
+          handleCorrect(btn, chosenMeta);
+          unlockSpeechAudio();
+        } else {
+          unlockSpeechAudio();
+          handleWrong(btn);
+        }
+      }
+
+      function handleWrong(btn) {
+        btn.classList.remove('wrong');
+        void btn.offsetWidth;
+        btn.classList.add('wrong');
+        playWrongSound();
+        if (state.roundStyle === 'mixing') {
+          setFeedback('Thử lại nha! Pha hai giọt sơn xem ra màu gì nhé 🧪', 'try');
+        } else {
+          setFeedback('Thử lại nha! Con chọn lại lần nữa nhé 💛', 'try');
+        }
+      }
+
+      function handleCorrect(btn, chosenMeta) {
+        state.locked = true;
+        stopSpeech();
+        clearSoundTimers();
+        state.score += 1;
+        btn.classList.add('correct');
+        updateHeader();
+        markCurrentDotDone();
+
+        if (state.roundStyle === 'mixing' && state.currentRound && state.currentRound.mix) {
+          var m = state.currentRound.mix;
+          revealMixResult(m.result);
+          setFeedback(
+            'Đúng rồi! ' + capitalizeFirst(m.a.spoken) + ' + ' + capitalizeFirst(m.b.spoken) + ' = ' + capitalizeFirst(m.result.spoken) + '! 🧪✨',
+            'good'
+          );
+        } else if (chosenMeta && chosenMeta.name) {
+          setFeedback('Đúng rồi! ' + chosenMeta.name + ' màu ' + state.target.spoken + '! 🌟', 'good');
+        } else {
+          setFeedback(PRAISES[Math.floor(Math.random() * PRAISES.length)], 'good');
+        }
+
+        playCorrectSound();
+        burstStars(btn);
+
+        var tiles = boardEl.querySelectorAll('.tile');
+        for (var i = 0; i < tiles.length; i++) {
+          tiles[i].disabled = true;
+        }
+
+        if (roundTimer) {
+          clearTimeout(roundTimer);
+          roundTimer = null;
+        }
+        var delayMs = state.roundStyle === 'mixing' ? 1150 : 980;
+        roundTimer = setTimeout(function () {
+          roundTimer = null;
+          if (state.round >= TOTAL_ROUNDS) {
+            finishGame();
+          } else {
+            state.round += 1;
+            renderRound(true);
+          }
+        }, delayMs);
+      }
+
+      function markCurrentDotDone() {
+        var dots = progressEl.querySelectorAll('.dot');
+        var idx = state.round - 1;
+        if (dots[idx]) {
+          dots[idx].classList.remove('current');
+          dots[idx].classList.add('done');
+        }
+      }
+
+      function finishGame() {
+        stopSpeech();
+        updateHeader();
+        renderProgressDoneAll();
+        finalScoreEl.textContent = String(state.score);
+        var modeObj = getModeObj(state.mode);
+        if (winDescEl) {
+          winDescEl.textContent = 'Con đã hoàn thành 10 câu ở chế độ ' + modeObj.fullLabel.replace(/^[^\s]+\s/, '') + '. Tuyệt lắm!';
+        }
+        overlayEl.classList.add('show');
+        overlayEl.setAttribute('aria-hidden', 'false');
+        setFeedback('Con đã hoàn thành trò chơi! 🌟', 'good');
+        saveCompletion();
+        playWinMelody();
+        launchConfetti();
+      }
+
+      function renderProgressDoneAll() {
+        progressEl.innerHTML = '';
+        for (var i = 0; i < TOTAL_ROUNDS; i++) {
+          var dot = document.createElement('div');
+          dot.className = 'dot done';
+          progressEl.appendChild(dot);
+        }
+      }
+
+      function saveCompletion() {
+        try {
+          var raw = localStorage.getItem(STORAGE_KEY);
+          var data = {};
+          if (raw) {
+            try {
+              var parsed = JSON.parse(raw);
+              if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) {
+                data = parsed;
+              }
+            } catch (err) { data = {}; }
+          }
+          data[GAME_ID] = true;
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+        } catch (e) {}
+      }
+
+      function clearAllTimers() {
+        if (roundTimer) {
+          clearTimeout(roundTimer);
+          roundTimer = null;
+        }
+        for (var i = 0; i < confettiTimers.length; i++) clearTimeout(confettiTimers[i]);
+        confettiTimers = [];
+        for (var j = 0; j < starTimers.length; j++) clearTimeout(starTimers[j]);
+        starTimers = [];
+        clearSoundTimers();
+
+        var oldFx = document.querySelectorAll('.confetti, .burst-star');
+        for (var c = 0; c < oldFx.length; c++) {
+          if (oldFx[c].parentNode) oldFx[c].parentNode.removeChild(oldFx[c]);
+        }
+      }
+
+      function launchConfetti() {
+        var colors = ['#ff6b6b', '#ffd93d', '#6bcb77', '#4d96ff', '#c77dff', '#ff9ecf'];
+        var count = 36;
+        for (var i = 0; i < count; i++) {
+          (function (index) {
+            var piece = document.createElement('div');
+            piece.className = 'confetti';
+            piece.style.left = (Math.random() * 100) + 'vw';
+            piece.style.background = colors[index % colors.length];
+            piece.style.animationDuration = (2.8 + Math.random() * 1.8) + 's';
+            piece.style.animationDelay = (Math.random() * 0.4) + 's';
+            piece.style.width = (8 + Math.random() * 8) + 'px';
+            piece.style.height = (12 + Math.random() * 10) + 'px';
+            document.body.appendChild(piece);
+            var tid = setTimeout(function () {
+              if (piece && piece.parentNode) piece.parentNode.removeChild(piece);
+            }, 5000);
+            confettiTimers.push(tid);
+          })(i);
+        }
+      }
+
+      function burstStars(anchor) {
+        var rect = anchor.getBoundingClientRect();
+        var originX = rect.left + rect.width / 2;
+        var originY = rect.top + rect.height / 2;
+        var icons = ['⭐', '✨', '🌟'];
+        for (var i = 0; i < 5; i++) {
+          (function (idx) {
+            var s = document.createElement('div');
+            s.className = 'burst-star';
+            s.textContent = icons[idx % icons.length];
+            s.style.position = 'fixed';
+            s.style.left = originX + 'px';
+            s.style.top = originY + 'px';
+            s.style.fontSize = '24px';
+            s.style.pointerEvents = 'none';
+            s.style.zIndex = '60';
+            s.style.transition = 'transform 0.7s ease, opacity 0.7s ease';
+            s.style.transform = 'translate(-50%, -50%) scale(0.6)';
+            s.style.opacity = '1';
+            document.body.appendChild(s);
+            var dx = (Math.random() - 0.5) * 140;
+            var dy = -40 - Math.random() * 90;
+            requestAnimationFrame(function () {
+              requestAnimationFrame(function () {
+                s.style.transform = 'translate(calc(-50% + ' + dx + 'px), calc(-50% + ' + dy + 'px)) scale(1.2)';
+                s.style.opacity = '0';
+              });
+            });
+            var tid = setTimeout(function () {
+              if (s && s.parentNode) s.parentNode.removeChild(s);
+            }, 760);
+            starTimers.push(tid);
+          })(i);
+        }
+      }
+
+      function resetGame(fromUser) {
+        clearAllTimers();
+        stopSpeech();
+        state.score = 0;
+        state.round = 1;
+        state.locked = false;
+        state.objectBags = {};
+        state.funShapeBag = [];
+        state.basicStyleBag = [];
+        state.rounds = buildRoundsPlan(state.mode);
+        overlayEl.classList.remove('show');
+        overlayEl.setAttribute('aria-hidden', 'true');
+        renderRound(Boolean(fromUser));
+      }
+
+      function onListenClick() {
+        ensureAudio();
+        if (!soundOn) {
+          soundOn = true;
+          soundBtn.textContent = '🔊';
+          soundBtn.setAttribute('aria-pressed', 'true');
+          soundBtn.setAttribute('aria-label', 'Tắt âm thanh');
+        }
+        speakPrompt(state.currentRound, true);
+      }
+
+      listenBtn.addEventListener('click', onListenClick);
+      mixListenBtn.addEventListener('click', onListenClick);
+      soundBtn.addEventListener('click', toggleSound);
+
+      replayBtn.addEventListener('click', function () {
+        ensureAudio();
+        resetGame(true);
+      });
+      nextModeBtn.addEventListener('click', function () {
+        ensureAudio();
+        switchToNextMode();
+      });
+      playAgainBtn.addEventListener('click', function () {
+        ensureAudio();
+        resetGame(true);
+      });
+      winNextModeBtn.addEventListener('click', function () {
+        ensureAudio();
+        switchToNextMode();
+      });
+
+      document.addEventListener('keydown', function (e) {
+        if (e.ctrlKey || e.altKey || e.metaKey) return;
+        if (overlayEl.classList.contains('show') || state.locked) return;
+        var num = parseInt(e.key, 10);
+        if (num >= 1 && num <= OPTION_COUNT) {
+          var tiles = boardEl.querySelectorAll('.tile');
+          if (tiles[num - 1] && !tiles[num - 1].disabled) {
+            tiles[num - 1].click();
+          }
+        }
+      });
+
+      window.addEventListener('beforeunload', stopSpeech);
+      window.addEventListener('pagehide', stopSpeech);
+
+      renderModeTabs();
+      resetGame(false);
+    })();
+  </script>
+</body>
+</html>

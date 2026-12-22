@@ -1,0 +1,350 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450" overflow="hidden">
+  <defs>
+    <!-- Wall & Room Gradients -->
+    <linearGradient id="wallGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFDF5"/>
+      <stop offset="65%" stop-color="#FEF6E0"/>
+      <stop offset="100%" stop-color="#FDECC8"/>
+    </linearGradient>
+    <linearGradient id="floorGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#E7C294"/>
+      <stop offset="100%" stop-color="#D4A373"/>
+    </linearGradient>
+    <linearGradient id="sunBeam" x1="1" y1="0" x2="0.2" y2="1">
+      <stop offset="0%" stop-color="#FEF08A" stop-opacity="0.48"/>
+      <stop offset="60%" stop-color="#FEF08A" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#FEF08A" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="doorWood" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#C98A55"/>
+      <stop offset="50%" stop-color="#B87642"/>
+      <stop offset="100%" stop-color="#9E6234"/>
+    </linearGradient>
+    <linearGradient id="skyWindow" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#7DD3FC"/>
+      <stop offset="100%" stop-color="#E0F2FE"/>
+    </linearGradient>
+    <linearGradient id="blueTee" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#60A5FA"/>
+      <stop offset="100%" stop-color="#38BDF8"/>
+    </linearGradient>
+    <linearGradient id="yellowTee" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FDE047"/>
+      <stop offset="100%" stop-color="#F59E0B"/>
+    </linearGradient>
+    <radialGradient id="floorShadow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#92623A" stop-opacity="0.32"/>
+      <stop offset="100%" stop-color="#92623A" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="choiceGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FEF08A" stop-opacity="0.7"/>
+      <stop offset="100%" stop-color="#FEF08A" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- ==================== LAYER 1: BACKGROUND (ENTRYWAY) ==================== -->
+  <rect x="0" y="0" width="800" height="332" fill="url(#wallGrad)"/>
+  <!-- Subtle vertical wallpaper stripes -->
+  <g opacity="0.28" fill="#FDE68A">
+    <rect x="40" y="0" width="22" height="332"/>
+    <rect x="120" y="0" width="22" height="332"/>
+    <rect x="200" y="0" width="22" height="332"/>
+    <rect x="280" y="0" width="22" height="332"/>
+    <rect x="360" y="0" width="22" height="332"/>
+    <rect x="440" y="0" width="22" height="332"/>
+    <rect x="520" y="0" width="22" height="332"/>
+  </g>
+  <!-- Baseboard -->
+  <rect x="0" y="316" width="800" height="18" fill="#FFFBEB" stroke="#D6B58A" stroke-width="2"/>
+
+  <!-- Wooden Floor -->
+  <rect x="0" y="332" width="800" height="118" fill="url(#floorGrad)"/>
+  <g stroke="#B88652" stroke-width="1.5" opacity="0.5">
+    <line x1="0" y1="360" x2="800" y2="360"/>
+    <line x1="0" y1="392" x2="800" y2="392"/>
+    <line x1="0" y1="424" x2="800" y2="424"/>
+    <line x1="140" y1="332" x2="115" y2="360"/>
+    <line x1="340" y1="360" x2="320" y2="392"/>
+    <line x1="560" y1="332" x2="580" y2="360"/>
+    <line x1="650" y1="392" x2="675" y2="424"/>
+  </g>
+
+  <!-- Front Door (Right Side) -->
+  <g id="front-door">
+    <rect x="606" y="42" width="168" height="292" rx="8" fill="#F5E1C8" stroke="#334155" stroke-width="2.5"/>
+    <rect x="618" y="54" width="144" height="278" rx="4" fill="url(#doorWood)" stroke="#334155" stroke-width="2.5"/>
+    <!-- Door glass window with bright outdoor garden view -->
+    <rect x="638" y="76" width="104" height="112" rx="6" fill="url(#skyWindow)" stroke="#334155" stroke-width="2.5"/>
+    <!-- Outdoor foliage & soft cloud in window -->
+    <ellipse cx="668" cy="108" rx="18" ry="10" fill="#FFFFFF" opacity="0.9"/>
+    <ellipse cx="680" cy="104" rx="12" ry="8" fill="#FFFFFF" opacity="0.9"/>
+    <circle cx="718" cy="96" r="10" fill="#FDE047" opacity="0.85"/>
+    <path d="M639 166 Q658 140 684 156 Q708 134 741 158 L741 187 L639 187 Z" fill="#4ADE80"/>
+    <path d="M639 175 Q672 158 706 172 Q725 162 741 174 L741 187 L639 187 Z" fill="#22C55E"/>
+    <!-- Window mullions -->
+    <line x1="690" y1="76" x2="690" y2="188" stroke="#9E6234" stroke-width="4"/>
+    <line x1="638" y1="132" x2="742" y2="132" stroke="#9E6234" stroke-width="4"/>
+    <!-- Lower door panel -->
+    <rect x="638" y="212" width="104" height="96" rx="4" fill="#AD6D3B" stroke="#7C4A22" stroke-width="2"/>
+    <!-- Brass door handle -->
+    <circle cx="632" cy="204" r="7" fill="#FBBF24" stroke="#334155" stroke-width="2.2"/>
+    <rect x="632" y="201" width="16" height="6" rx="3" fill="#FDE047" stroke="#334155" stroke-width="2"/>
+  </g>
+
+  <!-- Sunlight Beam Streaming Through Door Window -->
+  <polygon points="638,76 742,188 450,450 250,450" fill="url(#sunBeam)"/>
+
+  <!-- Wall Decor: Framed Sun & Hill Picture + Coat Rack -->
+  <g id="wall-decor">
+    <!-- Small framed illustration (no text) -->
+    <rect x="260" y="64" width="96" height="74" rx="6" fill="#FFFFFF" stroke="#855832" stroke-width="4"/>
+    <rect x="267" y="71" width="82" height="60" rx="2" fill="#E0F2FE"/>
+    <circle cx="326" cy="90" r="10" fill="#FBBF24"/>
+    <path d="M267 131 Q290 102 315 120 Q332 108 349 124 L349 131 Z" fill="#34D399"/>
+    <path d="M267 131 Q282 115 304 131 Z" fill="#10B981"/>
+
+    <!-- Wooden wall hook bar with straw hat & small canvas bag -->
+    <rect x="415" y="108" width="142" height="16" rx="6" fill="#C98A55" stroke="#334155" stroke-width="2.2"/>
+    <circle cx="445" cy="116" r="4" fill="#7C4A22"/>
+    <circle cx="486" cy="116" r="4" fill="#7C4A22"/>
+    <circle cx="527" cy="116" r="4" fill="#7C4A22"/>
+    <!-- Straw sun hat hanging -->
+    <ellipse cx="445" cy="144" rx="26" ry="22" fill="#FDE68A" stroke="#334155" stroke-width="2.2"/>
+    <ellipse cx="445" cy="144" rx="14" ry="12" fill="#FCD34D" stroke="#B45309" stroke-width="1.5"/>
+    <path d="M432 140 Q445 148 458 140" fill="none" stroke="#F43F5E" stroke-width="3.5" stroke-linecap="round"/>
+    <!-- Small mint bag hanging -->
+    <path d="M518 119 Q527 142 536 119" fill="none" stroke="#334155" stroke-width="2.2"/>
+    <rect x="511" y="138" width="32" height="36" rx="7" fill="#5EEAD4" stroke="#334155" stroke-width="2.2"/>
+    <circle cx="527" cy="156" r="5" fill="#FEF08A"/>
+  </g>
+
+  <!-- ==================== LAYER 2: MIDGROUND (SHOE RACK, PLANT, MAT) ==================== -->
+  <!-- Potted Indoor Plant (Far Left) -->
+  <g id="potted-plant">
+    <path d="M44 268 Q26 220 38 188 Q50 222 52 268 Z" fill="#22C55E" stroke="#334155" stroke-width="2.2"/>
+    <path d="M56 268 Q52 204 68 176 Q74 218 65 268 Z" fill="#16A34A" stroke="#334155" stroke-width="2.2"/>
+    <path d="M68 268 Q84 218 96 196 Q86 232 76 268 Z" fill="#4ADE80" stroke="#334155" stroke-width="2.2"/>
+    <path d="M36 266 L84 266 L77 328 Q60 334 43 328 Z" fill="#F97316" stroke="#334155" stroke-width="2.5"/>
+    <rect x="32" y="258" width="56" height="13" rx="5" fill="#FB923C" stroke="#334155" stroke-width="2.5"/>
+  </g>
+
+  <!-- Neat Wooden Shoe Rack (Left) -->
+  <g id="shoe-rack">
+    <!-- Rack legs & shelves -->
+    <rect x="108" y="238" width="128" height="10" rx="4" fill="#D99B66" stroke="#334155" stroke-width="2.4"/>
+    <rect x="108" y="284" width="128" height="9" rx="3" fill="#C98A55" stroke="#334155" stroke-width="2.4"/>
+    <rect x="112" y="238" width="10" height="96" rx="3" fill="#B87642" stroke="#334155" stroke-width="2.4"/>
+    <rect x="222" y="238" width="10" height="96" rx="3" fill="#B87642" stroke="#334155" stroke-width="2.4"/>
+
+    <!-- Top shelf: Mom's sky blue flats + small basket -->
+    <path d="M126 237 Q132 224 146 229 L154 237 Z" fill="#38BDF8" stroke="#334155" stroke-width="2"/>
+    <path d="M158 237 Q164 224 178 229 L186 237 Z" fill="#38BDF8" stroke="#334155" stroke-width="2"/>
+    <!-- Woven key basket -->
+    <rect x="196" y="218" width="32" height="20" rx="5" fill="#FDE68A" stroke="#334155" stroke-width="2"/>
+    <line x1="198" y1="226" x2="226" y2="226" stroke="#D97706" stroke-width="1.5"/>
+
+    <!-- Middle shelf: Dad's neat brown shoes -->
+    <path d="M124 283 Q127 266 146 268 Q158 271 162 283 Z" fill="#78350F" stroke="#334155" stroke-width="2.2"/>
+    <path d="M170 283 Q173 266 192 268 Q204 271 208 283 Z" fill="#78350F" stroke="#334155" stroke-width="2.2"/>
+
+    <!-- Bottom floor under rack: Kid's yellow sneakers -->
+    <path d="M132 332 Q135 318 150 320 Q158 323 160 332 Z" fill="#FBBF24" stroke="#334155" stroke-width="2"/>
+    <rect x="131" y="329" width="30" height="4" rx="2" fill="#FFFFFF" stroke="#334155" stroke-width="1.5"/>
+    <path d="M170 332 Q173 318 188 320 Q196 323 198 332 Z" fill="#FBBF24" stroke="#334155" stroke-width="2"/>
+    <rect x="169" y="329" width="30" height="4" rx="2" fill="#FFFFFF" stroke="#334155" stroke-width="1.5"/>
+  </g>
+
+  <!-- Welcome Doormat & Soft Round Play Rug -->
+  <ellipse cx="685" cy="364" rx="82" ry="22" fill="#FEF3C7" stroke="#D97706" stroke-width="2.5"/>
+  <ellipse cx="685" cy="364" rx="64" ry="15" fill="none" stroke="#F59E0B" stroke-width="2" stroke-dasharray="6 5"/>
+
+  <ellipse cx="425" cy="396" rx="225" ry="38" fill="#E0F2FE" stroke="#7DD3FC" stroke-width="2.5"/>
+  <ellipse cx="425" cy="396" rx="200" ry="28" fill="none" stroke="#BAE6FD" stroke-width="2"/>
+
+  <!-- Character Floor Shadows -->
+  <ellipse cx="290" cy="402" rx="74" ry="16" fill="url(#floorShadow)"/>
+  <ellipse cx="556" cy="406" rx="56" ry="14" fill="url(#floorShadow)"/>
+
+  <!-- ==================== LAYER 3: FOREGROUND (DAD & BE BI + TWO T-SHIRTS) ==================== -->
+
+  <!-- Glow behind the two t-shirt choices -->
+  <circle cx="436" cy="212" r="76" fill="url(#choiceGlow)"/>
+
+  <!-- DAD (Crouching down at eye level with child, warm smiling face, holding up 2 shirts) -->
+  <g id="dad-character">
+    <!-- Back leg crouching (navy pants) -->
+    <path d="M236 334 Q212 350 220 382 L268 386 Q272 356 264 334 Z" fill="#1E293B" stroke="#1E293B" stroke-width="2.8" stroke-linejoin="round"/>
+    <!-- Front crouching knee & leg -->
+    <path d="M250 318 Q304 314 320 342 Q324 368 296 384 L268 384 Q282 362 276 346 L246 344 Z" fill="#334155" stroke="#1E293B" stroke-width="2.8" stroke-linejoin="round"/>
+    <!-- Dad's socks/indoor slippers -->
+    <path d="M218 380 Q212 396 238 398 L266 396 Q270 384 256 380 Z" fill="#94A3B8" stroke="#1E293B" stroke-width="2.5"/>
+    <path d="M276 382 Q284 398 318 398 Q326 390 316 382 Z" fill="#94A3B8" stroke="#1E293B" stroke-width="2.5"/>
+
+    <!-- Dad's Torso (Teal polo/t-shirt #0D9488) -->
+    <path d="M236 234 Q230 282 240 326 Q274 334 306 322 Q314 278 302 234 Q270 222 236 234 Z" fill="#0D9488" stroke="#1E293B" stroke-width="2.8" stroke-linejoin="round"/>
+    <!-- Shirt collar detail -->
+    <path d="M258 232 Q276 244 294 232" fill="none" stroke="#CCFBF1" stroke-width="3" stroke-linecap="round"/>
+
+    <!-- Dad's Back Arm reaching forward-up to hold Blue Cloud T-Shirt -->
+    <path d="M292 246 Q332 232 358 196" fill="none" stroke="#0D9488" stroke-width="22" stroke-linecap="round"/>
+    <path d="M292 246 Q332 232 358 196" fill="none" stroke="#1E293B" stroke-width="2.8" stroke-linecap="round"/>
+    <path d="M300 256 Q336 244 366 206" fill="none" stroke="#1E293B" stroke-width="2.6" stroke-linecap="round"/>
+
+    <!-- Dad's Neck -->
+    <rect x="268" y="208" width="22" height="26" rx="8" fill="#F3BC96" stroke="#1E293B" stroke-width="2.5"/>
+
+    <!-- Dad's Head (slightly tilted lovingly toward child) -->
+    <g transform="translate(278, 174) rotate(4)">
+      <!-- Ear -->
+      <circle cx="-35" cy="4" r="9" fill="#FBD3B6" stroke="#1E293B" stroke-width="2.5"/>
+      <!-- Face shape -->
+      <ellipse cx="0" cy="0" rx="35" ry="39" fill="#FBD3B6" stroke="#1E293B" stroke-width="2.8"/>
+      <!-- Soft blush -->
+      <ellipse cx="16" cy="11" rx="8" ry="5" fill="#FCA5A5" opacity="0.55"/>
+      <ellipse cx="-14" cy="11" rx="7" ry="4.5" fill="#FCA5A5" opacity="0.45"/>
+      <!-- Neat dark short hair -->
+      <path d="M-36 -4 Q-40 -36 -8 -43 Q24 -46 36 -22 Q40 -8 34 -2 Q24 -18 4 -20 Q-18 -20 -28 -6 Q-31 4 -35 2 Z" fill="#1E293B" stroke="#1E293B" stroke-width="2.2"/>
+      <!-- Hair highlight -->
+      <path d="M-14 -32 Q4 -38 20 -28" fill="none" stroke="#334155" stroke-width="3.5" stroke-linecap="round"/>
+      <!-- Eyebrows -->
+      <path d="M-12 -11 Q-5 -15 2 -11" fill="none" stroke="#1E293B" stroke-width="2.4" stroke-linecap="round"/>
+      <path d="M12 -11 Q19 -15 25 -11" fill="none" stroke="#1E293B" stroke-width="2.4" stroke-linecap="round"/>
+      <!-- Sparkling Eyes -->
+      <circle cx="-4" cy="-2" r="4.2" fill="#1E293B"/>
+      <circle cx="-2.6" cy="-3.4" r="1.5" fill="#FFFFFF"/>
+      <circle cx="18" cy="-2" r="4.2" fill="#1E293B"/>
+      <circle cx="19.4" cy="-3.4" r="1.5" fill="#FFFFFF"/>
+      <!-- Nose -->
+      <path d="M8 2 Q11 6 8 9" fill="none" stroke="#C98A63" stroke-width="2" stroke-linecap="round"/>
+      <!-- Warm open smile -->
+      <path d="M-4 15 Q8 26 20 15" fill="none" stroke="#1E293B" stroke-width="2.6" stroke-linecap="round"/>
+    </g>
+
+    <!-- CHOICE 1: Sky Blue T-Shirt with Fluffy White Cloud (held by Dad's left hand) -->
+    <g id="shirt-choice-cloud" transform="translate(320, 148) rotate(-8)">
+      <!-- Small wooden hanger -->
+      <path d="M40 8 Q40 0 46 0 Q51 0 51 6" fill="none" stroke="#92400E" stroke-width="2.5" stroke-linecap="round"/>
+      <path d="M18 22 L45 10 L72 22" fill="none" stroke="#B45309" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <!-- T-shirt body -->
+      <path d="M22 20 L4 38 L16 52 L24 44 L24 96 Q45 100 66 96 L66 44 L74 52 L86 38 L68 20 Q56 26 45 26 Q34 26 22 20 Z" fill="url(#blueTee)" stroke="#1E293B" stroke-width="2.6" stroke-linejoin="round"/>
+      <!-- Collar trim -->
+      <path d="M32 21 Q45 31 58 21" fill="none" stroke="#E0F2FE" stroke-width="3" stroke-linecap="round"/>
+      <!-- Fluffy Cloud Icon -->
+      <path d="M32 66 Q26 66 26 60 Q26 54 32 54 Q34 46 43 46 Q51 46 54 53 Q60 53 60 60 Q60 66 53 66 Z" fill="#FFFFFF" stroke="#0284C7" stroke-width="1.8"/>
+      <!-- Cute little smiling curve on cloud -->
+      <circle cx="39" cy="57" r="1.5" fill="#0284C7"/>
+      <circle cx="48" cy="57" r="1.5" fill="#0284C7"/>
+      <path d="M41 60 Q43.5 62.5 46 60" fill="none" stroke="#0284C7" stroke-width="1.5" stroke-linecap="round"/>
+    </g>
+
+    <!-- Dad's Front Arm reaching forward to hold Yellow Star T-Shirt -->
+    <path d="M250 258 Q304 282 374 260 Q406 250 422 228" fill="none" stroke="#0D9488" stroke-width="24" stroke-linecap="round"/>
+    <path d="M248 248 Q304 270 370 250" fill="none" stroke="#1E293B" stroke-width="2.6" stroke-linecap="round"/>
+    <path d="M252 270 Q310 294 380 270" fill="none" stroke="#1E293B" stroke-width="2.6" stroke-linecap="round"/>
+    <!-- Forearm skin -->
+    <path d="M366 258 Q396 248 418 226" fill="none" stroke="#FBD3B6" stroke-width="18" stroke-linecap="round"/>
+    <path d="M366 250 Q392 242 412 220" fill="none" stroke="#1E293B" stroke-width="2.4" stroke-linecap="round"/>
+    <path d="M372 266 Q400 256 424 232" fill="none" stroke="#1E293B" stroke-width="2.4" stroke-linecap="round"/>
+
+    <!-- CHOICE 2: Sunny Yellow T-Shirt with Sparkling Star (held by Dad's right hand) -->
+    <g id="shirt-choice-star" transform="translate(402, 198) rotate(6)">
+      <!-- Wooden hanger -->
+      <path d="M42 8 Q42 0 48 0 Q53 0 53 6" fill="none" stroke="#92400E" stroke-width="2.5" stroke-linecap="round"/>
+      <path d="M20 22 L47 10 L74 22" fill="none" stroke="#B45309" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <!-- T-shirt body -->
+      <path d="M24 20 L6 38 L18 52 L26 44 L26 98 Q47 102 68 98 L68 44 L76 52 L88 38 L70 20 Q58 26 47 26 Q36 26 24 20 Z" fill="url(#yellowTee)" stroke="#1E293B" stroke-width="2.6" stroke-linejoin="round"/>
+      <!-- Collar trim -->
+      <path d="M34 21 Q47 31 60 21" fill="none" stroke="#FEF9C3" stroke-width="3" stroke-linecap="round"/>
+      <!-- Bright 5-point Star Icon -->
+      <polygon points="47,42 51.5,53 63,54 54,61.5 56.5,73 47,67 37.5,73 40,61.5 31,54 42.5,53" fill="#FFFBEB" stroke="#D97706" stroke-width="2" stroke-linejoin="round"/>
+    </g>
+
+    <!-- Dad's hands holding hangers -->
+    <circle cx="364" cy="158" r="10" fill="#FBD3B6" stroke="#1E293B" stroke-width="2.4"/>
+    <circle cx="445" cy="204" r="10.5" fill="#FBD3B6" stroke="#1E293B" stroke-width="2.4"/>
+  </g>
+
+  <!-- Sparkles around the chosen Sunny Yellow Star T-Shirt -->
+  <g fill="#FBBF24" stroke="#D97706" stroke-width="1.2">
+    <path d="M492 192 L495 199 L502 202 L495 205 L492 212 L489 205 L482 202 L489 199 Z"/>
+    <path d="M412 184 L414 189 L419 191 L414 193 L412 198 L410 193 L405 191 L410 189 Z"/>
+    <circle cx="496" cy="242" r="3.5" fill="#FEF08A" stroke="none"/>
+  </g>
+
+  <!-- BE BI (Standing proudly in front of Dad, pointing joyfully at the chosen Star T-Shirt) -->
+  <g id="be-bi-character">
+    <!-- Little legs -->
+    <rect x="536" y="346" width="16" height="46" rx="7" fill="#FBD3B6" stroke="#1E293B" stroke-width="2.6"/>
+    <rect x="564" y="346" width="16" height="46" rx="7" fill="#FBD3B6" stroke="#1E293B" stroke-width="2.6"/>
+    <!-- Cute white socks -->
+    <path d="M534 382 L554 382 L554 398 Q544 404 530 398 Q528 388 534 382 Z" fill="#FFFFFF" stroke="#1E293B" stroke-width="2.4"/>
+    <path d="M562 382 L582 382 L586 398 Q574 404 562 398 Z" fill="#FFFFFF" stroke="#1E293B" stroke-width="2.4"/>
+
+    <!-- Back Arm (Right arm tucked proudly at hip) -->
+    <path d="M582 288 Q604 300 594 324 Q586 332 578 326" fill="none" stroke="#FBD3B6" stroke-width="14" stroke-linecap="round"/>
+    <path d="M582 288 Q604 300 594 324" fill="none" stroke="#1E293B" stroke-width="2.5" stroke-linecap="round"/>
+
+    <!-- Inner white shirt + Mint Teal Overalls (#2DD4BF) -->
+    <path d="M528 282 Q558 274 588 282 L592 332 L524 332 Z" fill="#FFFFFF" stroke="#1E293B" stroke-width="2.6" stroke-linejoin="round"/>
+    <!-- Overalls body & shorts -->
+    <path d="M536 284 L544 284 L544 304 L572 304 L572 284 L580 284 L586 320 L590 356 L562 356 L558 344 L554 356 L526 356 L530 320 Z" fill="#2DD4BF" stroke="#1E293B" stroke-width="2.6" stroke-linejoin="round"/>
+    <!-- Overalls buttons & front pocket -->
+    <circle cx="540" cy="304" r="3.5" fill="#FDE047" stroke="#1E293B" stroke-width="1.6"/>
+    <circle cx="576" cy="304" r="3.5" fill="#FDE047" stroke="#1E293B" stroke-width="1.6"/>
+    <rect x="546" y="314" width="24" height="18" rx="5" fill="#14B8A6" stroke="#1E293B" stroke-width="2"/>
+
+    <!-- Pointing Arm (Left arm proudly pointing straight at the yellow star shirt!) -->
+    <path d="M534 294 Q504 284 484 268" fill="none" stroke="#FBD3B6" stroke-width="15" stroke-linecap="round"/>
+    <path d="M534 287 Q506 278 488 262" fill="none" stroke="#1E293B" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M530 301 Q502 292 480 274" fill="none" stroke="#1E293B" stroke-width="2.5" stroke-linecap="round"/>
+    <!-- Cute hand with pointing finger -->
+    <circle cx="482" cy="268" r="8" fill="#FBD3B6" stroke="#1E293B" stroke-width="2.3"/>
+    <path d="M477 265 L465 257" stroke="#FBD3B6" stroke-width="6.5" stroke-linecap="round"/>
+    <path d="M477 265 L465 257" stroke="#1E293B" stroke-width="2.3" stroke-linecap="round"/>
+
+    <!-- Be Bi's Head (round toddler cheeks, cute bangs & little tuft of hair) -->
+    <g transform="translate(558, 240)">
+      <!-- Ears -->
+      <circle cx="-32" cy="6" r="7.5" fill="#FBD3B6" stroke="#1E293B" stroke-width="2.4"/>
+      <circle cx="32" cy="6" r="7.5" fill="#FBD3B6" stroke="#1E293B" stroke-width="2.4"/>
+      <!-- Face -->
+      <ellipse cx="0" cy="4" rx="33" ry="32" fill="#FBD3B6" stroke="#1E293B" stroke-width="2.8"/>
+      <!-- Rosy cheeks -->
+      <ellipse cx="-18" cy="13" rx="7.5" ry="4.8" fill="#FCA5A5" opacity="0.6"/>
+      <ellipse cx="14" cy="13" rx="7.5" ry="4.8" fill="#FCA5A5" opacity="0.6"/>
+      <!-- Cute Bowl-cut Bangs + Signature Top Tuft -->
+      <path d="M-33 2 Q-35 -28 0 -31 Q35 -28 33 2 Q28 -10 18 -10 Q8 -12 0 -9 Q-10 -12 -20 -9 Q-28 -8 -33 2 Z" fill="#1E293B" stroke="#1E293B" stroke-width="2.2"/>
+      <!-- Little cheeky hair tuft on top -->
+      <path d="M-2 -30 Q-10 -44 2 -43 Q12 -42 6 -29 Z" fill="#1E293B" stroke="#1E293B" stroke-width="2"/>
+      <!-- Hair shine -->
+      <path d="M-16 -20 Q0 -26 16 -20" fill="none" stroke="#334155" stroke-width="3" stroke-linecap="round"/>
+      <!-- Happy Sparkling Eyes looking toward Dad & shirt -->
+      <circle cx="-13" cy="3" r="4.5" fill="#1E293B"/>
+      <circle cx="-14.4" cy="1.5" r="1.7" fill="#FFFFFF"/>
+      <circle cx="10" cy="3" r="4.5" fill="#1E293B"/>
+      <circle cx="8.6" cy="1.5" r="1.7" fill="#FFFFFF"/>
+      <!-- Little button nose -->
+      <circle cx="-2" cy="9" r="2" fill="#E6A57E"/>
+      <!-- Proud big happy open smile -->
+      <path d="M-11 16 Q-2 26 9 16 Z" fill="#FB7185" stroke="#1E293B" stroke-width="2.2" stroke-linejoin="round"/>
+      <path d="M-7 21 Q-2 24 4 21" fill="none" stroke="#FDA4AF" stroke-width="2" stroke-linecap="round"/>
+    </g>
+  </g>
+
+  <!-- Neat Pair of Kid's Coral Sandals/Slippers right next to Be Bi's feet -->
+  <g id="neat-kid-slippers" transform="translate(612, 384)">
+    <!-- Soft shadow -->
+    <ellipse cx="28" cy="18" rx="34" ry="8" fill="#92623A" opacity="0.22"/>
+    <!-- Left slipper -->
+    <ellipse cx="14" cy="12" rx="11" ry="18" transform="rotate(-8 14 12)" fill="#FB7185" stroke="#1E293B" stroke-width="2.3"/>
+    <path d="M4 10 Q14 2 24 10" fill="none" stroke="#FFF1F2" stroke-width="5" stroke-linecap="round"/>
+    <path d="M4 10 Q14 2 24 10" fill="none" stroke="#1E293B" stroke-width="2" stroke-linecap="round"/>
+    <!-- Right slipper -->
+    <ellipse cx="42" cy="12" rx="11" ry="18" transform="rotate(6 42 12)" fill="#FB7185" stroke="#1E293B" stroke-width="2.3"/>
+    <path d="M32 10 Q42 2 52 10" fill="none" stroke="#FFF1F2" stroke-width="5" stroke-linecap="round"/>
+    <path d="M32 10 Q42 2 52 10" fill="none" stroke="#1E293B" stroke-width="2" stroke-linecap="round"/>
+  </g>
+
+  <!-- Floating Warm Heart between Dad & Be Bi -->
+  <path d="M410 108 C410 99 398 96 398 106 C398 114 410 122 410 122 C410 122 422 114 422 106 C422 96 410 99 410 108 Z" fill="#FB7185" opacity="0.85" stroke="#E11D48" stroke-width="1.5"/>
+</svg>

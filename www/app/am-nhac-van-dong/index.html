@@ -1,0 +1,120 @@
+﻿<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; frame-ancestors 'none'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self'; font-src 'self' data:; manifest-src 'self'; worker-src 'self'; upgrade-insecure-requests" />
+  <title>?m Nh?c, ??ng Dao &amp; V?n ??ng ? Cho B? M?m Non</title>
+  <meta name="description" content="??n c?u v?ng 8 n?t, 12 b?i ??ng dao Vi?t Nam c? gi?ng VieNeu-TTS v? 8 b?i t?p th? d?c bu?i s?ng cho tr? m?m non." />
+  <meta name="theme-color" content="#ec4899" />
+  <meta name="referrer" content="no-referrer" />
+  <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="stylesheet" href="./styles.css?v=6" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-icon" aria-hidden="true">🎵</span>
+      <div>
+        <div class="brand-title">Âm Nhạc &amp; Vận Động</div>
+        <div class="brand-sub">Đàn cầu vồng · Đồng dao · Thể dục cho bé</div>
+      </div>
+    </div>
+    <div class="stat-pill" title="Tiến độ hoàn thành">
+      <span aria-hidden="true">🏆</span>
+      <span id="topProgress">0/20</span>
+    </div>
+  </header>
+
+  <main class="container">
+    <nav class="tabs" role="tablist" aria-label="Chọn hoạt động">
+      <button class="tab-btn active" id="tab-piano" data-tab="piano" role="tab" aria-selected="true" aria-controls="panelPiano" tabindex="0" type="button">🎹 Đàn Cầu Vồng</button>
+      <button class="tab-btn" id="tab-rhymes" data-tab="rhymes" role="tab" aria-selected="false" aria-controls="panelRhymes" tabindex="-1" type="button">🏮 12 Đồng Dao VN</button>
+      <button class="tab-btn" id="tab-yoga" data-tab="yoga" role="tab" aria-selected="false" aria-controls="panelYoga" tabindex="-1" type="button">🤸 8 Bài Thể Dục Bé Khỏe</button>
+    </nav>
+
+    <details class="parent-note" style="margin: 0 0 14px; padding: 12px 14px; border: 2px solid #f5d0e6; border-radius: 16px; background: #fff;">
+      <summary style="cursor:pointer; font-weight:800; color:#be185d;">👨‍👩‍👧 Dành cho phụ huynh (bấm để xem)</summary>
+      <div style="margin-top:8px; color:#6b5b76; font-size:0.94rem; line-height:1.6;">
+        <p><strong>Mục tiêu ngày nhỏ:</strong> 10–15 phút/ngày — 1 bài hát + 1 đồng dao + 1 bài vận động. Bé 2–3 tuổi chỉ cần vui và làm theo, không ép đủ 15 giây.</p>
+        <p style="margin-top:6px;"><strong>Offline &amp; âm thanh:</strong> dùng được khi đã mở/tải đủ tài nguyên (không cần Wi-Fi). Đàn &amp; nhạc cụ gõ phát bằng âm thanh trình duyệt; đồng dao và bài tập dùng giọng đọc thu sẵn. Nếu máy chưa có file giọng, app sẽ thử giọng đọc của thiết bị.</p>
+      </div>
+    </details>
+
+    <!-- TAB 1: ĐÀN CẦU VỒNG & NHẠC CỤ -->
+    <section class="panel" id="panelPiano" role="tabpanel" aria-labelledby="tab-piano" tabindex="0">
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h2>🎹 Phòng Nhạc Cầu Vồng (12 bài thiếu nhi)</h2>
+            <p>Bé chạm phím để tự đánh theo đèn sáng, hoặc chạm <strong>Tự chơi bài này</strong> để đàn tự phát nhạc thật vui!</p>
+          </div>
+          <div class="piano-bar">
+            <button class="btn-green" id="btnAutoPlaySong" type="button" aria-pressed="false">▶️ Tự chơi bài này</button>
+            <select class="inst-select" id="instrumentSelect" aria-label="Chọn tiếng nhạc cụ">
+              <option value="triangle">🎶 Đàn Xylophone</option>
+              <option value="sine">🎹 Hộp Nhạc Dịu</option>
+              <option value="square">🎺 Đàn Điện Tử Vui</option>
+            </select>
+            <button class="btn-mute" id="btnMute" type="button" aria-pressed="false" aria-label="Tắt âm thanh">🔊 Âm thanh</button>
+            <label class="volume-wrap" for="volumeRange">
+              <span class="volume-label">Âm lượng</span>
+              <input id="volumeRange" class="volume-range" type="range" min="0" max="100" value="80" aria-label="Âm lượng" />
+            </label>
+          </div>
+        </div>
+        <div class="song-picks" id="songPicks" aria-label="Chọn bài hát"></div>
+
+        <div class="guide-banner" id="pianoGuide">✨ Chạm phím bất kỳ để tạo giai điệu vui tai!</div>
+        <div class="now-playing" id="nowPlaying" role="status" aria-live="polite" aria-atomic="true">
+          <span class="now-playing-dot" aria-hidden="true"></span>
+          <span id="nowPlayingText">Đang yên: chạm một phím để nghe nhạc.</span>
+        </div>
+
+        <div class="xylophone" id="xylophone" aria-label="Đàn xylophone 8 nốt"></div>
+
+        <div class="percussion-row">
+          <button class="drum-btn" data-drum="kick" type="button">🥁 Trống cái</button>
+          <button class="drum-btn" data-drum="shaker" type="button">🪇 Lục lạc</button>
+          <button class="drum-btn" data-drum="bell" type="button">🔔 Chuông leng keng</button>
+          <button class="drum-btn" data-drum="clap" type="button">👏 Vỗ tay nhịp</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: 12 ĐỒNG DAO VIỆT NAM -->
+    <section class="panel" id="panelRhymes" role="tabpanel" aria-labelledby="tab-rhymes" tabindex="0" hidden>
+      <div class="rhyme-speed-bar" role="group" aria-label="Tốc độ đọc đồng dao">
+        <span class="rhyme-speed-label">Tốc độ đọc đồng dao:</span>
+        <button class="speed-pill" data-rhyme-rate="0.65" type="button" aria-pressed="false">🐢 0.65x (Chậm)</button>
+        <button class="speed-pill active" data-rhyme-rate="0.75" type="button" aria-pressed="true">🌿 0.75x (Vừa chậm)</button>
+        <button class="speed-pill" data-rhyme-rate="0.9" type="button" aria-pressed="false">✨ 0.9x (Vừa)</button>
+        <button class="speed-pill" data-rhyme-rate="1.0" type="button" aria-pressed="false">▶️ 1.0x (Nhanh)</button>
+      </div>
+      <div class="rhyme-grid" id="rhymeGrid"></div>
+    </section>
+
+    <!-- TAB 3: 8 BÀI TẬP THỂ DỤC CHO TRẺ NHỎ -->
+    <section class="panel" id="panelYoga" role="tabpanel" aria-labelledby="tab-yoga" tabindex="0" hidden>
+      <div class="yoga-stage" id="yogaStage" hidden>
+        <div class="yoga-stage-head">
+          <button class="btn-back" id="btnCloseYoga" type="button">← Danh sách bài tập</button>
+          <h3 id="yogaTitle">Tên bài tập</h3>
+          <span class="yoga-timer" id="yogaTimer" aria-live="polite">15s</span>
+        </div>
+        <div class="yoga-visual" id="yogaVisual" aria-hidden="true"></div>
+        <p class="yoga-guide" id="yogaGuide"></p>
+        <div class="yoga-actions">
+          <button class="btn-main" id="btnSpeakYoga" type="button">🔊 Nghe hướng dẫn</button>
+          <button class="btn-green" id="btnStartYogaTimer" type="button">⏱️ Bắt đầu tập 15 giây</button>
+        </div>
+      </div>
+      <div class="yoga-grid" id="yogaGrid"></div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" hidden role="status" aria-live="polite"></div>
+  <script type="module" src="./src/app.js?v=7"></script>
+</body>
+</html>

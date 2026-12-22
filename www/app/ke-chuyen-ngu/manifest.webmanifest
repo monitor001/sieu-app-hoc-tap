@@ -1,0 +1,16 @@
+{
+  "name": "Kể Chuyện Trước Khi Ngủ",
+  "short_name": "Chuyện Ru Ngủ",
+  "description": "85 c?u chuy?n tr??c khi ng? d?u ?m cho b?, c? gi?ng ??c ti?ng Vi?t VieNeu-TTS offline, nh?c ru ng? v? h?n gi? t?t.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0b1124",
+  "theme_color": "#0f172a",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; form-action 'none'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; media-src 'self' data: blob:; font-src 'self' data:; connect-src 'none'" />
+  <title>Nghệ Thuật Cho Bé - Trò Chơi Sáng Tạo</title>
+  <meta name="description" content="9 trò chơi vẽ, tô màu, ghép tranh và sáng tạo tương tác cho bé!" />
+  <meta name="theme-color" content="#ff8a3d" />
+  <link rel="stylesheet" href="./styles.css?v=4" />
+</head>
+<body>
+  <div class="sky" aria-hidden="true">
+    <span class="cloud c1"></span><span class="cloud c2"></span><span class="cloud c3"></span>
+    <span class="float f1">?</span><span class="float f2">?</span><span class="float f3">?</span><span class="float f4">?</span>
+  </div>
+
+  <header class="topbar">
+    <div class="brand" id="brandHome" role="button" tabindex="0" aria-label="Về đầu trang Nghệ Thuật Cho Bé">
+      <span class="brand-mascot" aria-hidden="true">??</span>
+      <span class="brand-name">Nghệ Thuật Cho Bé</span>
+    </div>
+    <div class="star-pill" id="progressPill" role="button" tabindex="0" title="Số trò chơi con đã hoàn thành" aria-label="Xem tiến độ trò chơi">
+      <span class="star-pill-icon" aria-hidden="true">??</span>
+      <span class="star-pill-num"><span id="topDoneCount">0</span>/<span id="topTotalCount">9</span></span>
+    </div>
+  </header>
+
+  <main class="app" id="games">
+    <section class="hero-kid" aria-label="Giới thiệu trò chơi">
+      <div class="hero-bubble">
+        <p class="hello">Chào con! ??</p>
+        <h1>Hôm nay con muốn <span class="pop">chơi gì nè?</span></h1>
+        <p class="sub">9 trò chơi vẽ, tô màu, ghép tranh và sáng tạo tương tác vui nhộn dành riêng cho bé!</p>
+        <div class="games-progress-card">
+          <span class="games-progress-icon" aria-hidden="true">??</span>
+          <div class="games-progress-text">
+            <p class="games-progress-title">Con đã hoàn thành</p>
+            <p class="games-progress-num"><span id="gameDoneCount">0</span> / <span id="gameTotalCount">9</span> trò</p>
+          </div>
+          <p class="games-progress-msg" id="gameProgressMsg" aria-live="polite">Chơi một trò để hoàn thành trò đầu tiên nhé!</p>
+        </div>
+      </div>
+      <div class="hero-mascot">
+        <div class="mascot-card">
+          <div class="mascot-face" aria-hidden="true">??</div>
+          <div class="mascot-paint" aria-hidden="true">
+            <span class="paint p-red"></span>
+            <span class="paint p-yellow"></span>
+            <span class="paint p-blue"></span>
+            <span class="paint p-green"></span>
+          </div>
+          <p class="mascot-say">Mình là Cọ Cọ!<br>Chơi cùng mình nha!</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="parent-guide" aria-label="Hướng dẫn cho phụ huynh">
+      <p class="parent-guide-title">👨‍👩‍👧 Dành cho phụ huynh</p>
+      <p class="parent-guide-text">Hãy ngồi cùng bé, khuyến khích bé tự chọn trò và khen khi bé hoàn thành. Mỗi lượt chơi ngắn 5–10 phút là vừa đủ.</p>
+    </section>
+
+    <section class="games-section" aria-label="Danh sách trò chơi">
+      <div class="games-head">
+        <h2 class="section-title">?? Góc trò chơi cho bé</h2>
+        <div class="filter-bar" role="group" aria-label="Lọc trò chơi theo nhóm">
+          <button class="filter-btn active" data-pick="all" type="button" aria-pressed="true"><span class="fi" aria-hidden="true">?</span> Tất cả (<span data-count="all">9</span>)</button>
+          <button class="filter-btn" data-pick="draw" type="button" aria-pressed="false"><span class="fi" aria-hidden="true">??</span> Vẽ &amp; Tô màu (<span data-count="draw">4</span>)</button>
+          <button class="filter-btn" data-pick="puzzle" type="button" aria-pressed="false"><span class="fi" aria-hidden="true">??</span> Ghép &amp; Xếp (<span data-count="puzzle">2</span>)</button>
+          <button class="filter-btn" data-pick="brain" type="button" aria-pressed="false"><span class="fi" aria-hidden="true">??</span> Trí nhớ &amp; Màu (<span data-count="brain">3</span>)</button>
+        </div>
+      </div>
+
+      <div class="game-grid" id="gameGrid"></div>
+
+      <div class="games-reset">
+        <button class="btn-small-ghost" id="btnResetGames" type="button">Chơi lại các trò chơi</button>
+      </div>
+    </section>
+  </main>
+
+  <div id="confetti" class="confetti" aria-hidden="true"></div>
+  <script src="./app.js?v=5"></script>
+</body>
+</html>

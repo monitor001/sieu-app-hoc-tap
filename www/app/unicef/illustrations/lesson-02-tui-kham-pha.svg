@@ -1,0 +1,338 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450" overflow="hidden">
+  <defs>
+    <!-- Room Wall & Floor Gradients -->
+    <linearGradient id="playWall" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFDF8"/>
+      <stop offset="65%" stop-color="#FFF5E6"/>
+      <stop offset="100%" stop-color="#FCE9D2"/>
+    </linearGradient>
+    <linearGradient id="playFloor" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F2D2AD"/>
+      <stop offset="100%" stop-color="#DFB27F"/>
+    </linearGradient>
+    <!-- Sunlit Garden Window -->
+    <linearGradient id="daySky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#7DD3FC"/>
+      <stop offset="100%" stop-color="#E0F2FE"/>
+    </linearGradient>
+    <linearGradient id="sunWash" x1="1" y1="0" x2="0.2" y2="1">
+      <stop offset="0%" stop-color="#FEF08A" stop-opacity="0.38"/>
+      <stop offset="100%" stop-color="#FEF08A" stop-opacity="0"/>
+    </linearGradient>
+    <!-- Low Oak Wooden Table -->
+    <linearGradient id="tableTop" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F6D5A9"/>
+      <stop offset="100%" stop-color="#E6B87E"/>
+    </linearGradient>
+    <linearGradient id="tableEdge" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#D49B61"/>
+      <stop offset="100%" stop-color="#BC8248"/>
+    </linearGradient>
+    <!-- Cream Canvas Drawstring Bag -->
+    <radialGradient id="bagGrad" cx="42%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#FFFDF7"/>
+      <stop offset="65%" stop-color="#FEF3C7"/>
+      <stop offset="100%" stop-color="#F3D9A4"/>
+    </radialGradient>
+    <!-- Character Outfits -->
+    <linearGradient id="bongYellow" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FDE047"/>
+      <stop offset="100%" stop-color="#F59E0B"/>
+    </linearGradient>
+    <linearGradient id="dadTeal" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#14B8A6"/>
+      <stop offset="100%" stop-color="#0F766E"/>
+    </linearGradient>
+    <radialGradient id="softFloorShadow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#78461C" stop-opacity="0.25"/>
+      <stop offset="100%" stop-color="#78461C" stop-opacity="0"/>
+    </radialGradient>
+    <clipPath id="rightWinClip">
+      <rect x="614" y="38" width="144" height="164" rx="10"/>
+    </clipPath>
+  </defs>
+
+  <!-- ==================== LAYER 1: BACKGROUND ==================== -->
+  <!-- Wall -->
+  <rect x="0" y="0" width="800" height="295" fill="url(#playWall)"/>
+  <!-- Subtle Polka Dot Accent on Upper Wall -->
+  <g fill="#FDE6C4" opacity="0.55">
+    <circle cx="245" cy="52" r="5"/><circle cx="315" cy="78" r="4"/>
+    <circle cx="385" cy="46" r="5"/><circle cx="458" cy="72" r="4"/>
+    <circle cx="530" cy="50" r="5"/><circle cx="282" cy="120" r="4"/>
+    <circle cx="496" cy="116" r="5"/>
+  </g>
+  <!-- Baseboard & Floor -->
+  <rect x="0" y="280" width="800" height="16" fill="#FFFDF8" stroke="#D8B692" stroke-width="2"/>
+  <rect x="0" y="295" width="800" height="155" fill="url(#playFloor)"/>
+  <g stroke="#C69560" stroke-width="1.5" opacity="0.4">
+    <line x1="0" y1="335" x2="800" y2="335"/>
+    <line x1="0" y1="382" x2="800" y2="382"/>
+    <line x1="0" y1="426" x2="800" y2="426"/>
+  </g>
+
+  <!-- Montessori Low Toy Shelf (Back Left) -->
+  <g transform="translate(30, 152)">
+    <rect x="0" y="0" width="166" height="134" rx="8" fill="#E6B882" stroke="#334155" stroke-width="2.5"/>
+    <rect x="10" y="12" width="146" height="52" rx="4" fill="#FCF0DE" stroke="#B6834D" stroke-width="2"/>
+    <rect x="10" y="72" width="146" height="50" rx="4" fill="#FCF0DE" stroke="#B6834D" stroke-width="2"/>
+    <!-- Potted Succulent on Top -->
+    <path d="M22,-22 L48,-22 L44,0 L26,0 Z" fill="#FB923C" stroke="#334155" stroke-width="2.2"/>
+    <ellipse cx="35" cy="-28" rx="14" ry="8" fill="#4ADE80" stroke="#334155" stroke-width="2"/>
+    <ellipse cx="35" cy="-35" rx="8" ry="6" fill="#22C55E" stroke="#334155" stroke-width="2"/>
+    <!-- Wooden Rainbow Arch Toy on Top -->
+    <path d="M90,0 A28,28 0 0,1 146,0" fill="none" stroke="#FB7185" stroke-width="7" stroke-linecap="round"/>
+    <path d="M98,0 A20,20 0 0,1 138,0" fill="none" stroke="#FBBF24" stroke-width="7" stroke-linecap="round"/>
+    <path d="M106,0 A12,12 0 0,1 130,0" fill="none" stroke="#38BDF8" stroke-width="7" stroke-linecap="round"/>
+    <!-- Little Wooden Toy Car on Shelf 1 -->
+    <path d="M22,52 L22,42 L34,34 L54,34 L64,42 L68,52 Z" fill="#38BDF8" stroke="#334155" stroke-width="2"/>
+    <circle cx="32" cy="54" r="6" fill="#FDE047" stroke="#334155" stroke-width="2"/>
+    <circle cx="56" cy="54" r="6" fill="#FDE047" stroke="#334155" stroke-width="2"/>
+    <!-- Stacking Cups on Shelf 1 -->
+    <rect x="98" y="42" width="34" height="18" rx="3" fill="#FDA4AF" stroke="#334155" stroke-width="2"/>
+    <rect x="104" y="28" width="22" height="14" rx="3" fill="#6EE7B7" stroke="#334155" stroke-width="2"/>
+    <!-- Wooden Blocks & Basket on Shelf 2 -->
+    <rect x="20" y="88" width="60" height="30" rx="6" fill="#E8C39E" stroke="#334155" stroke-width="2"/>
+    <rect x="98" y="94" width="22" height="22" rx="3" fill="#FBBF24" stroke="#334155" stroke-width="2"/>
+    <rect x="124" y="94" width="22" height="22" rx="3" fill="#A78BFA" stroke="#334155" stroke-width="2"/>
+  </g>
+
+  <!-- Sunlit Window (Back Right) -->
+  <g>
+    <g clip-path="url(#rightWinClip)">
+      <rect x="614" y="38" width="144" height="164" fill="url(#daySky)"/>
+      <circle cx="720" cy="76" r="16" fill="#FDE047"/>
+      <ellipse cx="662" cy="84" rx="24" ry="10" fill="#FFFFFF" opacity="0.9"/>
+      <circle cx="654" cy="78" r="10" fill="#FFFFFF" opacity="0.9"/>
+      <circle cx="634" cy="190" r="34" fill="#4ADE80"/>
+      <circle cx="728" cy="186" r="38" fill="#22C55E"/>
+      <circle cx="684" cy="198" r="30" fill="#86EFAC"/>
+    </g>
+    <rect x="610" y="34" width="152" height="172" rx="12" fill="none" stroke="#B48150" stroke-width="7"/>
+    <rect x="614" y="38" width="144" height="164" rx="8" fill="none" stroke="#334155" stroke-width="2.2"/>
+    <line x1="686" y1="38" x2="686" y2="202" stroke="#B48150" stroke-width="5"/>
+    <line x1="614" y1="120" x2="758" y2="120" stroke="#B48150" stroke-width="5"/>
+    <rect x="600" y="200" width="172" height="12" rx="5" fill="#E8B884" stroke="#334155" stroke-width="2.2"/>
+  </g>
+  <polygon points="614,42 758,42 520,385 280,385" fill="url(#sunWash)" pointer-events="none"/>
+
+  <!-- Soft Woven Play Rug Under Low Table -->
+  <ellipse cx="405" cy="396" rx="345" ry="52" fill="#FFF8EB" stroke="#E0B68A" stroke-width="3"/>
+  <ellipse cx="405" cy="396" rx="310" ry="42" fill="none" stroke="#99F6E4" stroke-width="4" stroke-dasharray="12 10"/>
+
+  <!-- Floor Cushions Behind Table -->
+  <ellipse cx="288" cy="348" rx="68" ry="22" fill="#FDA4AF" stroke="#334155" stroke-width="2.5"/>
+  <ellipse cx="585" cy="352" rx="76" ry="24" fill="#BAE6FD" stroke="#334155" stroke-width="2.5"/>
+
+  <!-- ==================== LAYER 2: CHARACTERS SEATED AT LOW TABLE ==================== -->
+
+  <!-- === BÉ BÔNG (Left-Center, Wearing Light-Blue Blindfold, Excitedly Feeling Inside Bag!) === -->
+  <g id="be-bong-sensory">
+    <!-- Twin Pigtails -->
+    <path d="M236,162 C206,154 194,182 208,200 C222,208 238,192 242,176 Z" fill="#1E293B" stroke="#1E293B" stroke-width="2.6"/>
+    <path d="M326,162 C356,154 368,182 354,200 C340,208 324,192 320,176 Z" fill="#1E293B" stroke="#1E293B" stroke-width="2.6"/>
+    <!-- Coral-Red Hair Bows (#F43F5E) -->
+    <g transform="translate(236, 162) rotate(-18)">
+      <ellipse cx="-6" cy="0" rx="7" ry="5" fill="#F43F5E" stroke="#1E293B" stroke-width="2"/>
+      <ellipse cx="6" cy="0" rx="7" ry="5" fill="#F43F5E" stroke="#1E293B" stroke-width="2"/>
+      <circle cx="0" cy="0" r="3.5" fill="#FDA4AF" stroke="#1E293B" stroke-width="1.6"/>
+    </g>
+    <g transform="translate(326, 162) rotate(18)">
+      <ellipse cx="-6" cy="0" rx="7" ry="5" fill="#F43F5E" stroke="#1E293B" stroke-width="2"/>
+      <ellipse cx="6" cy="0" rx="7" ry="5" fill="#F43F5E" stroke="#1E293B" stroke-width="2"/>
+      <circle cx="0" cy="0" r="3.5" fill="#FDA4AF" stroke="#1E293B" stroke-width="1.6"/>
+    </g>
+
+    <!-- Sunny Yellow Dress/Top (#FBBF24) -->
+    <path d="M244,238 C248,220 266,212 288,214 C310,216 326,226 332,248 L342,318 L234,318 Z" fill="url(#bongYellow)" stroke="#1E293B" stroke-width="2.8" stroke-linejoin="round"/>
+    <!-- Cute Coral Collar Trim -->
+    <path d="M266,216 Q286,232 306,218" fill="#FB7185" stroke="#1E293B" stroke-width="2.3" stroke-linejoin="round"/>
+    <!-- Neck -->
+    <rect x="276" y="202" width="18" height="18" rx="6" fill="#F3BC96" stroke="#1E293B" stroke-width="2.4"/>
+
+    <!-- Head -->
+    <circle cx="284" cy="172" r="41" fill="#FBD3B6" stroke="#1E293B" stroke-width="2.8"/>
+    <!-- Cute Bangs -->
+    <path d="M244,166 C246,130 268,124 286,124 C308,124 326,138 324,166 C312,152 300,148 286,152 C272,148 256,152 244,166 Z" fill="#1E293B" stroke="#1E293B" stroke-width="2.6" stroke-linejoin="round"/>
+    <path d="M264,134 Q286,128 308,136" fill="none" stroke="#334155" stroke-width="2.4" stroke-linecap="round"/>
+
+    <!-- Soft Sky-Blue Fabric Blindfold Tied Around Eyes! -->
+    <!-- Ribbon Tails Fluttering at Left Side -->
+    <path d="M242,166 C224,162 214,174 206,184 C216,186 230,180 242,175 Z" fill="#38BDF8" stroke="#1E293B" stroke-width="2.2" stroke-linejoin="round"/>
+    <path d="M242,172 C226,178 218,192 214,202 C224,200 234,190 244,180 Z" fill="#7DD3FC" stroke="#1E293B" stroke-width="2.2" stroke-linejoin="round"/>
+    <!-- Blindfold Band Across Eyes -->
+    <path d="M242,162 C264,157 304,158 326,164 C328,172 327,180 324,186 C302,182 264,182 243,184 C240,178 240,168 242,162 Z" fill="#7DD3FC" stroke="#1E293B" stroke-width="2.6" stroke-linejoin="round"/>
+    <!-- Soft Cloth Folds on Blindfold -->
+    <path d="M254,168 Q284,165 316,170 M258,177 Q284,175 312,178" fill="none" stroke="#38BDF8" stroke-width="2" stroke-linecap="round"/>
+    <!-- Knot at Side -->
+    <circle cx="242" cy="172" r="6" fill="#38BDF8" stroke="#1E293B" stroke-width="2.2"/>
+
+    <!-- Rosy Cheeks & Super Excited Curious Smile! -->
+    <ellipse cx="264" cy="191" rx="7" ry="4.5" fill="#FCA5A5" opacity="0.62"/>
+    <ellipse cx="308" cy="191" rx="7" ry="4.5" fill="#FCA5A5" opacity="0.62"/>
+    <path d="M275,193 Q287,210 299,193 Z" fill="#FB7185" stroke="#1E293B" stroke-width="2.4" stroke-linejoin="round"/>
+    <path d="M279,194 Q287,198 295,194" fill="#FFFFFF"/>
+  </g>
+
+  <!-- === BỐ (Right, Seated Warmly With Hands Clasped Cheering — Respecting Her Exploration!) === -->
+  <g id="dad-cheering">
+    <!-- Seated Slate-Navy Pants (#334155) -->
+    <path d="M518,312 L644,312 L652,356 C616,368 548,368 514,352 Z" fill="#334155" stroke="#1E293B" stroke-width="2.6"/>
+    <!-- Teal Shirt (#0D9488) -->
+    <path d="M532,226 C538,200 562,190 594,192 C622,194 644,212 648,246 L646,322 L526,322 Z" fill="url(#dadTeal)" stroke="#1E293B" stroke-width="2.8" stroke-linejoin="round"/>
+    <!-- Shirt Collar -->
+    <path d="M564,194 L582,212 L600,194" fill="#CCFBF1" stroke="#1E293B" stroke-width="2.4" stroke-linejoin="round"/>
+    <!-- Neck -->
+    <rect x="572" y="176" width="22" height="22" rx="8" fill="#F3BC96" stroke="#1E293B" stroke-width="2.5"/>
+    <!-- Head (Facing Left toward Bé Bông!) -->
+    <circle cx="578" cy="142" r="42" fill="#FBD3B6" stroke="#1E293B" stroke-width="2.8"/>
+    <!-- Short Neat Black Hair -->
+    <path d="M538,136 C538,100 568,90 598,98 C618,104 626,124 620,148 C614,130 600,122 578,122 C560,122 548,128 538,136 Z" fill="#1E293B" stroke="#1E293B" stroke-width="2.6" stroke-linejoin="round"/>
+    <path d="M558,106 Q584,98 606,112" fill="none" stroke="#334155" stroke-width="2.6" stroke-linecap="round"/>
+    <!-- Ear -->
+    <circle cx="618" cy="148" r="7.5" fill="#FBD3B6" stroke="#1E293B" stroke-width="2.4"/>
+    <!-- Dad's Warm Encouraging Face -->
+    <circle cx="556" cy="144" r="4.3" fill="#1E293B"/>
+    <circle cx="557.5" cy="142.4" r="1.6" fill="#FFFFFF"/>
+    <circle cx="584" cy="144" r="4.3" fill="#1E293B"/>
+    <circle cx="585.5" cy="142.4" r="1.6" fill="#FFFFFF"/>
+    <!-- Warm Friendly Eyebrows -->
+    <path d="M548,132 Q556,128 564,132" fill="none" stroke="#1E293B" stroke-width="2.6" stroke-linecap="round"/>
+    <path d="M576,132 Q584,128 592,132" fill="none" stroke="#1E293B" stroke-width="2.6" stroke-linecap="round"/>
+    <!-- Blush -->
+    <ellipse cx="546" cy="156" rx="7.5" ry="4.5" fill="#FCA5A5" opacity="0.52"/>
+    <ellipse cx="592" cy="156" rx="7.5" ry="4.5" fill="#FCA5A5" opacity="0.52"/>
+    <!-- Big Proud Encouraging Smile -->
+    <path d="M557,160 Q570,176 584,160 Z" fill="#FB7185" stroke="#1E293B" stroke-width="2.5" stroke-linejoin="round"/>
+    <path d="M561,161 Q570,166 580,161" fill="#FFFFFF"/>
+
+    <!-- Dad's Arms Bent with Hands Clasped Together in Encouragement (NOT reaching into bag!) -->
+    <!-- Far Left Arm -->
+    <path d="M538,236 C518,256 516,274 532,276" fill="none" stroke="#0F766E" stroke-width="23" stroke-linecap="round"/>
+    <path d="M530,232 C508,254 508,280 532,284 M546,242 C530,256 528,268 538,270" fill="none" stroke="#1E293B" stroke-width="2.6" stroke-linecap="round"/>
+    <!-- Near Right Arm -->
+    <path d="M626,242 C630,272 600,288 552,278" fill="none" stroke="#14B8A6" stroke-width="24" stroke-linecap="round"/>
+    <path d="M636,238 C642,278 604,298 550,288 M614,244 C616,266 594,276 554,268" fill="none" stroke="#1E293B" stroke-width="2.6" stroke-linecap="round"/>
+    <!-- Clasped Cheering Hands -->
+    <ellipse cx="536" cy="274" rx="14" ry="12" transform="rotate(-12 536 274)" fill="#FBD3B6" stroke="#1E293B" stroke-width="2.5"/>
+    <ellipse cx="548" cy="276" rx="14" ry="11" transform="rotate(14 548 276)" fill="#FBD3B6" stroke="#1E293B" stroke-width="2.5"/>
+    <path d="M538,272 Q544,276 542,282" fill="none" stroke="#1E293B" stroke-width="2" stroke-linecap="round"/>
+  </g>
+
+  <!-- ==================== LAYER 3: FOREGROUND LOW WOODEN TABLE & SENSORY PROPS ==================== -->
+
+  <!-- Low Natural Oak Wooden Table -->
+  <g id="sensory-table">
+    <!-- Table Shadow on Rug -->
+    <ellipse cx="400" cy="422" rx="286" ry="22" fill="url(#softFloorShadow)"/>
+    <!-- Sturdy Wooden Legs -->
+    <path d="M164,344 L188,344 L180,420 C179,424 174,426 168,426 C162,426 158,424 158,420 Z" fill="#C48A50" stroke="#1E293B" stroke-width="2.6"/>
+    <path d="M612,344 L636,344 L642,420 C642,424 638,426 632,426 C626,426 621,424 620,420 Z" fill="#C48A50" stroke="#1E293B" stroke-width="2.6"/>
+    <!-- Table Apron / Thickness -->
+    <path d="M118,346 C118,376 244,394 400,394 C556,394 682,376 682,346 L682,330 L118,330 Z" fill="url(#tableEdge)" stroke="#1E293B" stroke-width="2.8" stroke-linejoin="round"/>
+    <!-- Smooth Oval Tabletop -->
+    <ellipse cx="400" cy="332" rx="284" ry="52" fill="url(#tableTop)" stroke="#1E293B" stroke-width="2.8"/>
+    <!-- Subtle Wood Grain Curves -->
+    <path d="M180,326 Q280,318 370,324 M450,348 Q540,352 620,340" fill="none" stroke="#D49B61" stroke-width="2" stroke-linecap="round" opacity="0.5"/>
+  </g>
+
+  <!-- === CREAM CANVAS DRAWSTRING MYSTERY BAG (Center of Table!) === -->
+  <g id="mystery-bag" transform="translate(332, 234)">
+    <!-- Shadow under bag -->
+    <ellipse cx="66" cy="112" rx="64" ry="14" fill="#9A6738" opacity="0.32"/>
+    <!-- Plump Cream Canvas Pouch Body -->
+    <path d="M36,36 C12,50 4,84 12,102 C20,118 46,120 68,120 C90,120 116,118 124,102 C132,84 122,50 98,36 C96,24 102,16 106,10 C86,16 48,16 28,10 C32,16 38,24 36,36 Z" fill="url(#bagGrad)" stroke="#1E293B" stroke-width="2.8" stroke-linejoin="round"/>
+    <!-- Dark Interior Opening at Top of Bag -->
+    <ellipse cx="67" cy="24" rx="28" ry="10" fill="#B4834E" stroke="#1E293B" stroke-width="2.4"/>
+    <!-- Soft Fabric Wrinkles & Stitched Seam -->
+    <path d="M40,46 C32,64 28,84 32,102 M94,46 C102,64 106,84 102,102 M67,54 L67,108" fill="none" stroke="#E2C088" stroke-width="2.4" stroke-linecap="round"/>
+    <!-- Coral-Brown Drawstring Cord & Looped Bow -->
+    <path d="M34,36 Q67,44 100,36" fill="none" stroke="#EA580C" stroke-width="4.5" stroke-linecap="round"/>
+    <path d="M34,36 Q67,44 100,36" fill="none" stroke="#1E293B" stroke-width="1.4" stroke-linecap="round" opacity="0.4"/>
+    <!-- Drawstring Loops on Right Side of Bag -->
+    <path d="M100,36 C114,28 122,38 112,46 C106,50 100,42 100,36 Z" fill="none" stroke="#EA580C" stroke-width="3.8" stroke-linecap="round"/>
+    <path d="M100,38 C108,52 118,64 114,76" fill="none" stroke="#EA580C" stroke-width="3.6" stroke-linecap="round"/>
+    <circle cx="114" cy="77" r="4" fill="#FB923C" stroke="#1E293B" stroke-width="1.8"/>
+    <!-- Cute Little Mystery Star Emblem Embroidered on Front of Bag (No Text!) -->
+    <path d="M67,66 L71,75 L81,76 L73,83 L75,93 L67,88 L59,93 L61,83 L53,76 L63,75 Z" fill="#FBBF24" stroke="#B45309" stroke-width="1.8" stroke-linejoin="round"/>
+  </g>
+
+  <!-- === BÉ BÔNG'S ARMS REACHING INTO & HOLDING THE MYSTERY BAG === -->
+  <g id="bong-arms-into-bag">
+    <!-- Left Arm Reaching Steadily to Hold Side of Bag -->
+    <path d="M248,256 C244,288 282,306 338,298" fill="none" stroke="#FBD3B6" stroke-width="18" stroke-linecap="round"/>
+    <path d="M238,256 C234,296 278,316 340,308 M258,258 C256,280 286,294 338,288" fill="none" stroke="#1E293B" stroke-width="2.6" stroke-linecap="round"/>
+    <!-- Left Yellow Puff Sleeve -->
+    <ellipse cx="246" cy="252" rx="16" ry="18" transform="rotate(14 246 252)" fill="#FBBF24" stroke="#1E293B" stroke-width="2.6"/>
+    <!-- Left Hand Holding Side of Canvas Bag -->
+    <ellipse cx="344" cy="296" rx="13" ry="10" transform="rotate(-10 344 296)" fill="#FBD3B6" stroke="#1E293B" stroke-width="2.5"/>
+
+    <!-- Right Arm Reaching Playfully INSIDE the Open Top of the Bag! -->
+    <path d="M326,244 C354,234 384,232 394,256" fill="none" stroke="#FBD3B6" stroke-width="17" stroke-linecap="round"/>
+    <path d="M324,234 C358,222 394,224 402,256 M328,254 C350,246 376,244 384,258" fill="none" stroke="#1E293B" stroke-width="2.6" stroke-linecap="round"/>
+    <!-- Right Yellow Puff Sleeve -->
+    <ellipse cx="326" cy="242" rx="15" ry="17" transform="rotate(-18 326 242)" fill="#FBBF24" stroke="#1E293B" stroke-width="2.6"/>
+    <!-- Front Rim of Bag Overlapping Her Wrist so Hand is Clearly INSIDE the Bag -->
+    <path d="M368,260 C382,268 416,268 430,260" fill="none" stroke="#FEF3C7" stroke-width="8" stroke-linecap="round"/>
+    <path d="M366,262 C382,270 416,270 432,262" fill="none" stroke="#1E293B" stroke-width="2.6" stroke-linecap="round"/>
+  </g>
+
+  <!-- === SENSORY HINT OBJECTS ARRANGED AROUND THE BAG ON THE TABLE === -->
+
+  <!-- 1. Yellow Banana (Left Foreground of Table) -->
+  <g transform="translate(174, 304)">
+    <ellipse cx="44" cy="40" rx="40" ry="9" fill="#9A6738" opacity="0.24"/>
+    <path d="M8,22 C24,42 64,44 86,20 C88,16 84,12 78,15 C60,28 32,28 16,14 C12,11 6,16 8,22 Z" fill="#FACC15" stroke="#1E293B" stroke-width="2.5" stroke-linejoin="round"/>
+    <path d="M22,22 C38,32 58,31 74,21" fill="none" stroke="#FEF08A" stroke-width="3" stroke-linecap="round"/>
+    <!-- Banana Stem & Tip -->
+    <path d="M84,16 L90,10" stroke="#78350F" stroke-width="4" stroke-linecap="round"/>
+    <circle cx="8" cy="17" r="2.6" fill="#78350F"/>
+  </g>
+
+  <!-- 2. Bright Round Orange with Little Green Leaf (Left-Center of Table) -->
+  <g transform="translate(268, 326)">
+    <ellipse cx="26" cy="42" rx="24" ry="7" fill="#9A6738" opacity="0.25"/>
+    <circle cx="26" cy="24" r="21" fill="#FB923C" stroke="#1E293B" stroke-width="2.5"/>
+    <!-- Highlight & Citrus Texture Dots -->
+    <path d="M15,15 A14,14 0 0,1 26,9" fill="none" stroke="#FED7AA" stroke-width="3.2" stroke-linecap="round"/>
+    <circle cx="34" cy="24" r="1.4" fill="#C2410C" opacity="0.6"/>
+    <circle cx="38" cy="30" r="1.4" fill="#C2410C" opacity="0.6"/>
+    <circle cx="28" cy="34" r="1.4" fill="#C2410C" opacity="0.6"/>
+    <!-- Stem & Fresh Green Leaf -->
+    <path d="M26,4 L27,-2" stroke="#78350F" stroke-width="2.8" stroke-linecap="round"/>
+    <path d="M27,2 C36,-6 46,-2 44,6 C37,8 30,6 27,2 Z" fill="#22C55E" stroke="#1E293B" stroke-width="2" stroke-linejoin="round"/>
+  </g>
+
+  <!-- 3. Smooth Wooden Spoon (Right-Center Foreground of Table) -->
+  <g transform="translate(468, 328) rotate(-14)">
+    <ellipse cx="52" cy="28" rx="54" ry="8" fill="#9A6738" opacity="0.22"/>
+    <!-- Handle -->
+    <path d="M28,14 L106,12 C112,12 114,22 106,22 L28,20 Z" fill="#D97706" stroke="#1E293B" stroke-width="2.4" stroke-linejoin="round"/>
+    <!-- Spoon Bowl -->
+    <ellipse cx="22" cy="17" rx="20" ry="13" fill="#D97706" stroke="#1E293B" stroke-width="2.5"/>
+    <ellipse cx="21" cy="17" rx="13" ry="8" fill="#B45309"/>
+    <path d="M44,16 L96,15" stroke="#F59E0B" stroke-width="2" stroke-linecap="round"/>
+  </g>
+
+  <!-- 4. Fluffy Soft White Cotton Ball (Far Right of Table) -->
+  <g transform="translate(574, 304)">
+    <ellipse cx="28" cy="34" rx="26" ry="7" fill="#9A6738" opacity="0.22"/>
+    <path d="M12,30 C4,28 4,16 12,14 C12,6 24,2 32,8 C42,4 52,12 48,20 C54,26 48,34 38,32 C30,36 18,34 12,30 Z" fill="#FFFFFF" stroke="#334155" stroke-width="2.3" stroke-linejoin="round"/>
+    <!-- Soft Fluffy Cloud Shading -->
+    <path d="M14,26 C20,30 34,30 42,26" fill="none" stroke="#E2E8F0" stroke-width="3.5" stroke-linecap="round"/>
+    <path d="M20,14 Q26,11 30,15" fill="none" stroke="#E2E8F0" stroke-width="2.2" stroke-linecap="round"/>
+  </g>
+
+  <!-- ==================== MAGICAL SENSORY SPARKLES & CURIOSITY VIBES ==================== -->
+  <g>
+    <!-- Soft Wonder Sparkles Rising From the Mystery Bag -->
+    <path d="M412,196 L415,186 L418,196 L428,199 L418,202 L415,212 L412,202 L402,199 Z" fill="#FDE047" stroke="#D97706" stroke-width="1"/>
+    <path d="M446,216 L448,209 L450,216 L457,218 L450,220 L448,227 L446,220 L439,218 Z" fill="#38BDF8"/>
+    <path d="M380,180 L382,174 L384,180 L390,182 L384,184 L382,190 L380,184 L374,182 Z" fill="#FB7185"/>
+    <!-- Gentle Tactile Ripple Curves Above Bag Opening -->
+    <path d="M386,214 Q400,204 414,214" fill="none" stroke="#F59E0B" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="4 4"/>
+    <path d="M424,228 Q434,218 442,226" fill="none" stroke="#2DD4BF" stroke-width="2.4" stroke-linecap="round"/>
+    <!-- Small Encouraging Heart Floating Near Dad -->
+    <path d="M498,176 C498,169 489,167 487,173 C485,167 476,169 476,176 C476,184 487,191 487,191 C487,191 498,184 498,176 Z" fill="#FB7185" opacity="0.88"/>
+  </g>
+</svg>

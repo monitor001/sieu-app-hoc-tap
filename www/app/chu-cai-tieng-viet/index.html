@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; media-src 'self'; font-src 'self' data:; connect-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'" />
+  <meta name="referrer" content="no-referrer" />
+  <title>29 Ch? C?i Ti?ng Vi?t ? H?c ch?, t?p t? v? gh?p v?n</title>
+  <meta name="description" content="?ng d?ng offline cho b? 4?6 tu?i: h?c 29 ch? c?i ti?ng Vi?t, t?p t? n?t ch?m, gh?p v?n 3 c?p ?? v? l?m b?i t?p vui c? gi?ng ??c m?u." />
+  <meta name="theme-color" content="#0ea5e9" />
+  <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="29 Chữ Cái" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <link rel="apple-touch-icon" href="./icon.svg" />
+  <link rel="stylesheet" href="./styles.css?v=2" />
+  <style>
+    .sw-update-banner{position:fixed;left:12px;right:12px;bottom:12px;z-index:9999;display:flex;gap:12px;align-items:center;justify-content:space-between;padding:12px 14px;border-radius:14px;background:#0b5f8a;color:#fff;box-shadow:0 8px 24px rgba(0,0,0,.22);font:600 14px/1.4 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+    .sw-update-banner[hidden]{display:none !important}
+    .sw-update-actions{display:flex;gap:8px;flex-shrink:0}
+    .sw-update-banner .sw-btn{padding:8px 12px;font-size:13px;border-radius:10px;border:0;cursor:pointer;font:inherit}
+    .sw-update-banner .sw-btn-primary{background:#ffe082;color:#12384a;font-weight:800}
+    .sw-update-banner .sw-btn-quiet{background:rgba(255,255,255,.16);color:#fff}
+    @media (max-width:640px){.sw-update-banner{flex-direction:column;align-items:stretch}.sw-update-actions{justify-content:flex-end}}
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-icon" aria-hidden="true">??</span>
+      <div>
+        <div class="brand-title">29 Ch? C?i &amp; Gh?p V?n</div>
+        <div class="brand-sub">Cho b? 4?6 tu?i ? H?c offline ? C? gi?ng ??c m?u</div>
+      </div>
+    </div>
+    <div class="stat-pill" title="S? ch? b? ?? h?c">
+      <span aria-hidden="true">?</span>
+      <span id="topProgress">0/29</span>
+    </div>
+  </header>
+
+  <main class="container">
+    <nav class="tabs four" role="tablist">
+      <button class="tab-btn active" data-tab="board" role="tab" aria-selected="true" type="button">?? 29 Ch? C?i</button>
+      <button class="tab-btn" data-tab="trace" role="tab" aria-selected="false" type="button">?? T?p T? Ch?</button>
+      <button class="tab-btn" data-tab="tones" role="tab" aria-selected="false" type="button">?? H?c Gh?p V?n</button>
+      <button class="tab-btn" data-tab="quiz" role="tab" aria-selected="false" type="button">?? B?i T?p Vui</button>
+    </nav>
+
+    <!-- TAB 1: B?NG 29 CH? C?I -->
+    <section class="panel" id="panelBoard">
+      <div class="spotlight" id="letterSpotlight">
+        <div class="spot-char" id="spotChar">A a</div>
+        <div class="spot-info">
+          <div class="spot-emoji" id="spotEmoji">??</div>
+          <h2 id="spotWord">Qu? na</h2>
+          <p id="spotHint">Ch?m v?o m?t ch? c?i b?n d??i ?? nghe c?ch ??c v? xem t? v? d? nh?!</p>
+          <div class="spot-actions">
+            <button class="btn-sky" id="btnSpeakLetter" type="button">?? Nghe ph?t ?m</button>
+            <button class="btn-amber" id="btnGoTrace" type="button">?? T?p t? ch? n?y</button>
+          </div>
+        </div>
+      </div>
+      <div class="alphabet-grid" id="alphabetGrid"></div>
+    </section>
+
+    <!-- TAB 2: T?P T? CH? -->
+    <section class="panel" id="panelTrace" hidden>
+      <div class="card trace-wrap">
+        <div class="trace-top">
+          <button class="btn-ghost" id="btnPrevTrace" type="button">?? Ch? tr??c</button>
+          <h2 id="traceTitle">T?p t? ch? A</h2>
+          <button class="btn-ghost" id="btnNextTrace" type="button">Ch? sau ??</button>
+        </div>
+        <div class="canvas-box">
+          <canvas id="traceCanvas" width="360" height="320"></canvas>
+        </div>
+        <div class="trace-tools">
+          <div class="color-dots" id="colorDots"></div>
+          <button class="btn-ghost" id="btnClearTrace" type="button">?? X?a v? l?i</button>
+          <button class="btn-sky" id="btnDoneTrace" type="button">? B? t? xong r?i!</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: H?C GH?P V?N CHU?N B? GD&?T (3 C?P ??) -->
+    <section class="panel" id="panelTones" hidden>
+      <div class="card">
+        <div class="sub-tabs" role="group" aria-label="Ch?n c?p ?? gh?p v?n">
+          <button class="sub-tab active" data-plevel="1" type="button">1?? ?m ??n + 6 Thanh</button>
+          <button class="sub-tab" data-plevel="2" type="button">2?? 11 Ph? ?m Gh?p</button>
+          <button class="sub-tab" data-plevel="3" type="button">3?? 10 V?n ??n Gi?n</button>
+        </div>
+
+        <div id="phonicsLevel1">
+          <h3 class="sec-title">C?p ?? 1: Gh?p ph? ?m + nguy?n ?m + 6 thanh ?i?u</h3>
+          <p class="sec-sub">Ch?n m?t h? ti?ng, r?i ch?m v?o t?ng th? ?? nghe c?ch ??nh v?n.</p>
+          <div class="word-families" id="wordFamilies"></div>
+          <div class="tone-cards" id="toneCards"></div>
+        </div>
+
+        <div id="phonicsLevel2" hidden>
+          <h3 class="sec-title">C?p ?? 2: 11 ph? ?m gh?p</h3>
+          <p class="sec-sub">11 ph? ?m gh?p: ch, gh, gi, kh, ng, ngh, nh, ph, qu, th, tr. Ch?m v?o th? ?? nghe c?ch ??c v? v? d?.</p>
+          <div class="tone-cards" id="digraphCards"></div>
+        </div>
+
+        <div id="phonicsLevel3" hidden>
+          <h3 class="sec-title">C?p ?? 3: 10 v?n ??n gi?n</h3>
+          <p class="sec-sub">10 v?n: an, at, am, ao, ai, oi, on, ?n, ?ng, ??i. Ch?m v?o th? ?? nghe ??nh v?n v? t? v? d?.</p>
+          <div class="tone-cards" id="rhymeCards"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: 3 D?NG B?I T?P GH?P V?N ?A D?NG -->
+    <section class="panel" id="panelQuiz" hidden>
+      <div class="card">
+        <div class="sub-tabs" role="group" aria-label="Ch?n d?ng b?i t?p gh?p v?n">
+          <button class="sub-tab active" data-qmode="listen" type="button">?? Nghe &amp; Ch?n Ti?ng</button>
+          <button class="sub-tab" data-qmode="build" type="button">?? Gh?p ?m + V?n + D?u</button>
+          <button class="sub-tab" data-qmode="fill" type="button">?? ?i?n Ch? C?n Thi?u</button>
+        </div>
+
+        <div id="quizBody" class="quiz-body"></div>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" hidden role="status" aria-live="polite"></div>
+
+  <div id="swUpdateBanner" class="sw-update-banner" hidden role="status" aria-live="polite">
+    <span id="swUpdateText">Đã có bản cập nhật. Tải lại để dùng phiên bản mới.</span>
+    <div class="sw-update-actions">
+      <button id="swUpdateReload" class="sw-btn sw-btn-primary" type="button">Cập nhật ngay</button>
+      <button id="swUpdateDismiss" class="sw-btn sw-btn-quiet" type="button">Để sau</button>
+    </div>
+  </div>
+
+  <script type="module" src="./src/app.js?v=2"></script>
+</body>
+</html>

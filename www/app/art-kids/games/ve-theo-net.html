@@ -1,0 +1,1840 @@
+﻿<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vẽ Theo Nét Chấm - Nghệ Thuật Cho Bé</title>
+  <style>
+    :root{
+      --bg1:#FFF7E6; --bg2:#EAF9FF; --ink:#3b2f2a; --muted:#6b5a52;
+      --pink:#FF7AA8; --yellow:#FFD166; --blue:#5BC8F5; --green:#7ED957; --orange:#FFB067; --purple:#BA9CFF;
+      --card:#ffffffee; --shadow:0 10px 28px rgba(90,60,30,.12);
+    }
+    *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+    html,body{margin:0;padding:0}
+    body{
+      font-family:"Baloo 2","Nunito","Segoe UI",Rounded,system-ui,-apple-system,sans-serif;
+      color:var(--ink);
+      background:
+        radial-gradient(circle at 10% 10%, #fff3bf 0 12%, transparent 13%),
+        radial-gradient(circle at 85% 15%, #ffd6e8 0 10%, transparent 11%),
+        radial-gradient(circle at 80% 80%, #d6f5d6 0 12%, transparent 13%),
+        linear-gradient(180deg,var(--bg1),var(--bg2));
+      min-height:100vh;
+      overflow-x:hidden;
+    }
+    .wrap{max-width:1040px;margin:0 auto;padding:12px 12px 28px}
+    .topbar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;flex-wrap:wrap}
+    .topbar-right{display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap}
+    .back{
+      display:inline-flex;align-items:center;gap:6px;padding:9px 14px;border-radius:999px;
+      background:#fff;border:2px solid #f0dcc8;color:var(--ink);text-decoration:none;font-weight:800;
+      box-shadow:0 4px 10px rgba(90,60,30,.08);font-size:15px;min-height:44px;touch-action:manipulation;
+    }
+    .back:active{transform:scale(.98)}
+    .sound-btn{
+      appearance:none;background:#fff;border:2px solid #f0dcc8;color:var(--ink);
+      border-radius:999px;min-width:44px;min-height:44px;padding:0 11px;font-size:20px;line-height:1;
+      display:inline-flex;align-items:center;justify-content:center;cursor:pointer;
+      box-shadow:0 4px 10px rgba(90,60,30,.08);touch-action:manipulation;
+    }
+    .sound-btn:active{transform:scale(.96)}
+    .sound-btn[aria-pressed="false"]{opacity:.7;background:#f8f4ef}
+    .badge{
+      background:#fff;border:2px solid #ffe3a3;color:#8a5a00;padding:8px 13px;border-radius:999px;
+      font-weight:800;font-size:14px;box-shadow:0 4px 10px rgba(90,60,30,.06);min-height:44px;
+      display:inline-flex;align-items:center;gap:5px;
+    }
+    .hero{
+      background:var(--card);border:3px solid #ffe6b8;border-radius:24px;padding:12px 16px 10px;
+      box-shadow:var(--shadow);text-align:center;position:relative;overflow:hidden;
+    }
+    .hero h1{margin:0;font-size:clamp(22px,4.8vw,38px);line-height:1.1;color:#d94f7a;letter-spacing:.2px}
+    .hero p{margin:4px 0 0;font-size:clamp(14px,2.8vw,19px);color:var(--muted);font-weight:700}
+    .mascot{font-size:clamp(26px,4.5vw,36px);display:inline-block;animation:bob 2s ease-in-out infinite;vertical-align:middle;margin-right:6px}
+    @keyframes bob{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-5px) rotate(4deg)}}
+
+    .board{
+      margin-top:12px;display:grid;grid-template-columns:328px 1fr;gap:14px;align-items:start;
+    }
+    @media (max-width:860px){.board{grid-template-columns:1fr;gap:10px}}
+
+    .panel{
+      background:var(--card);border:3px solid #f3e2cf;border-radius:24px;padding:14px;box-shadow:var(--shadow);
+    }
+    .panel h2{margin:0 0 8px;font-size:19px;color:#7a4a2a;display:flex;align-items:center;justify-content:space-between;gap:6px}
+    .panel h2 .sub-count{font-size:13px;color:#b06c40;background:#fff4e2;padding:3px 9px;border-radius:999px}
+
+    .cat-tabs{
+      display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-bottom:10px;
+    }
+    .cat-btn{
+      appearance:none;display:flex;align-items:center;justify-content:space-between;gap:4px;
+      padding:7px 9px;border-radius:14px;border:2.5px solid #f0dcc8;background:#fffaf4;
+      color:#6b4c3b;font:inherit;font-weight:800;font-size:13px;line-height:1.15;cursor:pointer;
+      min-height:44px;text-align:left;touch-action:manipulation;
+      transition:transform .1s ease, background .15s ease, border-color .15s ease, box-shadow .15s ease;
+    }
+    .cat-btn:hover{transform:translateY(-1px)}
+    .cat-btn:active{transform:scale(.97)}
+    .cat-btn .cat-label{display:inline-flex;align-items:center;gap:4px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+    .cat-btn .cat-prog{
+      flex:0 0 auto;font-size:11px;font-weight:900;padding:2px 6px;border-radius:999px;
+      background:#f4e6d7;color:#7a563d;
+    }
+    .cat-btn[aria-selected="true"]{
+      background:#fff1f7;border-color:#ff7aa8;color:#c93d6d;
+      box-shadow:0 3px 10px rgba(255,122,168,.18);
+    }
+    .cat-btn[aria-selected="true"] .cat-prog{background:#ffd6e6;color:#b83260}
+    .cat-btn.all-done .cat-prog{background:#d8f5d2;color:#2b8a3e}
+
+    .shapes{
+      display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;
+    }
+    @media (max-width:860px){
+      .cat-tabs{
+        display:flex;overflow-x:auto;gap:6px;padding-bottom:4px;margin-bottom:8px;
+        -webkit-overflow-scrolling:touch;scrollbar-width:thin;
+      }
+      .cat-btn{flex:0 0 auto;min-height:44px;padding:8px 12px;font-size:13px}
+      .shapes{
+        display:flex;overflow-x:auto;gap:8px;padding-bottom:6px;
+        -webkit-overflow-scrolling:touch;scrollbar-width:thin;
+      }
+    }
+    .shape-btn{
+      display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;
+      gap:4px;padding:9px 6px;border-radius:16px;border:3px solid #f0dcc8;
+      background:#fff;cursor:pointer;font:inherit;font-weight:800;font-size:15px;color:var(--ink);
+      transition:transform .1s ease, box-shadow .15s ease, border-color .15s ease;min-height:84px;
+      touch-action:manipulation;min-width:0;position:relative;
+    }
+    @media (max-width:860px){
+      .shape-btn{flex:0 0 92px;min-height:80px;font-size:13.5px;padding:7px 5px}
+    }
+    .shape-btn:hover{transform:translateY(-2px)}
+    .shape-btn:active{transform:scale(.97)}
+    .shape-btn[aria-pressed="true"]{
+      border-color:#ff84b2;background:#fff3f8;box-shadow:0 0 0 3px #ffe1ed inset;
+    }
+    .shape-btn.completed::after{
+      content:"✓";position:absolute;top:5px;right:6px;width:20px;height:20px;border-radius:50%;
+      background:#58C86A;color:#fff;font-size:12px;font-weight:900;
+      display:grid;place-items:center;box-shadow:0 2px 4px rgba(0,0,0,.15);
+    }
+    .shape-icon{
+      width:40px;height:40px;flex:0 0 40px;border-radius:12px;display:grid;place-items:center;
+      background:#fff7fb;border:2px dashed #f3b9d1;
+    }
+    .shape-icon svg{width:28px;height:28px;display:block}
+    .shape-name{line-height:1.15;min-width:0}
+    .shape-name small{display:block;font-size:11px;color:#8a766b;font-weight:700;margin-top:1px}
+
+    .hint{
+      margin-top:10px;padding:10px 12px;background:#fff9e6;border:2px dashed #ffd88a;border-radius:16px;
+      font-size:14.5px;font-weight:800;color:#8a5a00;line-height:1.35;
+    }
+    .hint .big{font-size:17px;margin-right:4px}
+
+    .stage{padding:12px}
+
+    /* Progress bar + brush palette row */
+    .stage-top{
+      display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
+      margin-bottom:10px;max-width:640px;margin-left:auto;margin-right:auto;
+    }
+    .skill-wrap{
+      flex:1 1 170px;min-width:0;
+      background:#fffaf2;border:2px solid #f2dfc8;border-radius:16px;padding:7px 12px;
+    }
+    .skill-head{
+      display:flex;align-items:center;justify-content:space-between;gap:8px;
+      font-size:14px;font-weight:900;color:#7a4a2a;margin-bottom:5px;
+    }
+    .skill-pct{color:#d94f7a}
+    .skill-bar{
+      height:12px;border-radius:999px;background:#f3e6d8;overflow:hidden;
+    }
+    .skill-fill{
+      height:100%;width:0%;border-radius:999px;
+      background:linear-gradient(90deg,#FFD166,#FF7AA8,#58C86A);
+      transition:width .2s ease;
+    }
+
+    .palette{
+      display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:center;
+      background:#fff;border:2px solid #f2dfc8;border-radius:18px;padding:6px 8px;
+    }
+    .swatch{
+      appearance:none;width:44px;height:44px;border-radius:50%;border:3px solid #fff;
+      cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,.18);transition:transform .12s ease, box-shadow .12s ease;
+      touch-action:manipulation;padding:0;display:inline-flex;align-items:center;justify-content:center;
+      font-size:15px;line-height:1;
+    }
+    .swatch.swatch-rainbow{
+      background:conic-gradient(#FF4D4F,#FF922B,#FCC419,#51CF66,#339AF0,#9775FA,#FF5C93,#FF4D4F);
+    }
+    .swatch:active{transform:scale(.92)}
+    .swatch[aria-pressed="true"]{
+      transform:scale(1.14);
+      box-shadow:0 0 0 3px #3b2f2a, 0 4px 10px rgba(0,0,0,.22);
+    }
+
+    .canvas-wrap{
+      position:relative;width:100%;max-width:640px;margin:0 auto;aspect-ratio:1/1;
+      background:
+        radial-gradient(circle at 20% 20%, #ffffff 0 20%, transparent 21%),
+        linear-gradient(180deg,#fffdf8,#f7fbff);
+      border-radius:24px;border:4px solid #f2dcc8;box-shadow:inset 0 0 0 6px #fff, 0 8px 18px rgba(90,60,30,.08);
+      touch-action:none;overflow:hidden;
+      user-select:none;-webkit-user-select:none;
+    }
+    .canvas-wrap::before{content:"";display:block;padding-top:100%;}
+    .canvas-wrap .guide{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
+    canvas#draw{
+      position:absolute;inset:0;width:100%;height:100%;display:block;cursor:crosshair;touch-action:none;
+      z-index:2;background:transparent;
+    }
+    .ribbon{
+      position:absolute;left:12px;top:12px;background:#ffffffdd;border:2px solid #f3dbe7;color:#c94e79;
+      padding:5px 12px;border-radius:999px;font-weight:800;font-size:14px;pointer-events:none;z-index:3;
+    }
+
+    .tools{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:12px}
+    .btn{
+      appearance:none;border:0;border-radius:18px;padding:12px 16px;font:inherit;font-weight:900;font-size:17px;
+      cursor:pointer;min-width:128px;min-height:52px;box-shadow:0 6px 0 rgba(0,0,0,.08);
+      transition:transform .08s ease, filter .15s ease;display:inline-flex;align-items:center;justify-content:center;gap:6px;
+      touch-action:manipulation;
+    }
+    .btn:active{transform:translateY(3px);box-shadow:0 3px 0 rgba(0,0,0,.08)}
+    .btn-clear{background:#fff;color:#6b5a52;border:3px solid #ecdaca}
+    .btn-next{background:#FFF4D6;color:#8a5600;border:3px solid #ffd57a}
+    .btn-done{background:linear-gradient(180deg,#1F823E,#176830);color:#fff;border:3px solid #125426;text-shadow:0 1px 0 rgba(0,0,0,.18)}
+    .btn:hover{filter:saturate(1.05)}
+
+    .praise{
+      margin-top:12px;min-height:60px;padding:10px 14px;border-radius:18px;background:#f4fff1;border:2px solid #cdeec7;
+      display:flex;align-items:center;justify-content:center;text-align:center;
+      font-size:19px;font-weight:900;color:#2f8a45;line-height:1.3;
+      transform:scale(.99);opacity:.85;transition:all .2s ease;
+    }
+    .praise.show{opacity:1;transform:scale(1);background:#ecffe6}
+    .praise.nudge{opacity:1;transform:scale(1);background:#fff8e8;border-color:#ffd88a;color:#9a5d00}
+    .praise .small{display:block;font-size:14px;color:#4f8a5d;font-weight:800;margin-top:2px}
+    .praise.nudge .small{color:#9e7330}
+
+    .footnote{margin-top:12px;text-align:center;color:#8a766b;font-weight:700;font-size:13px}
+    .confetti{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:20}
+    .confetti i{position:absolute;top:-20px;width:10px;height:16px;border-radius:3px;animation:fall 1.8s ease-in forwards}
+    @keyframes fall{0%{transform:translateY(-20px) rotate(0deg);opacity:1}100%{transform:translateY(110vh) rotate(540deg);opacity:.9}}
+
+    button:focus-visible, a:focus-visible{outline:3px solid #d94f7a;outline-offset:2px}
+
+    @media (max-width:600px){
+      .wrap{padding:8px 8px 20px}
+      .topbar{margin-bottom:6px}
+      .hero{padding:8px 12px;border-radius:18px}
+      .hero p{display:none}
+      .panel{padding:10px;border-radius:20px}
+      .panel h2{margin-bottom:6px;font-size:16px}
+      .hint{display:none}
+      .shape-icon{width:34px;height:34px;flex:0 0 34px;border-radius:10px}
+      .shape-icon svg{width:24px;height:24px}
+      .shape-name small{display:none}
+      .stage{padding:10px}
+      .stage-top{gap:6px;margin-bottom:8px}
+      .skill-wrap{flex:1 1 100%;padding:6px 10px}
+      .palette{width:100%;justify-content:center;gap:5px;padding:5px 6px}
+      .swatch{width:44px;height:44px}
+      .cat-btn{font-size:12.5px;padding:8px 11px;min-height:44px}
+      .shape-btn{flex:0 0 84px;min-height:72px;font-size:13px;padding:6px 4px}
+      .btn{min-width:0;flex:1 1 30%;font-size:15px;padding:11px 6px;min-height:48px}
+      .praise{font-size:16.5px}
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="topbar">
+      <a class="back" href="../index.html#games" aria-label="Quay lại danh sách trò chơi">← Trò chơi</a>
+      <div class="topbar-right">
+        <div class="badge" id="doneCounter">⭐ Đã vẽ: 0/24</div>
+        <button class="sound-btn" id="soundBtn" type="button" aria-label="Tắt âm thanh" aria-pressed="true">🔊</button>
+      </div>
+    </div>
+
+    <section class="hero">
+      <h1><span class="mascot">🦊</span>Vẽ theo nét chấm</h1>
+      <p>Con chọn hình rồi dùng ngón tay hoặc chuột vẽ theo nét chấm nha!</p>
+    </section>
+
+    <div class="board">
+      <aside class="panel">
+        <h2><span>🧩 Chọn hình</span><span class="sub-count">24 mẫu vui</span></h2>
+        <div class="cat-tabs" id="catTabs" role="tablist" aria-label="Chọn nhóm hình vẽ"></div>
+        <div class="shapes" id="shapeList"></div>
+
+        <div class="hint" id="hintBox">
+          <span class="big">💡</span><span id="hintText">Đặt tay vào dấu ▶ xanh rồi tô theo nét chấm nha!</span>
+        </div>
+      </aside>
+
+      <section class="panel stage">
+        <div class="stage-top">
+          <div class="skill-wrap" aria-live="polite">
+            <div class="skill-head">
+              <span>🎯 Độ khéo tay</span>
+              <span class="skill-pct" id="skillPct">0%</span>
+            </div>
+            <div class="skill-bar"><div class="skill-fill" id="skillFill"></div></div>
+          </div>
+
+          <div class="palette" id="palette" role="group" aria-label="Chọn màu bút vẽ">
+            <button class="swatch" type="button" data-color="#FF5C93" style="background:#FF5C93" aria-label="Màu hồng dâu" aria-pressed="true"></button>
+            <button class="swatch" type="button" data-color="#FF4D4F" style="background:#FF4D4F" aria-label="Màu đỏ tươi" aria-pressed="false"></button>
+            <button class="swatch" type="button" data-color="#FF922B" style="background:#FF922B" aria-label="Màu cam tươi" aria-pressed="false"></button>
+            <button class="swatch" type="button" data-color="#FCC419" style="background:#FCC419" aria-label="Màu vàng nắng" aria-pressed="false"></button>
+            <button class="swatch" type="button" data-color="#51CF66" style="background:#51CF66" aria-label="Màu xanh lá" aria-pressed="false"></button>
+            <button class="swatch" type="button" data-color="#12B886" style="background:#12B886" aria-label="Màu xanh ngọc" aria-pressed="false"></button>
+            <button class="swatch" type="button" data-color="#339AF0" style="background:#339AF0" aria-label="Màu xanh trời" aria-pressed="false"></button>
+            <button class="swatch" type="button" data-color="#4C6EF5" style="background:#4C6EF5" aria-label="Màu xanh dương đậm" aria-pressed="false"></button>
+            <button class="swatch" type="button" data-color="#9775FA" style="background:#9775FA" aria-label="Màu tím" aria-pressed="false"></button>
+            <button class="swatch" type="button" data-color="#8D5524" style="background:#8D5524" aria-label="Màu nâu sô cô la" aria-pressed="false"></button>
+            <button class="swatch swatch-rainbow" type="button" data-color="rainbow" aria-label="Bút màu cầu vồng" aria-pressed="false" title="Bút cầu vồng">🌈</button>
+          </div>
+        </div>
+
+        <div class="canvas-wrap" id="canvasWrap">
+          <div class="ribbon" id="shapeLabel">⭐ Ngôi sao</div>
+          <svg class="guide" id="guideSvg" viewBox="0 0 1000 1000" aria-hidden="true"></svg>
+          <canvas id="draw" width="1000" height="1000" aria-label="Bé vẽ theo nét chấm ở đây" role="img"></canvas>
+        </div>
+
+        <div class="tools">
+          <button class="btn btn-clear" id="btnClear" type="button">🧽 Xóa</button>
+          <button class="btn btn-next" id="btnNext" type="button">➡️ Hình tiếp</button>
+          <button class="btn btn-done" id="btnDone" type="button">🌟 Con xong rồi!</button>
+        </div>
+
+        <div class="praise" id="praiseBox" aria-live="polite">
+          <div>Con tô theo nét chấm xong là bấm nút xanh nha!<span class="small">Cọ Cọ đang chờ xem tranh của con đó.</span></div>
+        </div>
+      </section>
+    </div>
+
+    <p class="footnote">Mẹo cho bố mẹ: để bé bắt đầu từ Hình tròn hoặc Hình vuông, đi chậm từ dấu ▶ theo từng chấm một.</p>
+  </div>
+
+  <div class="confetti" id="confetti" aria-hidden="true"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      var STORE_KEY = 'art-kids-games-v1';
+      var GAME_ID = 've-theo-net';
+      var TRACE_RADIUS = 75; // generous hit radius on 1000x1000 canvas
+      var PASS_PERCENT = 45;
+
+      var svgNS = 'http://www.w3.org/2000/svg';
+      var guide = document.getElementById('guideSvg');
+      var canvas = document.getElementById('draw');
+      var ctx = canvas.getContext('2d');
+      var catTabsEl = document.getElementById('catTabs');
+      var shapeListEl = document.getElementById('shapeList');
+      var shapeLabel = document.getElementById('shapeLabel');
+      var praiseBox = document.getElementById('praiseBox');
+      var confettiBox = document.getElementById('confetti');
+      var skillPctEl = document.getElementById('skillPct');
+      var skillFillEl = document.getElementById('skillFill');
+      var doneCounterEl = document.getElementById('doneCounter');
+      var soundBtn = document.getElementById('soundBtn');
+
+      var currentCategory = 'fun';
+      var currentShape = 'star';
+      var brushColor = '#FF5C93';
+      var rainbowHue = 0;
+      var drawing = false;
+      var activePointerId = null;
+      var last = null;
+      var hasStroke = false;
+
+      var tracePoints = []; // { x, y, hit }
+      var hitCount = 0;
+      var completedShapes = {};
+
+      var confettiTimer = null;
+      var soundTimers = [];
+
+      // Safe WebAudio helper
+      var audioCtx = null;
+      var soundOn = true;
+
+      function ensureAudio() {
+        try {
+          if (!audioCtx) {
+            var Ctx = window.AudioContext || window.webkitAudioContext;
+            if (Ctx) audioCtx = new Ctx();
+          }
+          if (audioCtx && audioCtx.state === 'suspended') {
+            audioCtx.resume().catch(function () {});
+          }
+        } catch (e) {}
+      }
+
+      function playTone(freq, dur, type, vol) {
+        if (!soundOn) return;
+        try {
+          ensureAudio();
+          if (!audioCtx) return;
+          var osc = audioCtx.createOscillator();
+          var gain = audioCtx.createGain();
+          osc.type = type || 'sine';
+          osc.frequency.value = freq;
+          var t = audioCtx.currentTime;
+          gain.gain.setValueAtTime(0.0001, t);
+          gain.gain.exponentialRampToValueAtTime(vol || 0.13, t + 0.015);
+          gain.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(t);
+          osc.stop(t + dur + 0.03);
+        } catch (e) {}
+      }
+
+      function clearSoundTimers() {
+        for (var i = 0; i < soundTimers.length; i++) {
+          clearTimeout(soundTimers[i]);
+        }
+        soundTimers = [];
+      }
+
+      function playWinMelody() {
+        clearSoundTimers();
+        var notes = [523.25, 659.25, 783.99, 1046.5];
+        for (var i = 0; i < notes.length; i++) {
+          (function (freq, delay) {
+            var id = setTimeout(function () {
+              playTone(freq, 0.18, 'triangle', 0.16);
+            }, delay);
+            soundTimers.push(id);
+          })(notes[i], i * 120);
+        }
+      }
+
+      function toggleSound() {
+        soundOn = !soundOn;
+        soundBtn.textContent = soundOn ? '🔊' : '🔇';
+        soundBtn.setAttribute('aria-pressed', soundOn ? 'true' : 'false');
+        soundBtn.setAttribute('aria-label', soundOn ? 'Tắt âm thanh' : 'Bật âm thanh');
+        if (!soundOn) {
+          clearSoundTimers();
+        } else {
+          playTone(640, 0.08, 'sine', 0.12);
+        }
+      }
+
+      function samplePolygon(pts, samplesPerEdge, closed) {
+        var out = [];
+        var isClosed = closed !== false;
+        var limit = isClosed ? pts.length : pts.length - 1;
+        for (var i = 0; i < limit; i++) {
+          var a = pts[i];
+          var b = pts[(i + 1) % pts.length];
+          for (var s = 0; s < samplesPerEdge; s++) {
+            var t = s / samplesPerEdge;
+            out.push({
+              x: a[0] + (b[0] - a[0]) * t,
+              y: a[1] + (b[1] - a[1]) * t,
+              hit: false
+            });
+          }
+        }
+        if (!isClosed && pts.length > 0) {
+          var end = pts[pts.length - 1];
+          out.push({ x: end[0], y: end[1], hit: false });
+        }
+        return out;
+      }
+
+      function sampleCircle(cx, cy, r, count) {
+        var out = [];
+        for (var i = 0; i < count; i++) {
+          var ang = -Math.PI / 2 + (Math.PI * 2 * i) / count;
+          out.push({
+            x: cx + r * Math.cos(ang),
+            y: cy + r * Math.sin(ang),
+            hit: false
+          });
+        }
+        return out;
+      }
+
+      function sampleSvgPath(d, count, closed) {
+        var out = [];
+        try {
+          var temp = document.createElementNS(svgNS, 'path');
+          temp.setAttribute('d', d);
+          guide.appendChild(temp);
+          var total = temp.getTotalLength();
+          if (total > 0 && count > 0) {
+            var denom = (closed === false && count > 1) ? (count - 1) : count;
+            for (var i = 0; i < count; i++) {
+              var pt = temp.getPointAtLength((total * i) / denom);
+              out.push({ x: pt.x, y: pt.y, hit: false });
+            }
+          }
+          guide.removeChild(temp);
+        } catch (e) {}
+        return out;
+      }
+
+      function addDecorCircle(g, cx, cy, r, fill, stroke, strokeW, opacity) {
+        var c = document.createElementNS(svgNS, 'circle');
+        c.setAttribute('cx', cx);
+        c.setAttribute('cy', cy);
+        c.setAttribute('r', r);
+        c.setAttribute('fill', fill || 'none');
+        if (stroke) {
+          c.setAttribute('stroke', stroke);
+          c.setAttribute('stroke-width', strokeW || '5');
+        }
+        if (opacity !== undefined) c.setAttribute('opacity', String(opacity));
+        g.appendChild(c);
+      }
+
+      function addDecorPath(g, d, stroke, strokeW, opacity) {
+        var p = document.createElementNS(svgNS, 'path');
+        p.setAttribute('d', d);
+        p.setAttribute('fill', 'none');
+        p.setAttribute('stroke', stroke);
+        p.setAttribute('stroke-width', strokeW || '8');
+        p.setAttribute('stroke-linecap', 'round');
+        p.setAttribute('stroke-linejoin', 'round');
+        p.setAttribute('opacity', String(opacity !== undefined ? opacity : 0.35));
+        g.appendChild(p);
+      }
+
+      function addPath(g, d, color) {
+        var p = document.createElementNS(svgNS, 'path');
+        p.setAttribute('d', d);
+        p.setAttribute('fill', 'none');
+        p.setAttribute('stroke', color);
+        p.setAttribute('stroke-width', '18');
+        p.setAttribute('stroke-linecap', 'round');
+        p.setAttribute('stroke-linejoin', 'round');
+        p.setAttribute('stroke-dasharray', '2 34');
+        p.setAttribute('opacity', '0.95');
+        g.appendChild(p);
+        var p2 = document.createElementNS(svgNS, 'path');
+        p2.setAttribute('d', d);
+        p2.setAttribute('fill', 'none');
+        p2.setAttribute('stroke', '#FFFFFF');
+        p2.setAttribute('stroke-width', '8');
+        p2.setAttribute('stroke-linecap', 'round');
+        p2.setAttribute('stroke-linejoin', 'round');
+        p2.setAttribute('stroke-dasharray', '1 35');
+        p2.setAttribute('opacity', '0.9');
+        g.appendChild(p2);
+      }
+
+      function addDots(g, pts, color) {
+        for (var i = 0; i < pts.length; i++) {
+          var c = document.createElementNS(svgNS, 'circle');
+          c.setAttribute('cx', pts[i][0]);
+          c.setAttribute('cy', pts[i][1]);
+          c.setAttribute('r', i === 0 ? 14 : 9);
+          c.setAttribute('fill', i === 0 ? '#7ED957' : color);
+          c.setAttribute('opacity', i === 0 ? '0.95' : '0.35');
+          g.appendChild(c);
+        }
+      }
+
+      function addDotsAlongPath(g, d, count, color, closed) {
+        try {
+          var temp = document.createElementNS(svgNS, 'path');
+          temp.setAttribute('d', d);
+          guide.appendChild(temp);
+          var total = temp.getTotalLength();
+          if (total > 0 && count > 0) {
+            var denom = (closed === false && count > 1) ? (count - 1) : count;
+            for (var i = 0; i < count; i++) {
+              var pt = temp.getPointAtLength((total * i) / denom);
+              var c = document.createElementNS(svgNS, 'circle');
+              c.setAttribute('cx', pt.x);
+              c.setAttribute('cy', pt.y);
+              c.setAttribute('r', 8);
+              c.setAttribute('fill', color);
+              c.setAttribute('opacity', '0.28');
+              g.appendChild(c);
+            }
+          }
+          guide.removeChild(temp);
+        } catch (e) {}
+      }
+
+      function addStart(g, x, y) {
+        var outer = document.createElementNS(svgNS, 'circle');
+        outer.setAttribute('cx', x); outer.setAttribute('cy', y); outer.setAttribute('r', 28);
+        outer.setAttribute('fill', '#66CC52'); outer.setAttribute('opacity', '0.96');
+        g.appendChild(outer);
+        var ring = document.createElementNS(svgNS, 'circle');
+        ring.setAttribute('cx', x); ring.setAttribute('cy', y); ring.setAttribute('r', 36);
+        ring.setAttribute('fill', 'none'); ring.setAttribute('stroke', '#7ED957');
+        ring.setAttribute('stroke-width', '5'); ring.setAttribute('opacity', '0.45');
+        g.appendChild(ring);
+        var t = document.createElementNS(svgNS, 'text');
+        t.setAttribute('x', x + 3); t.setAttribute('y', y + 10);
+        t.setAttribute('text-anchor', 'middle');
+        t.setAttribute('font-size', '28');
+        t.setAttribute('font-family', 'Baloo 2, Nunito, Arial, sans-serif');
+        t.setAttribute('font-weight', '800');
+        t.setAttribute('fill', '#ffffff');
+        t.textContent = '▶';
+        g.appendChild(t);
+      }
+
+      function addSparkle(g, x, y) {
+        var t = document.createElementNS(svgNS, 'text');
+        t.setAttribute('x', x); t.setAttribute('y', y);
+        t.setAttribute('text-anchor', 'middle');
+        t.setAttribute('font-size', '54');
+        t.setAttribute('opacity', '0.24');
+        t.textContent = '✨';
+        g.appendChild(t);
+      }
+
+      var CATEGORIES = [
+        {
+          id: 'basic',
+          emoji: '🔷',
+          name: 'Hình cơ bản',
+          shapes: ['circle', 'square', 'triangle', 'rectangle', 'diamond', 'hexagon']
+        },
+        {
+          id: 'animals',
+          emoji: '🐾',
+          name: 'Động vật',
+          shapes: ['fish', 'butterfly', 'cat', 'turtle', 'bird', 'snail']
+        },
+        {
+          id: 'nature',
+          emoji: '🌸',
+          name: 'Thiên nhiên',
+          shapes: ['sun', 'cloud', 'moon', 'flower', 'pine', 'leaf']
+        },
+        {
+          id: 'fun',
+          emoji: '🚀',
+          name: 'Đồ vật & Vui nhộn',
+          shapes: ['star', 'heart', 'house', 'rocket', 'boat', 'crown']
+        }
+      ];
+
+      var SHAPE_ORDER = [];
+      (function () {
+        for (var ci = 0; ci < CATEGORIES.length; ci++) {
+          SHAPE_ORDER = SHAPE_ORDER.concat(CATEGORIES[ci].shapes);
+        }
+      })();
+
+      var SHAPES = {
+        // ===== 🔷 HÌNH CƠ BẢN (6) =====
+        circle: {
+          category: 'basic',
+          label: '⭕ Hình tròn',
+          shortName: 'Hình tròn',
+          sub: 'Tròn xoe',
+          icon: '<svg viewBox="0 0 40 40" fill="none"><circle cx="20" cy="20" r="13" stroke="#FF922B" stroke-width="2.6" stroke-dasharray="2.5 3"/></svg>',
+          drawGuide: function (g) {
+            var d = 'M 500 190 A 310 310 0 1 1 499.9 190 Z';
+            addPath(g, d, '#FFB86C');
+            addDotsAlongPath(g, d, 42, '#FF922B');
+            addDecorCircle(g, 415, 460, 14, '#FF922B', null, 0, 0.25);
+            addDecorCircle(g, 585, 460, 14, '#FF922B', null, 0, 0.25);
+            addDecorPath(g, 'M 420 555 Q 500 625 580 555', '#FF922B', 10, 0.25);
+            addStart(g, 500, 190);
+            var pts = sampleSvgPath(d, 56);
+            return pts.length ? pts : sampleCircle(500, 500, 310, 56);
+          }
+        },
+        square: {
+          category: 'basic',
+          label: '🟦 Hình vuông',
+          shortName: 'Hình vuông',
+          sub: 'Ngay ngắn',
+          icon: '<svg viewBox="0 0 40 40" fill="none"><rect x="8" y="8" width="24" height="24" rx="2" stroke="#339AF0" stroke-width="2.6" stroke-dasharray="2.5 3"/></svg>',
+          drawGuide: function (g) {
+            var pts = [[210, 210], [790, 210], [790, 790], [210, 790]];
+            var d = 'M 210 210 L 790 210 L 790 790 L 210 790 Z';
+            addPath(g, d, '#74C0FC');
+            addDotsAlongPath(g, d, 40, '#339AF0');
+            addDots(g, pts, '#339AF0');
+            addStart(g, 210, 210);
+            addSparkle(g, 500, 520);
+            return samplePolygon(pts, 14, true);
+          }
+        },
+        triangle: {
+          category: 'basic',
+          label: '🔺 Tam giác',
+          shortName: 'Tam giác',
+          sub: 'Nhọn xinh',
+          icon: '<svg viewBox="0 0 40 40" fill="none"><polygon points="20,6 34,33 6,33" stroke="#51CF66" stroke-width="2.6" stroke-linejoin="round" stroke-dasharray="2.5 3"/></svg>',
+          drawGuide: function (g) {
+            var pts = [[500, 170], [835, 790], [165, 790]];
+            var d = 'M 500 170 L 835 790 L 165 790 Z';
+            addPath(g, d, '#8CE99A');
+            addDotsAlongPath(g, d, 38, '#51CF66');
+            addDots(g, pts, '#51CF66');
+            addStart(g, 500, 170);
+            addSparkle(g, 500, 590);
+            return samplePolygon(pts, 18, true);
+          }
+        },
+        rectangle: {
+          category: 'basic',
+          label: '📐 Hình chữ nhật',
+          shortName: 'Hình chữ nhật',
+          sub: 'Dài xinh',
+          icon: '<svg viewBox="0 0 40 40" fill="none"><rect x="5" y="11" width="30" height="18" rx="2" stroke="#15AABF" stroke-width="2.6" stroke-dasharray="2.5 3"/></svg>',
+          drawGuide: function (g) {
+            var pts = [[150, 285], [850, 285], [850, 715], [150, 715]];
+            var d = 'M 150 285 L 850 285 L 850 715 L 150 715 Z';
+            addPath(g, d, '#66D9E8');
+            addDotsAlongPath(g, d, 42, '#15AABF');
+            addDots(g, pts, '#15AABF');
+            addDecorCircle(g, 410, 470, 13, '#15AABF', null, 0, 0.24);
+            addDecorCircle(g, 590, 470, 13, '#15AABF', null, 0, 0.24);
+            addDecorPath(g, 'M 435 550 Q 500 605 565 550', '#15AABF', 10, 0.24);
+            addStart(g, 150, 285);
+            var sampled = sampleSvgPath(d, 56);
+            return sampled.length ? sampled : samplePolygon(pts, 14, true);
+          }
+        },
+        diamond: {
+          category: 'basic',
+          label: '🔷 Hình thoi',
+          shortName: 'Hình thoi',
+          sub: 'Lấp lánh',
+          icon: '<svg viewBox="0 0 40 40" fill="none"><polygon points="20,5 34,20 20,35 6,20" stroke="#7950F2" stroke-width="2.6" stroke-linejoin="round" stroke-dasharray="2.5 3"/></svg>',
+          drawGuide: function (g) {
+            var pts = [[500, 150], [820, 500], [500, 850], [180, 500]];
+            var d = 'M 500 150 L 820 500 L 500 850 L 180 500 Z';
+            addPath(g, d, '#B197FC');
+            addDotsAlongPath(g, d, 40, '#7950F2');
+            addDots(g, pts, '#7950F2');
+            addDecorPath(g, 'M 500 290 L 680 500 L 500 710 L 320 500 Z', '#9775FA', 8, 0.18);
+            addStart(g, 500, 150);
+            addSparkle(g, 500, 520);
+            return samplePolygon(pts, 14, true);
+          }
+        },
+        hexagon: {
+          category: 'basic',
+          label: '⬡ Hình lục giác',
+          shortName: 'Hình lục giác',
+          sub: 'Tổ ong',
+          icon: '<svg viewBox="0 0 40 40" fill="none"><polygon points="20,5 33,12.5 33,27.5 20,35 7,27.5 7,12.5" stroke="#F08C00" stroke-width="2.5" stroke-linejoin="round" stroke-dasharray="2.5 3"/></svg>',
+          drawGuide: function (g) {
+            var cx = 500, cy = 500, R = 330;
+            var pts = [];
+            var innerPts = [];
+            for (var i = 0; i < 6; i++) {
+              var ang = -Math.PI / 2 + (i * Math.PI) / 3;
+              pts.push([cx + R * Math.cos(ang), cy + R * Math.sin(ang)]);
+              innerPts.push([cx + 150 * Math.cos(ang), cy + 150 * Math.sin(ang)]);
+            }
+            var d = 'M ' + pts.map(function (p) { return p[0].toFixed(1) + ' ' + p[1].toFixed(1); }).join(' L ') + ' Z';
+            var innerD = 'M ' + innerPts.map(function (p) { return p[0].toFixed(1) + ' ' + p[1].toFixed(1); }).join(' L ') + ' Z';
+            addPath(g, d, '#FFD43B');
+            addDotsAlongPath(g, d, 42, '#F08C00');
+            addDots(g, pts, '#F08C00');
+            addDecorPath(g, innerD, '#F08C00', 8, 0.2);
+            addStart(g, pts[0][0], pts[0][1]);
+            addSparkle(g, 500, 520);
+            return samplePolygon(pts, 10, true);
+          }
+        },
+
+        // ===== 🐾 ĐỘNG VẬT (6) =====
+        fish: {
+          category: 'animals',
+          label: '🐟 Con cá',
+          shortName: 'Con cá',
+          sub: 'Bơi bơi',
+          icon: '<svg viewBox="0 0 40 40" fill="none"><path d="M31 20 C26.5 13 20 10.5 13 12.5 C8.5 13.8 6 16.8 5 20 C6 23.2 8.5 26.2 13 27.5 C20 29.5 26.5 27 31 20 Z M31 20 L36 14 V26 Z" stroke="#4FC3F7" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="2.5 3"/><circle cx="11.5" cy="18" r="1.5" fill="#4FC3F7"/></svg>',
+          drawGuide: function (g) {
+            var body = 'M 790 500 C 700 320 560 230 390 250 C 250 268 160 360 130 500 C 160 640 250 732 390 750 C 560 770 700 680 790 500 Z';
+            var tail1 = 'M 790 500 L 900 350 L 920 500 L 900 650 Z';
+            var finTop = 'M 430 255 C 470 170 560 150 610 190';
+            var finBot = 'M 430 745 C 470 830 560 850 610 810';
+            var smile = 'M 210 540 C 235 570 275 575 300 555';
+            addPath(g, body, '#A9E4FF');
+            addPath(g, tail1, '#A9E4FF');
+            addPath(g, finTop, '#A9E4FF');
+            addPath(g, finBot, '#A9E4FF');
+            addDecorPath(g, smile, '#4FC3F7', 10, 0.55);
+            addDotsAlongPath(g, body, 40, '#4FC3F7');
+            addDotsAlongPath(g, tail1, 18, '#4FC3F7');
+            addDotsAlongPath(g, finTop, 10, '#7DD3FC', false);
+            addDotsAlongPath(g, finBot, 10, '#7DD3FC', false);
+
+            addDecorCircle(g, 270, 430, 26, '#fff', '#7EC8F2', 6, 1);
+            addDecorCircle(g, 280, 425, 12, '#3b6f8f', null, 0, 1);
+            addDecorCircle(g, 286, 419, 4, '#fff', null, 0, 1);
+            addStart(g, 130, 500);
+
+            var pts = []
+              .concat(sampleSvgPath(body, 40))
+              .concat(sampleSvgPath(tail1, 16))
+              .concat(sampleSvgPath(finTop, 6, false))
+              .concat(sampleSvgPath(finBot, 6, false));
+            if (!pts.length) {
+              pts = samplePolygon([
+                [130, 500], [390, 250], [790, 500], [900, 350], [900, 650], [790, 500], [390, 750]
+              ], 6, true);
+            }
+            return pts;
+          }
+        },
+        butterfly: {
+          category: 'animals',
+          label: '🦋 Bướm xinh',
+          shortName: 'Bướm xinh',
+          sub: 'Bay lượn',
+          icon: '<svg viewBox="0 0 40 40" fill="none"><ellipse cx="20" cy="21" rx="2.4" ry="9" stroke="#AE3EC9" stroke-width="2"/><path d="M18 15 C12 7 5 9 6 16 C6.5 20 10.5 22 14.5 22 C9 24 7.5 30 11 33 C14 35.5 18 32 18.5 26 M22 15 C28 7 35 9 34 16 C33.5 20 29.5 22 25.5 22 C31 24 32.5 30 29 33 C26 35.5 22 32 21.5 26" stroke="#E64980" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="2.4 2.8"/></svg>',
+          drawGuide: function (g) {
+            var body = 'M 500 300 C 535 300 542 380 540 520 C 538 660 525 745 500 745 C 475 745 462 660 460 520 C 458 380 465 300 500 300 Z';
+            var leftWing = 'M 465 385 C 345 190 135 210 145 385 C 152 475 245 520 345 525 C 215 555 170 675 245 765 C 325 845 450 760 468 625';
+            var rightWing = 'M 535 385 C 655 190 865 210 855 385 C 848 475 755 520 655 525 C 785 555 830 675 755 765 C 675 845 550 760 532 625';
+            addPath(g, leftWing, '#FAA2C1');
+            addPath(g, rightWing, '#FAA2C1');
+            addPath(g, body, '#DA77F2');
+            addDotsAlongPath(g, leftWing, 28, '#E64980', false);
+            addDotsAlongPath(g, rightWing, 28, '#E64980', false);
+            addDotsAlongPath(g, body, 18, '#AE3EC9');
+
+            addDecorPath(g, 'M 485 305 Q 445 210 390 200', '#AE3EC9', 10, 0.42);
+            addDecorCircle(g, 390, 200, 14, '#F783AC', null, 0, 0.45);
+            addDecorPath(g, 'M 515 305 Q 555 210 610 200', '#AE3EC9', 10, 0.42);
+            addDecorCircle(g, 610, 200, 14, '#F783AC', null, 0, 0.45);
+            addDecorCircle(g, 275, 385, 42, '#FFF0F6', '#F783AC', 7, 0.42);
+            addDecorCircle(g, 725, 385, 42, '#FFF0F6', '#F783AC', 7, 0.42);
+            addDecorCircle(g, 310, 675, 30, '#FFF9DB', '#FFD43B', 7, 0.42);
+            addDecorCircle(g, 690, 675, 30, '#FFF9DB', '#FFD43B', 7, 0.42);
+            addStart(g, 500, 300);
+
+            var pts = []
+              .concat(sampleSvgPath(body, 16))
+              .concat(sampleSvgPath(leftWing, 24, false))
+              .concat(sampleSvgPath(rightWing, 24, false));
+            if (!pts.length) {
+              pts = samplePolygon([
+                [500, 300], [540, 520], [500, 745], [460, 520],
+                [145, 385], [345, 525], [245, 765],
+                [855, 385], [655, 525], [755, 765]
+              ], 6, false);
+            }
+            return pts;
+          }
+        },
+        cat: {
+          category: 'animals',
+          label: '🐱 Mèo con',
+          shortName: 'Mèo con',
+          sub: 'Meo meo',
+          icon: '<svg viewBox="0 0 40 40" fill="none"><path d="M10 8 L15.5 14 Q20 13 24.5 14 L30 8 L31.5 17 C34.5 21 34 28 29.5 31.5 C26.5 34 23.5 35 20 35 C16.5 35 13.5 34 10.5 31.5 C6 28 5.5 21 8.5 17 Z" stroke="#F76707" stroke-width="2.2" stroke-linejoin="round" stroke-dasharray="2.4 2.8"/><circle cx="15" cy="22" r="1.4" fill="#F76707"/><circle cx="25" cy="22" r="1.4" fill="#F76707"/></svg>',
+          drawGuide: function (g) {
+            var head = 'M 255 165 L 395 335 Q 500 310 605 335 L 745 165 L 785 390 C 860 475 855 640 765 740 C 690 820 595 850 500 850 C 405 850 310 820 235 740 C 145 640 140 475 215 390 Z';
+            addPath(g, head, '#FFC078');
+            addDotsAlongPath(g, head, 48, '#F76707');
+
+            addDecorPath(g, 'M 275 235 L 350 330 L 250 365 Z', '#FFA8A8', 8, 0.35);
+            addDecorPath(g, 'M 725 235 L 650 330 L 750 365 Z', '#FFA8A8', 8, 0.35);
+            addDecorCircle(g, 375, 535, 28, '#5C3D2E', null, 0, 0.3);
+            addDecorCircle(g, 384, 526, 9, '#fff', null, 0, 0.85);
+            addDecorCircle(g, 625, 535, 28, '#5C3D2E', null, 0, 0.3);
+            addDecorCircle(g, 634, 526, 9, '#fff', null, 0, 0.85);
+            addDecorPath(g, 'M 472 600 L 528 600 L 500 632 Z', '#FF6B6B', 9, 0.45);
+            addDecorPath(g, 'M 500 632 Q 465 680 425 655', '#E8590C', 9, 0.35);
+            addDecorPath(g, 'M 500 632 Q 535 680 575 655', '#E8590C', 9, 0.35);
+            addDecorPath(g, 'M 255 585 L 135 565 M 250 625 L 130 630 M 265 665 L 155 695', '#F76707', 8, 0.3);
+            addDecorPath(g, 'M 745 585 L 865 565 M 750 625 L 870 630 M 735 665 L 845 695', '#F76707', 8, 0.3);
+            addStart(g, 255, 165);
+
+            var pts = sampleSvgPath(head, 60);
+            if (!pts.length) {
+              pts = samplePolygon([
+                [255, 165], [395, 335], [605, 335], [745, 165],
+                [785, 390], [820, 600], [500, 850], [180, 600], [215, 390]
+              ], 7, true);
+            }
+            return pts;
+          }
+        },
+        turtle: {
+          category: 'animals',
+          label: '🐢 Con rùa',
+          shortName: 'Con rùa',
+          sub: 'Chậm rãi',
+          icon: '<svg viewBox="0 0 40 40" fill="none"><path d="M7 25 C7 14 13 10 20 10 C27 10 30 15 30 25 Z M30 21 C33 17 36.5 18 36.5 21.5 C36.5 24.5 33.5 26 30 25 M11 25 V31 H15 V25 M23 25 V31 H27 V25" stroke="#2F9E44" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="2.4 2.8"/></svg>',
+          drawGuide: function (g) {
+            var shell = 'M 210 620 C 210 345 360 250 515 250 C 670 250 755 365 755 620 Z';
+            var head = 'M 745 505 C 805 425 895 440 905 515 C 915 585 845 630 755 615';
+            var legLeft = 'M 285 620 L 265 745 C 265 775 355 775 360 745 L 375 620';
+            var legRight = 'M 575 620 L 585 745 C 590 775 680 775 680 745 L 665 620';
+            addPath(g, shell, '#69DB7C');
+            addPath(g, head, '#8CE99A');
+            addPath(g, legLeft, '#8CE99A');
+            addPath(g, legRight, '#8CE99A');
+            addDotsAlongPath(g, shell, 36, '#2F9E44');
+            addDotsAlongPath(g, head, 12, '#40C057', false);
+            addDotsAlongPath(g, legLeft, 10, '#40C057', false);
+            addDotsAlongPath(g, legRight, 10, '#40C057', false);
+
+            addDecorPath(g, 'M 210 585 Q 145 580 130 550 Q 155 620 210 618', '#40C057', 10, 0.42);
+            addDecorPath(g, 'M 235 535 Q 485 510 735 535', '#2F9E44', 8, 0.24);
+            addDecorPath(g, 'M 380 295 L 350 525 M 575 280 L 605 525 M 370 405 L 590 405', '#2F9E44', 8, 0.24);
+            addDecorCircle(g, 845, 505, 16, '#2B8A3E', null, 0, 0.45);
+            addDecorCircle(g, 850, 500, 5, '#fff', null, 0, 0.9);
+            addDecorPath(g, 'M 835 562 Q 868 578 892 554', '#2B8A3E', 8, 0.4);
+            addStart(g, 210, 620);
+
+            var pts = []
+              .concat(sampleSvgPath(shell, 36))
+              .concat(sampleSvgPath(head, 12, false))
+              .concat(sampleSvgPath(legLeft, 8, false))
+              .concat(sampleSvgPath(legRight, 8, false));
+            if (!pts.length) {
+              pts = samplePolygon([
+                [210, 620], [320, 310], [515, 250], [720, 360], [755, 620],
+                [895, 515], [630, 765], [315, 765]
+              ], 8, true);
+            }
+            return pts;
+          }
+        },
+        bird: {
+          category: 'animals',
+          label: '🐦 Chú chim nhỏ',
+          shortName: 'Chú chim nhỏ',
+          sub: 'Hót líu lo',
+          icon: '<svg viewBox="0 0 40 40" fill="none"><path d="M24 9 C29 9 31.5 13 30.5 18 C29.5 24 24.5 28 18 27.5 C13 27 9.5 24.5 8.5 21.5 L4.5 18.5 L10 18 C12 15.5 15.5 15 18.5 15.5 C19.5 11.5 21.5 9 24 9 Z M30.5 13.5 L35.5 15 L31 16.5" stroke="#228BE6" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="2.4 2.8"/><circle cx="26" cy="13.5" r="1.4" fill="#228BE6"/></svg>',
+          drawGuide: function (g) {
+            var body = 'M 610 225 C 725 225 785 320 765 445 C 745 595 620 690 465 685 C 335 680 245 615 215 545 L 115 470 L 250 455 C 295 395 390 375 465 385 C 485 280 535 225 610 225 Z';
+            var wing = 'M 415 470 C 485 425 605 450 615 530 C 565 590 455 585 415 470 Z';
+            var beak = 'M 758 328 L 875 362 L 768 396';
+            addPath(g, body, '#74C0FC');
+            addPath(g, wing, '#A5D8FF');
+            addPath(g, beak, '#FFD43B');
+            addDotsAlongPath(g, body, 42, '#228BE6');
+            addDotsAlongPath(g, wing, 14, '#339AF0');
+            addDotsAlongPath(g, beak, 6, '#F08C00', false);
+
+            addDecorCircle(g, 655, 325, 22, '#fff', '#228BE6', 6, 0.9);
+            addDecorCircle(g, 662, 323, 10, '#1C7ED6', null, 0, 0.9);
+            addDecorCircle(g, 666, 319, 3.5, '#fff', null, 0, 1);
+            addDecorCircle(g, 682, 385, 18, '#FFA8A8', null, 0, 0.3);
+            addDecorPath(g, 'M 480 685 L 480 795 M 480 795 L 440 825 M 480 795 L 520 825', '#FF922B', 10, 0.45);
+            addDecorPath(g, 'M 580 680 L 580 795 M 580 795 L 540 825 M 580 795 L 620 825', '#FF922B', 10, 0.45);
+            addStart(g, 610, 225);
+
+            var pts = []
+              .concat(sampleSvgPath(body, 42))
+              .concat(sampleSvgPath(wing, 14))
+              .concat(sampleSvgPath(beak, 6, false));
+            if (!pts.length) {
+              pts = samplePolygon([
+                [610, 225], [765, 360], [650, 650], [320, 640], [115, 470], [465, 385]
+              ], 10, true);
+            }
+            return pts;
+          }
+        },
+        snail: {
+          category: 'animals',
+          label: '🐌 Ốc sên xoắn',
+          shortName: 'Ốc sên xoắn',
+          sub: 'Xoắn ốc',
+          icon: '<svg viewBox="0 0 40 40" fill="none"><path d="M16 19 C16 16 20 16 20 19 C20 23 13 24 13 19 C13 13 23 12 24 19 C25 25 19 29 14 28" stroke="#F76707" stroke-width="2.2" stroke-linecap="round"/><path d="M6 28 H29 C33 28 34.5 25 33.5 21.5 C32.5 18.5 29.5 18 28 20.5" stroke="#20C997" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="2.4 2.8"/><circle cx="32" cy="14" r="1.4" fill="#20C997"/></svg>',
+          drawGuide: function (g) {
+            var cx = 415, cy = 485, maxR = 225, steps = 64;
+            var spiralPts = [];
+            for (var i = 0; i <= steps; i++) {
+              var t = i / steps;
+              var ang = Math.PI / 2 + 4 * Math.PI * t;
+              var r = maxR * t;
+              spiralPts.push([cx + r * Math.cos(ang), cy + r * Math.sin(ang)]);
+            }
+            var spiralD = 'M ' + spiralPts.map(function (p) { return p[0].toFixed(1) + ' ' + p[1].toFixed(1); }).join(' L ');
+            var body = 'M 155 710 L 725 710 C 815 710 855 645 835 555 C 815 475 745 455 705 510 C 675 555 670 620 635 645';
+
+            addPath(g, spiralD, '#FFB067');
+            addPath(g, body, '#96F2D7');
+            addDotsAlongPath(g, spiralD, 36, '#F76707', false);
+            addDotsAlongPath(g, body, 22, '#20C997', false);
+
+            addDecorPath(g, 'M 775 480 L 795 390', '#20C997', 10, 0.5);
+            addDecorCircle(g, 795, 375, 22, '#fff', '#20C997', 6, 0.85);
+            addDecorCircle(g, 799, 373, 9, '#0CA678', null, 0, 0.9);
+            addDecorPath(g, 'M 815 505 L 860 420', '#20C997', 10, 0.5);
+            addDecorCircle(g, 865, 405, 22, '#fff', '#20C997', 6, 0.85);
+            addDecorCircle(g, 869, 403, 9, '#0CA678', null, 0, 0.9);
+            addDecorPath(g, 'M 760 595 Q 800 622 828 588', '#0CA678', 9, 0.45);
+            addStart(g, cx, cy);
+
+            var pts = []
+              .concat(sampleSvgPath(spiralD, 40, false))
+              .concat(sampleSvgPath(body, 22, false));
+            if (!pts.length) {
+              pts = samplePolygon(spiralPts, 1, false).concat(samplePolygon([
+                [155, 710], [725, 710], [835, 555], [705, 510], [635, 645]
+              ], 4, false));
+            }
+            return pts;
+          }
+        },
+
+        // ===== 🌸 THIÊN NHIÊN (6) =====
+        sun: {
+          category: 'nature',
+          label: '☀️ Mặt trời',
+          shortName: 'Mặt trời',
+          sub: 'Tỏa nắng',
+          icon: '<svg viewBox="0 0 40 40" fill="none"><circle cx="20" cy="20" r="8.5" stroke="#FFA94D" stroke-width="2.4" stroke-dasharray="2.2 2.5"/><path d="M20 4V8M20 32V36M4 20H8M32 20H36M8.7 8.7L11.5 11.5M28.5 28.5L31.3 31.3M31.3 8.7L28.5 11.5M11.5 28.5L8.7 31.3" stroke="#FFA94D" stroke-width="2.4" stroke-linecap="round"/></svg>',
+          drawGuide: function (g) {
+            var cx = 500, cy = 500, r = 205;
+            var circleD = 'M 500 295 A 205 205 0 1 1 499.9 295 Z';
+            addPath(g, circleD, '#FFD43B');
+            addDotsAlongPath(g, circleD, 32, '#FAB005');
+
+            var allPts = sampleSvgPath(circleD, 36);
+            if (!allPts.length) allPts = sampleCircle(cx, cy, r, 36);
+
+            for (var i = 0; i < 8; i++) {
+              var ang = -Math.PI / 2 + (i * Math.PI) / 4;
+              var x1 = cx + 265 * Math.cos(ang);
+              var y1 = cy + 265 * Math.sin(ang);
+              var x2 = cx + 380 * Math.cos(ang);
+              var y2 = cy + 380 * Math.sin(ang);
+              var rayD = 'M ' + x1.toFixed(1) + ' ' + y1.toFixed(1) + ' L ' + x2.toFixed(1) + ' ' + y2.toFixed(1);
+              addPath(g, rayD, '#FFCC66');
+              addDotsAlongPath(g, rayD, 4, '#FF922B', false);
+              allPts = allPts.concat(samplePolygon([[x1, y1], [x2, y2]], 3, false));
+            }
+            addDecorCircle(g, 435, 470, 14, '#E8590C', null, 0, 0.25);
+            addDecorCircle(g, 565, 470, 14, '#E8590C', null, 0, 0.25);
+            addDecorPath(g, 'M 442 542 Q 500 595 558 542', '#E8590C', 10, 0.25);
+            addStart(g, 500, 295);
+            return allPts;
+          }
+        },
+        cloud: {
+          category: 'nature',
+          label: '☁️ Đám mây',
+          shortName: 'Đám mây',
+          sub: 'Bồng bềnh',
+          icon: '<svg viewBox="0 0 40 40" fill="none"><path d="M11 28 C7 28 5 24.5 7.5 21.5 C7 16.5 12 13 16.5 15 C19 10.5 26 11 28 15.5 C33 15.5 36 19.5 34.5 24 C33.5 27 30.5 28 27 28 Z" stroke="#4DABF7" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="2.5 3"/></svg>',
+          drawGuide: function (g) {
+            var d = 'M 255 685 C 145 685 105 570 185 495 C 175 370 295 295 405 350 C 460 235 630 240 675 355 C 795 350 880 455 840 570 C 815 650 740 685 655 685 Z';
+            addPath(g, d, '#99E9F2');
+            addDotsAlongPath(g, d, 46, '#22B8CF');
+            addDecorCircle(g, 430, 520, 13, '#15AABF', null, 0, 0.28);
+            addDecorCircle(g, 570, 520, 13, '#15AABF', null, 0, 0.28);
+            addDecorPath(g, 'M 455 568 Q 500 605 545 568', '#15AABF', 9, 0.28);
+            addStart(g, 255, 685);
+            var pts = sampleSvgPath(d, 58);
+            if (!pts.length) {
+              pts = samplePolygon([
+                [255, 685], [150, 570], [220, 390], [405, 350],
+                [560, 260], [720, 360], [840, 540], [660, 685]
+              ], 7, true);
+            }
+            return pts;
+          }
+        },
+        moon: {
+          category: 'nature',
+          label: '🌙 Trăng khuyết',
+          shortName: 'Trăng khuyết',
+          sub: 'Ngủ ngon',
+          icon: '<svg viewBox="0 0 40 40" fill="none"><path d="M28 8 A13.5 13.5 0 1 0 28 32 C14.5 29.5 14.5 10.5 28 8 Z" stroke="#FAB005" stroke-width="2.5" stroke-linejoin="round" stroke-dasharray="2.5 3"/></svg>',
+          drawGuide: function (g) {
+            var d = 'M 730 210 A 335 335 0 1 0 730 790 C 370 730 370 270 730 210 Z';
+            addPath(g, d, '#FFE066');
+            addDotsAlongPath(g, d, 46, '#FAB005');
+
+            addDecorPath(g, 'M 330 455 Q 360 482 390 455', '#E67700', 9, 0.35);
+            addDecorPath(g, 'M 335 538 Q 370 570 402 538', '#E67700', 9, 0.35);
+            addDecorPath(g, 'M 675 390 L 688 422 L 722 425 L 696 447 L 704 480 L 675 462 L 646 480 L 654 447 L 628 425 L 662 422 Z', '#FCC419', 6, 0.3);
+            addDecorPath(g, 'M 770 535 L 779 557 L 802 559 L 784 574 L 790 597 L 770 584 L 750 597 L 756 574 L 738 559 L 761 557 Z', '#FCC419', 6, 0.25);
+            addStart(g, 730, 210);
+
+            var pts = sampleSvgPath(d, 56);
+            if (!pts.length) {
+              pts = samplePolygon([
+                [730, 210], [490, 175], [275, 320], [228, 500],
+                [275, 680], [490, 825], [730, 790], [460, 500]
+              ], 7, true);
+            }
+            return pts;
+          }
+        },
+        flower: {
+          category: 'nature',
+          label: '🌸 Bông hoa',
+          shortName: 'Bông hoa',
+          sub: 'Nở rộ',
+          icon: '<svg viewBox="0 0 40 40" fill="none"><circle cx="20" cy="20" r="4.5" stroke="#FAB005" stroke-width="2.2"/><path d="M16.5 16 C11 6 29 6 23.5 16 C34 11 36 27 24.5 22 C31 32 19 37 20 25.5 C19 37 9 32 15.5 22 C4 27 6 11 16.5 16 Z" stroke="#F06595" stroke-width="2.2" stroke-linejoin="round" stroke-dasharray="2.4 2.8"/></svg>',
+          drawGuide: function (g) {
+            var cx = 500, cy = 500, rVal = 148, rCtrl = 465;
+            var parts = [];
+            var startX = 0, startY = 0;
+            for (var i = 0; i < 5; i++) {
+              var ang = -Math.PI / 2 + i * (Math.PI * 2 / 5);
+              var a0 = ang - Math.PI / 5;
+              var a1 = ang + Math.PI / 5;
+              var x0 = cx + rVal * Math.cos(a0);
+              var y0 = cy + rVal * Math.sin(a0);
+              var c1x = cx + rCtrl * Math.cos(ang - 0.52);
+              var c1y = cy + rCtrl * Math.sin(ang - 0.52);
+              var c2x = cx + rCtrl * Math.cos(ang + 0.52);
+              var c2y = cy + rCtrl * Math.sin(ang + 0.52);
+              var x1 = cx + rVal * Math.cos(a1);
+              var y1 = cy + rVal * Math.sin(a1);
+              if (i === 0) {
+                startX = x0;
+                startY = y0;
+                parts.push('M ' + x0.toFixed(1) + ' ' + y0.toFixed(1));
+              }
+              parts.push('C ' + c1x.toFixed(1) + ' ' + c1y.toFixed(1) + ' ' + c2x.toFixed(1) + ' ' + c2y.toFixed(1) + ' ' + x1.toFixed(1) + ' ' + y1.toFixed(1));
+            }
+            var petalsD = parts.join(' ') + ' Z';
+            var centerD = 'M 500 375 A 125 125 0 1 1 499.9 375 Z';
+
+            addPath(g, petalsD, '#FF9EBB');
+            addPath(g, centerD, '#FFD43B');
+            addDotsAlongPath(g, petalsD, 45, '#F06595');
+            addDotsAlongPath(g, centerD, 18, '#FAB005');
+
+            addDecorCircle(g, 458, 480, 12, '#E8590C', null, 0, 0.32);
+            addDecorCircle(g, 542, 480, 12, '#E8590C', null, 0, 0.32);
+            addDecorPath(g, 'M 462 528 Q 500 562 538 528', '#E8590C', 9, 0.32);
+            addStart(g, startX, startY);
+
+            var pts = []
+              .concat(sampleSvgPath(petalsD, 46))
+              .concat(sampleSvgPath(centerD, 16));
+            if (!pts.length) {
+              pts = sampleCircle(500, 500, 300, 44).concat(sampleCircle(500, 500, 125, 16));
+            }
+            return pts;
+          }
+        },
+        pine: {
+          category: 'nature',
+          label: '🌲 Cây thông',
+          shortName: 'Cây thông',
+          sub: 'Xanh tươi',
+          icon: '<svg viewBox="0 0 40 40" fill="none"><path d="M20 5 L27 14 H23 L30 22 H25 L33 30 H7 L15 22 H10 L17 14 H13 Z M17.5 30 V35 H22.5 V30" stroke="#2F9E44" stroke-width="2.2" stroke-linejoin="round" stroke-dasharray="2.4 2.8"/></svg>',
+          drawGuide: function (g) {
+            var treePts = [
+              [500, 130], [655, 345], [575, 345], [740, 545], [640, 545],
+              [825, 745], [175, 745], [360, 545], [260, 545], [425, 345], [345, 345]
+            ];
+            var treeD = 'M ' + treePts.map(function (p) { return p[0] + ' ' + p[1]; }).join(' L ') + ' Z';
+            var trunkPts = [[440, 745], [440, 865], [560, 865], [560, 745]];
+            var trunkD = 'M 440 745 L 440 865 L 560 865 L 560 745';
+
+            addPath(g, treeD, '#69DB7C');
+            addPath(g, trunkD, '#D9A066');
+            addDotsAlongPath(g, treeD, 48, '#2F9E44');
+            addDotsAlongPath(g, trunkD, 12, '#A66321', false);
+
+            addDecorCircle(g, 500, 290, 20, '#FF8787', null, 0, 0.35);
+            addDecorCircle(g, 435, 475, 20, '#FFD43B', null, 0, 0.38);
+            addDecorCircle(g, 565, 475, 20, '#74C0FC', null, 0, 0.38);
+            addDecorCircle(g, 360, 665, 22, '#FFD43B', null, 0, 0.38);
+            addDecorCircle(g, 500, 665, 22, '#FF8787', null, 0, 0.35);
+            addDecorCircle(g, 640, 665, 22, '#74C0FC', null, 0, 0.38);
+            addStart(g, 500, 130);
+
+            var pts = sampleSvgPath(treeD, 50);
+            if (!pts.length) pts = samplePolygon(treePts, 5, true);
+            return pts.concat(samplePolygon(trunkPts, 4, false));
+          }
+        },
+        leaf: {
+          category: 'nature',
+          label: '🍃 Chiếc lá',
+          shortName: 'Chiếc lá',
+          sub: 'Mát xanh',
+          icon: '<svg viewBox="0 0 40 40" fill="none"><path d="M20 5 C31 11 33 23 20 31 C7 23 9 11 20 5 Z M20 11 V31 Q20 35 16 36.5" stroke="#37B24D" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="2.4 2.8"/></svg>',
+          drawGuide: function (g) {
+            var blade = 'M 500 140 C 745 275 805 555 500 745 C 195 555 255 275 500 140 Z';
+            var stem = 'M 500 260 L 500 745 Q 500 835 435 870';
+            addPath(g, blade, '#8CE99A');
+            addPath(g, stem, '#69DB7C');
+            addDotsAlongPath(g, blade, 42, '#37B24D');
+            addDotsAlongPath(g, stem, 16, '#2B8A3E', false);
+
+            addDecorPath(g, 'M 500 420 L 625 355 M 500 420 L 375 355', '#37B24D', 9, 0.3);
+            addDecorPath(g, 'M 500 560 L 640 495 M 500 560 L 360 495', '#37B24D', 9, 0.3);
+            addStart(g, 500, 140);
+
+            var pts = []
+              .concat(sampleSvgPath(blade, 44))
+              .concat(sampleSvgPath(stem, 16, false));
+            if (!pts.length) {
+              pts = samplePolygon([
+                [500, 140], [705, 440], [500, 745], [295, 440]
+              ], 10, true).concat(samplePolygon([[500, 260], [500, 745], [435, 870]], 7, false));
+            }
+            return pts;
+          }
+        },
+
+        // ===== 🚀 ĐỒ VẬT & VUI NHỘN (6) =====
+        star: {
+          category: 'fun',
+          label: '⭐ Ngôi sao',
+          shortName: 'Ngôi sao',
+          sub: 'Lấp lánh',
+          icon: '<svg viewBox="0 0 40 40" fill="none"><path d="M20 4 L24.2 14 L35 15 L26.8 22.6 L29.4 33 L20 26.6 L10.6 33 L13.2 22.6 L5 15 L15.8 14 Z" stroke="#FFB300" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="2.5 3"/></svg>',
+          drawGuide: function (g) {
+            var cx = 500, cy = 520, R = 320, r = 135;
+            var pts = [];
+            for (var i = 0; i < 10; i++) {
+              var ang = -Math.PI / 2 + i * Math.PI / 5;
+              var rad = (i % 2 === 0) ? R : r;
+              pts.push([cx + rad * Math.cos(ang), cy + rad * Math.sin(ang)]);
+            }
+            var d = 'M ' + pts.map(function (p) { return p[0].toFixed(1) + ' ' + p[1].toFixed(1); }).join(' L ') + ' Z';
+            addPath(g, d, '#FFCC66');
+            addDots(g, pts, '#FFB300');
+            addStart(g, pts[0][0], pts[0][1]);
+            addSparkle(g, 500, 520);
+            return samplePolygon(pts, 6, true);
+          }
+        },
+        heart: {
+          category: 'fun',
+          label: '💗 Trái tim',
+          shortName: 'Trái tim',
+          sub: 'Thương thương',
+          icon: '<svg viewBox="0 0 40 40" fill="none"><path d="M20 33 C20 33 6 24.5 6 15.5 C6 10.5 10 7 14.5 7 C17.2 7 19.1 8.4 20 10 C20.9 8.4 22.8 7 25.5 7 C30 7 34 10.5 34 15.5 C34 24.5 20 33 20 33 Z" stroke="#FF6FA5" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="2.5 3"/></svg>',
+          drawGuide: function (g) {
+            var d = 'M 500 830 C 500 830 140 590 140 360 C 140 210 255 120 380 120 C 455 120 500 165 500 230 C 500 165 545 120 620 120 C 745 120 860 210 860 360 C 860 590 500 830 500 830 Z';
+            addPath(g, d, '#FFB3CC');
+            addDotsAlongPath(g, d, 46, '#FF6FA5');
+            addStart(g, 500, 230);
+            addSparkle(g, 500, 430);
+            var pts = sampleSvgPath(d, 60);
+            if (!pts.length) {
+              pts = samplePolygon([
+                [500, 230], [620, 120], [820, 220], [860, 380], [720, 620],
+                [500, 830], [280, 620], [140, 380], [180, 220], [380, 120]
+              ], 5, true);
+            }
+            return pts;
+          }
+        },
+        house: {
+          category: 'fun',
+          label: '🏠 Ngôi nhà',
+          shortName: 'Ngôi nhà',
+          sub: 'Ấm áp',
+          icon: '<svg viewBox="0 0 40 40" fill="none"><path d="M6 19 L20 7 L34 19 M10 19 V34 H30 V19" stroke="#FF8A5B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="2.5 3"/></svg>',
+          drawGuide: function (g) {
+            var roofPts = [[165, 445], [500, 165], [835, 445]];
+            var roofD = 'M 165 445 L 500 165 L 835 445 Z';
+            var wallPts = [[235, 445], [235, 825], [765, 825], [765, 445]];
+            var wallD = 'M 235 445 L 235 825 L 765 825 L 765 445';
+            var doorPts = [[430, 825], [430, 610], [570, 610], [570, 825]];
+            var doorD = 'M 430 825 L 430 610 L 570 610 L 570 825';
+
+            addPath(g, roofD, '#FFA8A8');
+            addPath(g, wallD, '#FFC078');
+            addPath(g, doorD, '#FFD8A8');
+            addDotsAlongPath(g, roofD, 28, '#FF6B6B');
+            addDotsAlongPath(g, wallD, 28, '#FF922B', false);
+            addDotsAlongPath(g, doorD, 14, '#F76707', false);
+
+            addDecorPath(g, 'M 290 520 H 380 V 610 H 290 Z', '#FF922B', 8, 0.22);
+            addDecorPath(g, 'M 620 520 H 710 V 610 H 620 Z', '#FF922B', 8, 0.22);
+            addStart(g, 500, 165);
+
+            return []
+              .concat(samplePolygon(roofPts, 9, true))
+              .concat(samplePolygon(wallPts, 9, false))
+              .concat(samplePolygon(doorPts, 4, false));
+          }
+        },
+        rocket: {
+          category: 'fun',
+          label: '🚀 Tên lửa',
+          shortName: 'Tên lửa',
+          sub: 'Bay cao',
+          icon: '<svg viewBox="0 0 40 40" fill="none"><path d="M20 5 C25 11 26.5 19 25 29 H15 C13.5 19 15 11 20 5 Z M14.5 22 L9 30 L15 28 M25.5 22 L31 30 L25 28" stroke="#9775FA" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="2.5 3"/></svg>',
+          drawGuide: function (g) {
+            var body = 'M 500 130 C 618 250 645 435 612 695 L 388 695 C 355 435 382 250 500 130 Z';
+            var leftFin = 'M 380 540 L 245 730 L 388 682';
+            var rightFin = 'M 620 540 L 755 730 L 612 682';
+            addPath(g, body, '#D0BFFF');
+            addPath(g, leftFin, '#B197FC');
+            addPath(g, rightFin, '#B197FC');
+            addDotsAlongPath(g, body, 38, '#9775FA');
+            addDotsAlongPath(g, leftFin, 12, '#845EF7', false);
+            addDotsAlongPath(g, rightFin, 12, '#845EF7', false);
+
+            addDecorCircle(g, 500, 425, 62, '#F3F0FF', '#B197FC', 8, 0.7);
+            addDecorPath(g, 'M 435 730 Q 500 885 565 730', '#FFA94D', 12, 0.4);
+            addStart(g, 500, 130);
+
+            var pts = []
+              .concat(sampleSvgPath(body, 40))
+              .concat(sampleSvgPath(leftFin, 10, false))
+              .concat(sampleSvgPath(rightFin, 10, false));
+            if (!pts.length) {
+              pts = samplePolygon([
+                [500, 130], [615, 360], [612, 695], [388, 695], [385, 360]
+              ], 10, true);
+            }
+            return pts;
+          }
+        },
+        boat: {
+          category: 'fun',
+          label: '⛵ Thuyền buồm',
+          shortName: 'Thuyền buồm',
+          sub: 'Ra khơi',
+          icon: '<svg viewBox="0 0 40 40" fill="none"><path d="M7 25 H33 L29.5 32 H10.5 Z M20 7 V25 M20 8 L31 23 H20 M18.5 12 L10 23 H18.5 Z" stroke="#228BE6" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="2.4 2.8"/></svg>',
+          drawGuide: function (g) {
+            var hullPts = [[175, 635], [825, 635], [735, 795], [265, 795]];
+            var hull = 'M 175 635 L 825 635 L 735 795 L 265 795 Z';
+            var mastPts = [[495, 175], [495, 635]];
+            var mast = 'M 495 175 L 495 635';
+            var bigSailPts = [[495, 175], [775, 575], [495, 575]];
+            var bigSail = 'M 495 175 L 775 575 L 495 575';
+            var smallSailPts = [[460, 275], [245, 575], [460, 575]];
+            var smallSail = 'M 460 275 L 245 575 L 460 575 Z';
+
+            addPath(g, hull, '#74C0FC');
+            addPath(g, mast, '#B197FC');
+            addPath(g, bigSail, '#FFA8A8');
+            addPath(g, smallSail, '#FFE066');
+            addDotsAlongPath(g, hull, 26, '#228BE6');
+            addDotsAlongPath(g, mast, 10, '#7950F2', false);
+            addDotsAlongPath(g, bigSail, 18, '#FA5252', false);
+            addDotsAlongPath(g, smallSail, 18, '#FAB005');
+
+            addDecorPath(g, 'M 495 175 L 430 202 L 495 228', '#FF6B6B', 9, 0.45);
+            addDecorCircle(g, 375, 715, 22, '#E7F5FF', '#339AF0', 7, 0.4);
+            addDecorCircle(g, 500, 715, 22, '#E7F5FF', '#339AF0', 7, 0.4);
+            addDecorCircle(g, 625, 715, 22, '#E7F5FF', '#339AF0', 7, 0.4);
+            addDecorPath(g, 'M 135 848 Q 225 815 315 848 T 495 848 T 675 848 T 865 848', '#4DABF7', 10, 0.35);
+            addStart(g, 495, 175);
+
+            var pts = []
+              .concat(sampleSvgPath(hull, 24))
+              .concat(sampleSvgPath(bigSail, 16, false))
+              .concat(sampleSvgPath(smallSail, 14))
+              .concat(sampleSvgPath(mast, 8, false));
+            if (!pts.length) {
+              pts = []
+                .concat(samplePolygon(hullPts, 6, true))
+                .concat(samplePolygon(bigSailPts, 7, false))
+                .concat(samplePolygon(smallSailPts, 5, true))
+                .concat(samplePolygon(mastPts, 6, false));
+            }
+            return pts;
+          }
+        },
+        crown: {
+          category: 'fun',
+          label: '👑 Vương miện',
+          shortName: 'Vương miện',
+          sub: 'Hoàng gia',
+          icon: '<svg viewBox="0 0 40 40" fill="none"><path d="M6 14 L14 21 L20 9 L26 21 L34 14 L31 31 H9 Z" stroke="#F08C00" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="2.4 2.8"/><circle cx="20" cy="7" r="1.6" fill="#F08C00"/></svg>',
+          drawGuide: function (g) {
+            var pts = [
+              [165, 325], [345, 515], [500, 205],
+              [655, 515], [835, 325], [775, 745], [225, 745]
+            ];
+            var d = 'M ' + pts.map(function (p) { return p[0] + ' ' + p[1]; }).join(' L ') + ' Z';
+            addPath(g, d, '#FFD43B');
+            addDotsAlongPath(g, d, 46, '#F08C00');
+            addDots(g, pts, '#F08C00');
+
+            addDecorPath(g, 'M 235 662 L 765 662', '#F08C00', 9, 0.35);
+            addDecorCircle(g, 500, 704, 21, '#FF6B6B', null, 0, 0.38);
+            addDecorCircle(g, 345, 704, 17, '#339AF0', null, 0, 0.38);
+            addDecorCircle(g, 655, 704, 17, '#51CF66', null, 0, 0.38);
+            addDecorCircle(g, 165, 295, 18, '#FFD43B', '#F08C00', 5, 0.4);
+            addDecorCircle(g, 500, 175, 22, '#FFD43B', '#F08C00', 5, 0.45);
+            addDecorCircle(g, 835, 295, 18, '#FFD43B', '#F08C00', 5, 0.4);
+            addStart(g, 165, 325);
+
+            var sampled = sampleSvgPath(d, 58);
+            return sampled.length ? sampled : samplePolygon(pts, 8, true);
+          }
+        }
+      };
+
+      function getCategoryById(id) {
+        for (var i = 0; i < CATEGORIES.length; i++) {
+          if (CATEGORIES[i].id === id) return CATEGORIES[i];
+        }
+        return CATEGORIES[0];
+      }
+
+      function countCategoryCompleted(cat) {
+        var n = 0;
+        for (var i = 0; i < cat.shapes.length; i++) {
+          if (completedShapes[cat.shapes[i]]) n++;
+        }
+        return n;
+      }
+
+      function buildCategoryTabs() {
+        if (!catTabsEl) return;
+        catTabsEl.innerHTML = '';
+        for (var i = 0; i < CATEGORIES.length; i++) {
+          var cat = CATEGORIES[i];
+          var done = countCategoryCompleted(cat);
+          var btn = document.createElement('button');
+          btn.className = 'cat-btn' + (done === cat.shapes.length ? ' all-done' : '');
+          btn.type = 'button';
+          btn.setAttribute('role', 'tab');
+          btn.setAttribute('data-cat', cat.id);
+          btn.setAttribute('aria-selected', cat.id === currentCategory ? 'true' : 'false');
+          btn.setAttribute('title', cat.name);
+          btn.innerHTML =
+            '<span class="cat-label">' + escapeHtml(cat.emoji + ' ' + cat.name) + '</span>' +
+            '<span class="cat-prog">' + done + '/' + cat.shapes.length + '</span>';
+          catTabsEl.appendChild(btn);
+        }
+      }
+
+      function updateCategoryTabsUI() {
+        if (!catTabsEl) return;
+        var btns = catTabsEl.querySelectorAll('.cat-btn');
+        for (var i = 0; i < btns.length; i++) {
+          var id = btns[i].getAttribute('data-cat');
+          var cat = getCategoryById(id);
+          var done = countCategoryCompleted(cat);
+          btns[i].setAttribute('aria-selected', id === currentCategory ? 'true' : 'false');
+          btns[i].classList.toggle('all-done', done === cat.shapes.length);
+          var prog = btns[i].querySelector('.cat-prog');
+          if (prog) prog.textContent = done + '/' + cat.shapes.length;
+        }
+      }
+
+      function buildShapeButtons() {
+        shapeListEl.innerHTML = '';
+        var cat = getCategoryById(currentCategory);
+        for (var i = 0; i < cat.shapes.length; i++) {
+          var key = cat.shapes[i];
+          var s = SHAPES[key];
+          if (!s) continue;
+          var btn = document.createElement('button');
+          btn.className = 'shape-btn' + (completedShapes[key] ? ' completed' : '');
+          btn.type = 'button';
+          btn.setAttribute('data-shape', key);
+          btn.setAttribute('aria-pressed', key === currentShape ? 'true' : 'false');
+          btn.innerHTML =
+            '<span class="shape-icon" aria-hidden="true">' + s.icon + '</span>' +
+            '<span class="shape-name">' + escapeHtml(s.shortName) + '<small>' + escapeHtml(s.sub) + '</small></span>';
+          shapeListEl.appendChild(btn);
+        }
+      }
+
+      function updateDoneCounter() {
+        var count = 0;
+        for (var i = 0; i < SHAPE_ORDER.length; i++) {
+          if (completedShapes[SHAPE_ORDER[i]]) count++;
+        }
+        if (doneCounterEl) {
+          doneCounterEl.textContent = '⭐ Đã vẽ: ' + count + '/' + SHAPE_ORDER.length;
+        }
+        updateCategoryTabsUI();
+        return count;
+      }
+
+      function clearGuide() {
+        while (guide.firstChild) guide.removeChild(guide.firstChild);
+      }
+
+      function getCoveragePercent() {
+        if (!tracePoints.length) return 0;
+        return Math.min(100, Math.round((hitCount / tracePoints.length) * 100));
+      }
+
+      function updateCoverageUI() {
+        var pct = getCoveragePercent();
+        skillPctEl.textContent = pct + '%';
+        skillFillEl.style.width = pct + '%';
+      }
+
+      function resetTraceProgress() {
+        hitCount = 0;
+        for (var i = 0; i < tracePoints.length; i++) {
+          tracePoints[i].hit = false;
+        }
+        updateCoverageUI();
+      }
+
+      function distToSegmentSq(px, py, ax, ay, bx, by) {
+        var vx = bx - ax;
+        var vy = by - ay;
+        var lenSq = vx * vx + vy * vy;
+        if (lenSq < 0.0001) {
+          var dx0 = px - ax;
+          var dy0 = py - ay;
+          return dx0 * dx0 + dy0 * dy0;
+        }
+        var t = ((px - ax) * vx + (py - ay) * vy) / lenSq;
+        if (t < 0) t = 0;
+        else if (t > 1) t = 1;
+        var projX = ax + t * vx;
+        var projY = ay + t * vy;
+        var dx = px - projX;
+        var dy = py - projY;
+        return dx * dx + dy * dy;
+      }
+
+      function markTraceSegment(ax, ay, bx, by) {
+        var rSq = TRACE_RADIUS * TRACE_RADIUS;
+        var changed = false;
+        for (var i = 0; i < tracePoints.length; i++) {
+          var pt = tracePoints[i];
+          if (pt.hit) continue;
+          if (distToSegmentSq(pt.x, pt.y, ax, ay, bx, by) <= rSq) {
+            pt.hit = true;
+            hitCount += 1;
+            changed = true;
+          }
+        }
+        if (changed) updateCoverageUI();
+      }
+
+      function clearConfetti() {
+        if (confettiTimer) {
+          clearTimeout(confettiTimer);
+          confettiTimer = null;
+        }
+        confettiBox.innerHTML = '';
+      }
+
+      function renderShape(name) {
+        clearConfetti();
+        clearSoundTimers();
+        currentShape = SHAPES[name] ? name : 'circle';
+        var shapeCat = SHAPES[currentShape].category || 'basic';
+        if (currentCategory !== shapeCat) {
+          currentCategory = shapeCat;
+          buildShapeButtons();
+          updateCategoryTabsUI();
+        }
+        clearGuide();
+        tracePoints = SHAPES[currentShape].drawGuide(guide) || [];
+        hitCount = 0;
+        shapeLabel.textContent = SHAPES[currentShape].label;
+        var btns = document.querySelectorAll('.shape-btn');
+        for (var i = 0; i < btns.length; i++) {
+          var key = btns[i].getAttribute('data-shape');
+          var on = key === currentShape;
+          btns[i].setAttribute('aria-pressed', on ? 'true' : 'false');
+          btns[i].classList.toggle('completed', Boolean(completedShapes[key]));
+        }
+        clearDrawing(false);
+        setPraise('Con tô theo nét chấm xong là bấm nút xanh nha!', 'Cọ Cọ đang chờ xem tranh của con đó.', '');
+      }
+
+      function clearDrawing(resetMessage) {
+        drawing = false;
+        activePointerId = null;
+        last = null;
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        hasStroke = false;
+        resetTraceProgress();
+        if (resetMessage) {
+          playTone(300, 0.08, 'sine', 0.11);
+          setPraise('Đã xóa rồi nè!', 'Con vẽ lại từ dấu ▶ nha. Mình tin con làm được!', 'show');
+        }
+      }
+
+      function setPraise(main, sub, mode) {
+        praiseBox.className = 'praise' + (mode ? ' ' + mode : '');
+        praiseBox.innerHTML = '<div>' + escapeHtml(main) + (sub ? '<span class="small">' + escapeHtml(sub) + '</span>' : '') + '</div>';
+      }
+
+      function escapeHtml(s) {
+        return String(s).replace(/[&<>"]/g, function (c) {
+          return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c];
+        });
+      }
+
+      function getPos(e) {
+        var rect = canvas.getBoundingClientRect();
+        var point = e;
+        if (e.touches && e.touches.length) point = e.touches[0];
+        else if (e.changedTouches && e.changedTouches.length) point = e.changedTouches[0];
+        var scaleX = rect.width ? (canvas.width / rect.width) : 1;
+        var scaleY = rect.height ? (canvas.height / rect.height) : 1;
+        return {
+          x: (point.clientX - rect.left) * scaleX,
+          y: (point.clientY - rect.top) * scaleY
+        };
+      }
+
+      function getActiveStrokeColor() {
+        if (brushColor === 'rainbow') {
+          return 'hsl(' + Math.round(rainbowHue) + ', 92%, 56%)';
+        }
+        return brushColor;
+      }
+
+      function configureBrush() {
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+        ctx.strokeStyle = getActiveStrokeColor();
+        ctx.lineWidth = 26;
+        ctx.shadowBlur = 0;
+        ctx.shadowColor = 'transparent';
+      }
+
+      function startDraw(e) {
+        if (e.pointerType === 'mouse' && e.button !== 0) return;
+        if (drawing) return;
+        if (e.cancelable) e.preventDefault();
+        drawing = true;
+        activePointerId = (e.pointerId !== undefined) ? e.pointerId : null;
+        last = getPos(e);
+        if (e.pointerId !== undefined && canvas.setPointerCapture) {
+          try { canvas.setPointerCapture(e.pointerId); } catch (err) {}
+        }
+        configureBrush();
+        ctx.beginPath();
+        ctx.moveTo(last.x, last.y);
+        ctx.lineTo(last.x + 0.1, last.y + 0.1);
+        ctx.stroke();
+        hasStroke = true;
+        markTraceSegment(last.x, last.y, last.x, last.y);
+      }
+
+      function moveDraw(e) {
+        if (!drawing || !last) return;
+        if (activePointerId !== null && e.pointerId !== undefined && e.pointerId !== activePointerId) return;
+        if (e.cancelable) e.preventDefault();
+        var p = getPos(e);
+        var dx = p.x - last.x;
+        var dy = p.y - last.y;
+        var distSq = dx * dx + dy * dy;
+        if (distSq < 4) return;
+        if (brushColor === 'rainbow') {
+          rainbowHue = (rainbowHue + Math.min(18, Math.sqrt(distSq) * 0.28)) % 360;
+        }
+        configureBrush();
+        ctx.beginPath();
+        ctx.moveTo(last.x, last.y);
+        ctx.lineTo(p.x, p.y);
+        ctx.stroke();
+        markTraceSegment(last.x, last.y, p.x, p.y);
+        last = p;
+        hasStroke = true;
+      }
+
+      function endDraw(e) {
+        if (!drawing) return;
+        if (activePointerId !== null && e && e.pointerId !== undefined && e.pointerId !== activePointerId) return;
+        if (e && e.cancelable) e.preventDefault();
+        if (e && e.pointerId !== undefined && canvas.releasePointerCapture) {
+          try { canvas.releasePointerCapture(e.pointerId); } catch (err) {}
+        }
+        drawing = false;
+        activePointerId = null;
+        last = null;
+      }
+
+      function bindDrawing() {
+        if (window.PointerEvent) {
+          canvas.addEventListener('pointerdown', startDraw);
+          canvas.addEventListener('pointermove', moveDraw);
+          canvas.addEventListener('pointerup', endDraw);
+          canvas.addEventListener('pointercancel', endDraw);
+          canvas.addEventListener('lostpointercapture', endDraw);
+        } else {
+          canvas.addEventListener('mousedown', startDraw);
+          window.addEventListener('mousemove', moveDraw);
+          window.addEventListener('mouseup', endDraw);
+          canvas.addEventListener('touchstart', startDraw, { passive: false });
+          canvas.addEventListener('touchmove', moveDraw, { passive: false });
+          canvas.addEventListener('touchend', endDraw, { passive: false });
+          canvas.addEventListener('touchcancel', endDraw, { passive: false });
+        }
+      }
+
+      function markDone() {
+        try {
+          var raw = localStorage.getItem(STORE_KEY);
+          var data = {};
+          if (raw) {
+            try { data = JSON.parse(raw) || {}; } catch (err) { data = {}; }
+          }
+          if (typeof data !== 'object' || Array.isArray(data) || data === null) data = {};
+          data[GAME_ID] = true;
+          localStorage.setItem(STORE_KEY, JSON.stringify(data));
+        } catch (e) {}
+      }
+
+      function celebrate() {
+        if (!hasStroke) {
+          playTone(320, 0.12, 'sine', 0.11);
+          setPraise(
+            'Con dùng tay vẽ theo nét chấm trước nhé!',
+            'Đặt ngón tay lên dấu ▶ xanh rồi tô theo chấm nha.',
+            'nudge'
+          );
+          return;
+        }
+
+        var pct = getCoveragePercent();
+        if (pct < PASS_PERCENT) {
+          playTone(440, 0.12, 'triangle', 0.12);
+          setPraise(
+            'Con tô thêm theo nét chấm một chút nữa là xong ngay!',
+            'Độ khéo tay của con đang là ' + pct + '% — tô thêm xíu nữa nha!',
+            'nudge'
+          );
+          return;
+        }
+
+        completedShapes[currentShape] = true;
+        var totalDone = updateDoneCounter();
+        var activeBtn = shapeListEl.querySelector('[data-shape="' + currentShape + '"]');
+        if (activeBtn) activeBtn.classList.add('completed');
+
+        markDone();
+        var name = SHAPES[currentShape].shortName;
+        var main = totalDone === SHAPE_ORDER.length
+          ? 'Tuyệt vời quá! Con đã vẽ đủ cả ' + SHAPE_ORDER.length + '/' + SHAPE_ORDER.length + ' hình rồi! 🏆'
+          : 'Giỏi lắm! Con vẽ ' + name.toLowerCase() + ' đẹp quá! (' + pct + '%)';
+        var sub = totalDone === SHAPE_ORDER.length
+          ? 'Con là họa sĩ nhí siêu đẳng của Cọ Cọ luôn đó! 🎉'
+          : 'Cọ Cọ khen con nè! Bấm "Hình tiếp" để thử thêm hình mới nha! 👏';
+        setPraise(main, sub, 'show');
+        playWinMelody();
+        burstConfetti();
+      }
+
+      function burstConfetti() {
+        clearConfetti();
+        var colors = ['#FF7AA8', '#FFD166', '#5BC8F5', '#7ED957', '#FFB067', '#BA9CFF', '#ffffff', '#ff9ec0'];
+        var pieces = 64;
+        for (var i = 0; i < pieces; i++) {
+          var p = document.createElement('i');
+          var size = 8 + Math.random() * 12;
+          p.style.left = (Math.random() * 100) + 'vw';
+          p.style.background = colors[i % colors.length];
+          p.style.width = size + 'px';
+          p.style.height = (size * 1.3) + 'px';
+          p.style.animationDelay = (Math.random() * 0.45) + 's';
+          p.style.animationDuration = (1.2 + Math.random() * 1.1) + 's';
+          confettiBox.appendChild(p);
+        }
+        confettiTimer = setTimeout(function () {
+          confettiBox.innerHTML = '';
+          confettiTimer = null;
+        }, 2500);
+      }
+
+      function goNextShape() {
+        var idx = SHAPE_ORDER.indexOf(currentShape);
+        var nextKey = SHAPE_ORDER[(idx + 1) % SHAPE_ORDER.length];
+        playTone(580, 0.08, 'sine', 0.11);
+        renderShape(nextKey);
+        var btn = shapeListEl.querySelector('[data-shape="' + nextKey + '"]');
+        if (btn && typeof btn.scrollIntoView === 'function') {
+          try { btn.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' }); } catch (e) {}
+        }
+        var activeTab = catTabsEl ? catTabsEl.querySelector('[data-cat="' + currentCategory + '"]') : null;
+        if (activeTab && typeof activeTab.scrollIntoView === 'function') {
+          try { activeTab.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' }); } catch (e) {}
+        }
+      }
+
+      function selectCategory(catId) {
+        var cat = getCategoryById(catId);
+        if (!cat) return;
+        currentCategory = cat.id;
+        buildShapeButtons();
+        updateCategoryTabsUI();
+        playTone(500, 0.07, 'sine', 0.1);
+        if (cat.shapes.indexOf(currentShape) === -1 && cat.shapes.length) {
+          renderShape(cat.shapes[0]);
+        }
+      }
+
+      function bindUI() {
+        if (catTabsEl) {
+          catTabsEl.addEventListener('click', function (e) {
+            var btn = e.target && e.target.closest ? e.target.closest('.cat-btn') : null;
+            if (!btn) return;
+            var catId = btn.getAttribute('data-cat');
+            if (!catId) return;
+            selectCategory(catId);
+          });
+        }
+
+        shapeListEl.addEventListener('click', function (e) {
+          var btn = e.target && e.target.closest ? e.target.closest('.shape-btn') : null;
+          if (!btn) return;
+          var key = btn.getAttribute('data-shape');
+          if (!key) return;
+          playTone(540, 0.07, 'sine', 0.11);
+          renderShape(key);
+        });
+
+        var swatches = document.querySelectorAll('.swatch');
+        for (var j = 0; j < swatches.length; j++) {
+          (function (sw) {
+            sw.addEventListener('click', function () {
+              brushColor = sw.getAttribute('data-color') || '#FF5C93';
+              for (var k = 0; k < swatches.length; k++) {
+                swatches[k].setAttribute('aria-pressed', swatches[k] === sw ? 'true' : 'false');
+              }
+              playTone(620, 0.06, 'sine', 0.1);
+            });
+          })(swatches[j]);
+        }
+
+        document.getElementById('btnClear').addEventListener('click', function () {
+          clearDrawing(true);
+        });
+        document.getElementById('btnNext').addEventListener('click', goNextShape);
+        document.getElementById('btnDone').addEventListener('click', celebrate);
+        soundBtn.addEventListener('click', toggleSound);
+      }
+
+      function init() {
+        buildCategoryTabs();
+        buildShapeButtons();
+        updateDoneCounter();
+        bindUI();
+        bindDrawing();
+        renderShape('star');
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', init);
+      } else {
+        init();
+      }
+    })();
+  </script>
+</body>
+</html>

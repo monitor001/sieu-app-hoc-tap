@@ -1,0 +1,364 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450" overflow="hidden">
+  <defs>
+    <!-- Bầu trời công viên trong lành -->
+    <linearGradient id="parkSky7" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#60A5FA"/>
+      <stop offset="55%" stop-color="#BAE6FD"/>
+      <stop offset="100%" stop-color="#F0F9FF"/>
+    </linearGradient>
+    <!-- Đồi cỏ công viên xa -->
+    <linearGradient id="farHill7" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#86EFAC"/>
+      <stop offset="100%" stop-color="#4ADE80"/>
+    </linearGradient>
+    <!-- Thảm cỏ công viên xanh rì -->
+    <linearGradient id="grassGrad7" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#4ADE80"/>
+      <stop offset="55%" stop-color="#22C55E"/>
+      <stop offset="100%" stop-color="#16A34A"/>
+    </linearGradient>
+    <!-- Tán cây râm mát nhiều tầng -->
+    <linearGradient id="canopyGrad7" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#4ADE80"/>
+      <stop offset="60%" stop-color="#22C55E"/>
+      <stop offset="100%" stop-color="#15803D"/>
+    </linearGradient>
+    <!-- Ánh nắng dịu lọc qua tán cây -->
+    <radialGradient id="sunDapple7" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FEF08A" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#FEF08A" stop-opacity="0"/>
+    </radialGradient>
+    <!-- Vầng sáng tình bạn ấm áp -->
+    <radialGradient id="friendshipGlow7" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FDE68A" stop-opacity="0.65"/>
+      <stop offset="60%" stop-color="#FECDD3" stop-opacity="0.32"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </radialGradient>
+    <!-- Xe tải đồ chơi màu đỏ bóng đẹp -->
+    <linearGradient id="truckRed7" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FB7185"/>
+      <stop offset="45%" stop-color="#F43F5E"/>
+      <stop offset="100%" stop-color="#E11D48"/>
+    </linearGradient>
+    <!-- Bóng đổ mềm trên cỏ -->
+    <radialGradient id="grassShadow7" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#14532D" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#14532D" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- ==================== LỚP 1: HẬU CẢNH (CÔNG VIÊN RỢP BÓNG MÁT) ==================== -->
+  <!-- Bầu trời -->
+  <rect x="0" y="0" width="800" height="260" fill="url(#parkSky7)"/>
+
+  <!-- Mặt trời ấm góc phải trên -->
+  <circle cx="696" cy="64" r="62" fill="url(#sunDapple7)"/>
+  <circle cx="696" cy="64" r="24" fill="#FDE047"/>
+
+  <!-- Mây trắng mềm -->
+  <g fill="#FFFFFF" opacity="0.92">
+    <path d="M294 64 Q308 46 330 52 Q344 38 370 48 Q388 50 392 64 Q392 76 374 76 L304 76 Q288 76 294 64 Z"/>
+    <path d="M512 88 Q524 74 542 78 Q554 68 574 76 Q588 78 590 90 Q590 100 576 100 L520 100 Q506 100 512 88 Z"/>
+  </g>
+
+  <!-- Đồi cỏ công viên phía xa -->
+  <path d="M0 228 Q180 176 380 214 Q590 250 800 190 L800 285 L0 285 Z" fill="url(#farHill7)"/>
+  <!-- Bụi cây xa mềm mại -->
+  <g fill="#34D399" opacity="0.85">
+    <circle cx="290" cy="204" r="28"/>
+    <circle cx="326" cy="208" r="22"/>
+    <circle cx="624" cy="204" r="32"/>
+    <circle cx="662" cy="198" r="26"/>
+    <circle cx="754" cy="186" r="34"/>
+  </g>
+
+  <!-- Ghế gỗ công viên nhỏ phía xa bên phải -->
+  <g id="park-bench" transform="translate(534, 194)" opacity="0.9">
+    <rect x="0" y="10" width="76" height="8" rx="3" fill="#D97706" stroke="#78350F" stroke-width="2"/>
+    <rect x="0" y="21" width="76" height="8" rx="3" fill="#D97706" stroke="#78350F" stroke-width="2"/>
+    <rect x="-4" y="33" width="84" height="7" rx="3" fill="#B45309" stroke="#78350F" stroke-width="2"/>
+    <line x1="10" y1="8" x2="10" y2="48" stroke="#475569" stroke-width="4" stroke-linecap="round"/>
+    <line x1="66" y1="8" x2="66" y2="48" stroke="#475569" stroke-width="4" stroke-linecap="round"/>
+  </g>
+
+  <!-- Thảm cỏ công viên xanh rì rộng lớn -->
+  <path d="M0 248 Q260 224 520 246 Q680 256 800 238 L800 450 L0 450 Z" fill="url(#grassGrad7)"/>
+  <!-- Đốm nắng ấm nhẹ rải trên cỏ -->
+  <ellipse cx="410" cy="316" rx="185" ry="42" fill="url(#sunDapple7)"/>
+  <ellipse cx="670" cy="326" rx="95" ry="26" fill="url(#sunDapple7)"/>
+
+  <!-- THÂN CÂY & TÁN CÂY RÂM MÁT LỚN BÊN TRÁI -->
+  <g id="shade-tree">
+    <!-- Bóng râm dịu dưới gốc cây -->
+    <ellipse cx="145" cy="306" rx="160" ry="38" fill="#15803D" opacity="0.28"/>
+    <!-- Thân cây gỗ chắc khỏe -->
+    <path d="M36 286 Q56 206 54 110 L108 110 Q104 206 132 292 Q84 304 36 286 Z" fill="#92400E" stroke="#1E293B" stroke-width="3"/>
+    <!-- Vân vỏ cây & nhánh lớn -->
+    <path d="M74 138 Q68 200 72 268" fill="none" stroke="#78350F" stroke-width="3" stroke-linecap="round"/>
+    <path d="M98 150 Q140 120 192 98" fill="none" stroke="#92400E" stroke-width="16" stroke-linecap="round"/>
+    <path d="M98 150 Q140 120 192 98" fill="none" stroke="#1E293B" stroke-width="2.5" stroke-linecap="round"/>
+    <!-- Tán lá xanh râm mát nhiều tầng vươn rộng phía trên -->
+    <circle cx="48" cy="76" r="84" fill="#15803D"/>
+    <circle cx="152" cy="58" r="88" fill="url(#canopyGrad7)"/>
+    <circle cx="246" cy="48" r="70" fill="#22C55E"/>
+    <circle cx="106" cy="12" r="76" fill="#4ADE80"/>
+    <circle cx="210" cy="4" r="64" fill="#86EFAC" opacity="0.85"/>
+    <!-- Điểm lá sáng lấp lánh dưới nắng -->
+    <g fill="#BBF7D0" opacity="0.7">
+      <ellipse cx="134" cy="46" rx="14" ry="7" transform="rotate(-18 134 46)"/>
+      <ellipse cx="188" cy="64" rx="12" ry="6" transform="rotate(15 188 64)"/>
+      <ellipse cx="242" cy="42" rx="13" ry="6.5" transform="rotate(-22 242 42)"/>
+      <ellipse cx="78" cy="86" rx="11" ry="5.5" transform="rotate(12 78 86)"/>
+    </g>
+  </g>
+
+  <!-- ==================== LỚP 2: TRUNG CẢNH (THẢM DÃ NGOẠI, HOA CỎ & BƯỚM) ==================== -->
+  <!-- Thảm dã ngoại màu kem vàng dịu trải trên thảm cỏ -->
+  <path d="M138 358 Q404 328 672 358 L718 424 Q404 446 92 424 Z" fill="#FFFBEB" stroke="#F59E0B" stroke-width="3"/>
+  <!-- Sọc trang trí pastel trên thảm dã ngoại -->
+  <path d="M126 376 Q404 352 686 376" fill="none" stroke="#FDE68A" stroke-width="8" opacity="0.7"/>
+  <path d="M108 402 Q404 384 702 402" fill="none" stroke="#BAE6FD" stroke-width="7" opacity="0.65"/>
+
+  <!-- Bóng mềm dưới hai bạn nhỏ -->
+  <ellipse cx="268" cy="396" rx="92" ry="18" fill="url(#grassShadow7)"/>
+  <ellipse cx="534" cy="396" rx="92" ry="18" fill="url(#grassShadow7)"/>
+
+  <!-- Cụm cỏ mềm và hoa trắng vàng rải rác trên công viên -->
+  <g id="park-flowers">
+    <!-- Khóm cỏ & hoa cúc trắng vàng trái -->
+    <path d="M52 362 Q48 342 42 336 M56 362 Q58 340 66 332 M60 362 Q68 346 76 344" fill="none" stroke="#15803D" stroke-width="3" stroke-linecap="round"/>
+    <g transform="translate(86, 336)">
+      <circle cx="0" cy="-6" r="4.5" fill="#FFFFFF"/>
+      <circle cx="6" cy="0" r="4.5" fill="#FFFFFF"/>
+      <circle cx="0" cy="6" r="4.5" fill="#FFFFFF"/>
+      <circle cx="-6" cy="0" r="4.5" fill="#FFFFFF"/>
+      <circle cx="0" cy="0" r="4" fill="#FACC15"/>
+    </g>
+    <g transform="translate(114, 314)">
+      <circle cx="0" cy="-5" r="4" fill="#FEF08A"/>
+      <circle cx="5" cy="0" r="4" fill="#FEF08A"/>
+      <circle cx="0" cy="5" r="4" fill="#FEF08A"/>
+      <circle cx="-5" cy="0" r="4" fill="#FEF08A"/>
+      <circle cx="0" cy="0" r="3.4" fill="#F97316"/>
+    </g>
+    <!-- Hoa trắng vàng bên phải -->
+    <g transform="translate(716, 334)">
+      <circle cx="0" cy="-6.5" r="4.8" fill="#FFFFFF"/>
+      <circle cx="6.5" cy="0" r="4.8" fill="#FFFFFF"/>
+      <circle cx="0" cy="6.5" r="4.8" fill="#FFFFFF"/>
+      <circle cx="-6.5" cy="0" r="4.8" fill="#FFFFFF"/>
+      <circle cx="0" cy="0" r="4.2" fill="#FACC15"/>
+    </g>
+    <g transform="translate(754, 362)">
+      <circle cx="0" cy="-5.5" r="4.2" fill="#FEF08A"/>
+      <circle cx="5.5" cy="0" r="4.2" fill="#FEF08A"/>
+      <circle cx="0" cy="5.5" r="4.2" fill="#FEF08A"/>
+      <circle cx="-5.5" cy="0" r="4.2" fill="#FEF08A"/>
+      <circle cx="0" cy="0" r="3.5" fill="#F59E0B"/>
+    </g>
+    <g transform="translate(664, 294)">
+      <circle cx="0" cy="-5" r="3.8" fill="#FFFFFF"/>
+      <circle cx="5" cy="0" r="3.8" fill="#FFFFFF"/>
+      <circle cx="0" cy="5" r="3.8" fill="#FFFFFF"/>
+      <circle cx="-5" cy="0" r="3.8" fill="#FFFFFF"/>
+      <circle cx="0" cy="0" r="3.2" fill="#FBBF24"/>
+    </g>
+    <g transform="translate(216, 276)">
+      <circle cx="0" cy="-4.5" r="3.5" fill="#FFFFFF"/>
+      <circle cx="4.5" cy="0" r="3.5" fill="#FFFFFF"/>
+      <circle cx="0" cy="4.5" r="3.5" fill="#FFFFFF"/>
+      <circle cx="-4.5" cy="0" r="3.5" fill="#FFFFFF"/>
+      <circle cx="0" cy="0" r="3" fill="#FACC15"/>
+    </g>
+    <!-- Hoa nhỏ tiền cảnh góc dưới -->
+    <g transform="translate(64, 418)">
+      <circle cx="0" cy="-6.5" r="5" fill="#FFFFFF"/>
+      <circle cx="6.5" cy="0" r="5" fill="#FFFFFF"/>
+      <circle cx="0" cy="6.5" r="5" fill="#FFFFFF"/>
+      <circle cx="-6.5" cy="0" r="5" fill="#FFFFFF"/>
+      <circle cx="0" cy="0" r="4.2" fill="#FACC15"/>
+    </g>
+    <g transform="translate(744, 418)">
+      <circle cx="0" cy="-6.5" r="5" fill="#FFFFFF"/>
+      <circle cx="6.5" cy="0" r="5" fill="#FFFFFF"/>
+      <circle cx="0" cy="6.5" r="5" fill="#FFFFFF"/>
+      <circle cx="-6.5" cy="0" r="5" fill="#FFFFFF"/>
+      <circle cx="0" cy="0" r="4.2" fill="#F59E0B"/>
+    </g>
+  </g>
+
+  <!-- Chú bướm nhỏ bay vui trên hoa -->
+  <g transform="translate(684, 250) rotate(-15)">
+    <ellipse cx="-6" cy="-4" rx="7" ry="5" fill="#FDE047" stroke="#1E293B" stroke-width="1.6"/>
+    <ellipse cx="6" cy="-4" rx="7" ry="5" fill="#FDE047" stroke="#1E293B" stroke-width="1.6"/>
+    <ellipse cx="-5" cy="4" rx="5" ry="4" fill="#FB923C" stroke="#1E293B" stroke-width="1.6"/>
+    <ellipse cx="5" cy="4" rx="5" ry="4" fill="#FB923C" stroke="#1E293B" stroke-width="1.6"/>
+    <line x1="0" y1="-7" x2="0" y2="7" stroke="#1E293B" stroke-width="2.4" stroke-linecap="round"/>
+  </g>
+
+  <!-- ==================== VẦNG SÁNG TRÁI TIM & NGÔI SAO TÌNH BẠN PHÍA TRÊN ==================== -->
+  <g id="friendship-aura">
+    <circle cx="404" cy="148" r="82" fill="url(#friendshipGlow7)"/>
+    <!-- Trái tim lớn ấm áp ở trung tâm -->
+    <path d="M404 162 C404 162 374 142 374 124 C374 114 382 106 392 106 C398 106 402 110 404 114 C406 110 410 106 416 106 C426 106 434 114 434 124 C434 142 404 162 404 162 Z" fill="#FB7185" stroke="#1E293B" stroke-width="2.5"/>
+    <path d="M385 120 Q388 113 395 115" fill="none" stroke="#FFFFFF" stroke-width="2.8" stroke-linecap="round" opacity="0.8"/>
+    <!-- Hai trái tim nhỏ hai bên -->
+    <path d="M342 154 C342 154 328 144 328 136 C328 131 332 128 336 128 C339 128 341 130 342 132 C343 130 345 128 348 128 C352 128 356 131 356 136 C356 144 342 154 342 154 Z" fill="#FDA4AF" stroke="#1E293B" stroke-width="2"/>
+    <path d="M466 150 C466 150 454 142 454 135 C454 131 457 128 461 128 C463 128 465 130 466 131 C467 130 469 128 471 128 C475 128 478 131 478 135 C478 142 466 150 466 150 Z" fill="#F43F5E" stroke="#1E293B" stroke-width="2"/>
+    <!-- Ngôi sao vàng lấp lánh tỏa quanh -->
+    <polygon points="366,94 370,103 380,103 372,109 375,118 366,112 357,118 360,109 352,103 362,103" fill="#FACC15" stroke="#1E293B" stroke-width="1.8"/>
+    <polygon points="446,98 449,105 457,105 451,110 453,117 446,113 439,117 441,110 435,105 443,105" fill="#FDE047" stroke="#1E293B" stroke-width="1.8"/>
+    <polygon points="404,76 406.5,82 413,82 408,86 410,92 404,88.5 398,92 400,86 395,82 401.5,82" fill="#FBBF24" stroke="#1E293B" stroke-width="1.6"/>
+    <!-- Hạt sáng sao nhỏ -->
+    <path d="M324 114 L326 120 L332 122 L326 124 L324 130 L322 124 L316 122 L322 120 Z" fill="#FDE047"/>
+    <path d="M486 118 L488 124 L494 126 L488 128 L486 134 L484 128 L478 126 L484 124 Z" fill="#FDE047"/>
+  </g>
+
+  <!-- ==================== LỚP 3: TIỀN CẢNH (BÉ BÔNG, XE TẢI ĐỎ & BẠN NHỎ) ==================== -->
+  <!-- ========== BÉ BÔNG (bên trái, áo váy cam san hô, đưa xe tải đồ chơi màu đỏ cho bạn) ========== -->
+  <g id="be-bong-sharing" transform="translate(174, 186)">
+    <!-- Chân ngồi xếp bằng thoải mái -->
+    <path d="M22 186 Q66 172 118 188 Q134 198 116 208 Q68 216 24 206 Q8 198 22 186 Z" fill="#FBD3B6" stroke="#1E293B" stroke-width="2.6"/>
+    <!-- Giày búp bê hồng -->
+    <ellipse cx="122" cy="200" rx="16" ry="9.5" fill="#F43F5E" stroke="#1E293B" stroke-width="2.4"/>
+    <path d="M114 196 Q122 192 130 196" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"/>
+
+    <!-- Váy cam san hô #FB7185 xòe nhẹ -->
+    <path d="M42 106 Q78 96 112 108 L128 190 Q76 202 24 190 Z" fill="#FB7185" stroke="#1E293B" stroke-width="2.8" stroke-linejoin="round"/>
+    <!-- Cổ sen trắng -->
+    <path d="M58 102 Q68 116 78 106 Q88 116 98 102" fill="#FFFFFF" stroke="#1E293B" stroke-width="2.2" stroke-linejoin="round"/>
+    <!-- Chấm bi trắng trên váy -->
+    <g fill="#FFF1F2" opacity="0.85">
+      <circle cx="52" cy="138" r="4"/>
+      <circle cx="82" cy="134" r="4"/>
+      <circle cx="104" cy="152" r="4"/>
+      <circle cx="48" cy="170" r="4"/>
+      <circle cx="78" cy="166" r="4"/>
+    </g>
+
+    <!-- Tóc buộc hai chùm nơ đỏ hồng -->
+    <path d="M40 46 Q10 42 8 72 Q12 92 30 84 Q42 74 42 54 Z" fill="#1E293B" stroke="#1E293B" stroke-width="2.2"/>
+    <path d="M116 46 Q146 42 148 72 Q144 92 126 84 Q114 74 114 54 Z" fill="#1E293B" stroke="#1E293B" stroke-width="2.2"/>
+    <!-- Nơ hồng đỏ -->
+    <path d="M36 42 L22 32 L26 48 Z" fill="#F43F5E" stroke="#1E293B" stroke-width="2"/>
+    <path d="M36 42 L44 26 L48 42 Z" fill="#F43F5E" stroke="#1E293B" stroke-width="2"/>
+    <circle cx="38" cy="42" r="4.8" fill="#FB7185" stroke="#1E293B" stroke-width="2"/>
+    <path d="M120 42 L134 32 L130 48 Z" fill="#F43F5E" stroke="#1E293B" stroke-width="2"/>
+    <path d="M120 42 L112 26 L108 42 Z" fill="#F43F5E" stroke="#1E293B" stroke-width="2"/>
+    <circle cx="118" cy="42" r="4.8" fill="#FB7185" stroke="#1E293B" stroke-width="2"/>
+
+    <!-- Cổ -->
+    <rect x="70" y="88" width="16" height="18" rx="6" fill="#F3BC96"/>
+    <!-- Đầu Bé Bông quay nhẹ sang phải cười rạng rỡ với bạn -->
+    <circle cx="78" cy="62" r="36" fill="#FBD3B6" stroke="#1E293B" stroke-width="2.8"/>
+    <!-- Tóc mái tròn mượt -->
+    <path d="M42 60 Q42 22 78 22 Q114 22 114 60 Q102 44 88 46 Q78 40 68 46 Q54 44 42 60 Z" fill="#1E293B" stroke="#1E293B" stroke-width="2.2"/>
+    <path d="M60 31 Q78 26 96 32" fill="none" stroke="#334155" stroke-width="2.5" stroke-linecap="round"/>
+    <!-- Đôi mắt long lanh tươi vui -->
+    <circle cx="67" cy="64" r="4.6" fill="#1E293B"/>
+    <circle cx="68.5" cy="62.5" r="1.7" fill="#FFFFFF"/>
+    <circle cx="95" cy="64" r="4.6" fill="#1E293B"/>
+    <circle cx="96.5" cy="62.5" r="1.7" fill="#FFFFFF"/>
+    <!-- Má hồng -->
+    <ellipse cx="58" cy="74" rx="7.5" ry="4.8" fill="#FCA5A5" opacity="0.6"/>
+    <ellipse cx="104" cy="74" rx="7.5" ry="4.8" fill="#FCA5A5" opacity="0.6"/>
+    <!-- Nụ cười thân thiện rạng rỡ -->
+    <path d="M71 78 Q83 90 95 78 Z" fill="#F43F5E" stroke="#1E293B" stroke-width="2.3" stroke-linejoin="round"/>
+    <path d="M75 79 Q83 83 91 79" fill="#FFFFFF"/>
+
+    <!-- Hai cánh tay dịu dàng đưa về phía trước nâng chiếc xe tải đồ chơi -->
+    <path d="M108 122 Q144 134 176 138" fill="none" stroke="#FB7185" stroke-width="18" stroke-linecap="round"/>
+    <path d="M108 122 Q144 134 176 138" fill="none" stroke="#1E293B" stroke-width="2.8" stroke-linecap="round"/>
+    <path d="M52 132 Q98 158 172 154" fill="none" stroke="#FB7185" stroke-width="17" stroke-linecap="round"/>
+    <path d="M52 132 Q98 158 172 154" fill="none" stroke="#1E293B" stroke-width="2.8" stroke-linecap="round"/>
+  </g>
+
+  <!-- ========== BẠN NHỎ (bên phải, ngồi vui vẻ, cười rạng rỡ vẫy tay đón nhận) ========== -->
+  <g id="friend-child" transform="translate(462, 184)">
+    <!-- Quần short xanh dương & chân ngồi xếp bằng -->
+    <path d="M24 186 Q72 172 124 188 Q140 198 122 208 Q74 218 28 208 Q12 198 24 186 Z" fill="#3B82F6" stroke="#1E293B" stroke-width="2.8"/>
+    <!-- Giày thể thao vàng trắng -->
+    <ellipse cx="22" cy="200" rx="16" ry="9.5" fill="#FBBF24" stroke="#1E293B" stroke-width="2.4"/>
+    <path d="M14 196 L30 196" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"/>
+
+    <!-- Áo thun xanh lá mạ tươi tắn #34D399 -->
+    <path d="M36 108 Q74 96 112 108 L120 186 Q74 198 28 186 Z" fill="#34D399" stroke="#1E293B" stroke-width="2.8" stroke-linejoin="round"/>
+    <!-- Cổ áo viền trắng -->
+    <path d="M58 104 Q74 118 90 104" fill="#FBD3B6" stroke="#1E293B" stroke-width="2.3"/>
+    <!-- Ngôi sao vàng nhỏ in trên ngực áo -->
+    <polygon points="74,132 77,140 86,140 79,145 81,153 74,148 67,153 69,145 62,140 71,140" fill="#FEF08A" stroke="#1E293B" stroke-width="1.8"/>
+
+    <!-- Cổ -->
+    <rect x="66" y="88" width="16" height="18" rx="6" fill="#F3BC96"/>
+    <!-- Tai -->
+    <circle cx="38" cy="64" r="6.5" fill="#FBD3B6" stroke="#1E293B" stroke-width="2.4"/>
+    <circle cx="110" cy="64" r="6.5" fill="#FBD3B6" stroke="#1E293B" stroke-width="2.4"/>
+    <!-- Đầu bạn nhỏ quay về phía Bé Bông -->
+    <circle cx="74" cy="62" r="36" fill="#FBD3B6" stroke="#1E293B" stroke-width="2.8"/>
+    <!-- Tóc ngắn hơi xoăn bồng bềnh dễ thương -->
+    <path d="M38 60 Q36 22 74 20 Q112 22 110 60 Q100 44 88 46 Q74 36 60 46 Q48 44 38 60 Z" fill="#1E293B" stroke="#1E293B" stroke-width="2.2"/>
+    <circle cx="52" cy="28" r="10" fill="#1E293B"/>
+    <circle cx="74" cy="22" r="11" fill="#1E293B"/>
+    <circle cx="96" cy="28" r="10" fill="#1E293B"/>
+    <path d="M58 28 Q74 23 90 29" fill="none" stroke="#334155" stroke-width="2.4" stroke-linecap="round"/>
+
+    <!-- Mắt cười tít rạng rỡ -->
+    <path d="M51 64 Q58 56 65 64" fill="none" stroke="#1E293B" stroke-width="3" stroke-linecap="round"/>
+    <path d="M77 64 Q84 56 91 64" fill="none" stroke="#1E293B" stroke-width="3" stroke-linecap="round"/>
+    <!-- Má hồng -->
+    <ellipse cx="47" cy="74" rx="7.5" ry="4.8" fill="#FCA5A5" opacity="0.6"/>
+    <ellipse cx="94" cy="74" rx="7.5" ry="4.8" fill="#FCA5A5" opacity="0.6"/>
+    <!-- Miệng cười toe toét vui mừng -->
+    <path d="M57 77 Q70 92 83 77 Z" fill="#F43F5E" stroke="#1E293B" stroke-width="2.4" stroke-linejoin="round"/>
+    <path d="M61 78 Q70 83 79 78" fill="#FFFFFF"/>
+
+    <!-- Tay phải (phía ngoài) giơ lên vẫy tay chào vui mừng -->
+    <path d="M110 122 Q146 106 144 68" fill="none" stroke="#34D399" stroke-width="18" stroke-linecap="round"/>
+    <path d="M110 122 Q146 106 144 68" fill="none" stroke="#1E293B" stroke-width="2.8" stroke-linecap="round"/>
+    <!-- Bàn tay vẫy dễ thương -->
+    <g transform="translate(144, 62) rotate(12)">
+      <ellipse cx="0" cy="0" rx="11" ry="12" fill="#FBD3B6" stroke="#1E293B" stroke-width="2.4"/>
+      <line x1="-10" y1="2" x2="-15" y2="-4" stroke="#1E293B" stroke-width="2.4" stroke-linecap="round"/>
+    </g>
+    <!-- Nét chuyển động vẫy tay -->
+    <path d="M160 48 Q168 58 162 70" fill="none" stroke="#F59E0B" stroke-width="2.4" stroke-linecap="round"/>
+    <path d="M167 52 Q173 60 169 68" fill="none" stroke="#F59E0B" stroke-width="2" stroke-linecap="round"/>
+
+    <!-- Tay trái đưa dịu dàng ra đón nhận chiếc xe tải đồ chơi -->
+    <path d="M40 126 Q10 144 -14 148" fill="none" stroke="#34D399" stroke-width="18" stroke-linecap="round"/>
+    <path d="M40 126 Q10 144 -14 148" fill="none" stroke="#1E293B" stroke-width="2.8" stroke-linecap="round"/>
+    <ellipse cx="-16" cy="148" rx="11" ry="9.5" fill="#FBD3B6" stroke="#1E293B" stroke-width="2.4"/>
+  </g>
+
+  <!-- ========== CHIẾC XE TẢI ĐỒ CHƠI MÀU ĐỎ ĐƯỢC TRAO DỊU DÀNG Ở TRUNG TÂM ========== -->
+  <g id="red-toy-truck" transform="translate(338, 286)">
+    <!-- Ánh sáng dịu quanh chiếc xe đồ chơi -->
+    <ellipse cx="52" cy="36" rx="64" ry="34" fill="#FEF08A" opacity="0.32"/>
+    <!-- Khối gỗ đồ chơi nhiều màu trong thùng xe -->
+    <rect x="14" y="6" width="20" height="20" rx="4" fill="#38BDF8" stroke="#1E293B" stroke-width="2.2"/>
+    <circle cx="42" cy="16" r="10" fill="#4ADE80" stroke="#1E293B" stroke-width="2.2"/>
+    <!-- Thùng xe màu vàng cam ấm -->
+    <path d="M6 18 L54 18 L54 48 L12 48 Q6 48 6 42 Z" fill="#FBBF24" stroke="#1E293B" stroke-width="2.8" stroke-linejoin="round"/>
+    <line x1="22" y1="18" x2="22" y2="48" stroke="#D97706" stroke-width="2"/>
+    <line x1="38" y1="18" x2="38" y2="48" stroke="#D97706" stroke-width="2"/>
+    <!-- Cabin xe tải màu đỏ rực rỡ -->
+    <path d="M54 12 L84 12 Q94 12 98 24 L104 34 Q106 38 106 44 Q106 48 100 48 L54 48 Z" fill="url(#truckRed7)" stroke="#1E293B" stroke-width="2.8" stroke-linejoin="round"/>
+    <!-- Kính cửa sổ cabin xanh trong -->
+    <path d="M62 18 L82 18 Q88 18 91 28 L62 28 Z" fill="#BAE6FD" stroke="#1E293B" stroke-width="2.2" stroke-linejoin="round"/>
+    <!-- Đèn pha vàng nhỏ & cản trước -->
+    <circle cx="102" cy="38" r="4" fill="#FEF08A" stroke="#1E293B" stroke-width="1.8"/>
+    <rect x="98" y="45" width="10" height="5" rx="2" fill="#CBD5E1" stroke="#1E293B" stroke-width="1.8"/>
+    <!-- Hai bánh xe đen viền trắng tròn đẹp -->
+    <circle cx="28" cy="50" r="12" fill="#1E293B" stroke="#1E293B" stroke-width="2"/>
+    <circle cx="28" cy="50" r="5.5" fill="#F8FAFC"/>
+    <circle cx="28" cy="50" r="2.2" fill="#F43F5E"/>
+
+    <circle cx="82" cy="50" r="12" fill="#1E293B" stroke="#1E293B" stroke-width="2"/>
+    <circle cx="82" cy="50" r="5.5" fill="#F8FAFC"/>
+    <circle cx="82" cy="50" r="2.2" fill="#F43F5E"/>
+  </g>
+
+  <!-- Bàn tay dịu dàng của Bé Bông đỡ chắc dưới thân xe tải (lớp trên cùng) -->
+  <ellipse cx="352" cy="336" rx="11.5" ry="9.5" fill="#FBD3B6" stroke="#1E293B" stroke-width="2.4"/>
+  <ellipse cx="348" cy="322" rx="10.5" ry="8.5" fill="#FBD3B6" stroke="#1E293B" stroke-width="2.4"/>
+</svg>

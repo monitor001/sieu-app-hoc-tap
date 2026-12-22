@@ -1,0 +1,19 @@
+{
+  "name": "Không Ai Hoàn Hảo - Cùng Học",
+  "short_name": "Cùng Học",
+  "description": "Cổng học liệu tương tác cùng đồng hành với cha mẹ và con 0-8 tuổi.",
+  "lang": "vi",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#FAF8F4",
+  "theme_color": "#0ea5e9",
+  "icons": [
+    {
+      "src": "./favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

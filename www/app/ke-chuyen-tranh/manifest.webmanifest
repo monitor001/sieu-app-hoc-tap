@@ -1,0 +1,19 @@
+{
+  "id": "./",
+  "name": "Kể Chuyện Theo Tranh",
+  "short_name": "Kể Theo Tranh",
+  "description": "20 bộ tranh truyện tương tác cho bé: xem tranh nghe kể, xếp tranh đúng thứ tự và bé tự sáng tạo lời kể.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#fffbf2",
+  "theme_color": "#f97316",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

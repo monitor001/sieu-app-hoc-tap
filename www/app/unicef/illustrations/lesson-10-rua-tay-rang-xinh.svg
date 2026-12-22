@@ -1,0 +1,338 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450" overflow="hidden">
+  <defs>
+    <!-- Fresh Mint & White Bathroom Gradients -->
+    <linearGradient id="bathWall" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ECFEFF"/>
+      <stop offset="55%" stop-color="#CCFBF1"/>
+      <stop offset="100%" stop-color="#99F6E4"/>
+    </linearGradient>
+    <linearGradient id="bathFloor" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#E0F2FE"/>
+      <stop offset="100%" stop-color="#BAE6FD"/>
+    </linearGradient>
+    <linearGradient id="mirrorGlass" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="40%" stop-color="#E0F2FE"/>
+      <stop offset="100%" stop-color="#BAE6FD"/>
+    </linearGradient>
+    <linearGradient id="waterStream" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#E0F2FE" stop-opacity="0.95"/>
+      <stop offset="50%" stop-color="#7DD3FC" stop-opacity="0.85"/>
+      <stop offset="100%" stop-color="#38BDF8" stop-opacity="0.75"/>
+    </linearGradient>
+    <radialGradient id="bubbleGrad" cx="35%" cy="30%" r="65%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.95"/>
+      <stop offset="55%" stop-color="#E0F2FE" stop-opacity="0.65"/>
+      <stop offset="85%" stop-color="#FBCFE8" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#7DD3FC" stop-opacity="0.7"/>
+    </radialGradient>
+    <linearGradient id="vanityWood" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#E2E8F0"/>
+    </linearGradient>
+    <radialGradient id="floorShadowBath" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#0F766E" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#0F766E" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- ==================== LAYER 1: BACKGROUND (BRIGHT MINT & WHITE BATHROOM) ==================== -->
+  <rect x="0" y="0" width="800" height="356" fill="url(#bathWall)"/>
+
+  <!-- Clean Subtle Ceramic Wall Tiles -->
+  <g stroke="#FFFFFF" stroke-width="2" opacity="0.68">
+    <line x1="0" y1="54" x2="800" y2="54"/>
+    <line x1="0" y1="108" x2="800" y2="108"/>
+    <line x1="0" y1="162" x2="800" y2="162"/>
+    <line x1="0" y1="216" x2="800" y2="216"/>
+    <line x1="0" y1="270" x2="800" y2="270"/>
+    <line x1="0" y1="324" x2="800" y2="324"/>
+    <line x1="100" y1="0" x2="100" y2="356"/>
+    <line x1="200" y1="0" x2="200" y2="356"/>
+    <line x1="300" y1="0" x2="300" y2="356"/>
+    <line x1="400" y1="0" x2="400" y2="356"/>
+    <line x1="500" y1="0" x2="500" y2="356"/>
+    <line x1="600" y1="0" x2="600" y2="356"/>
+    <line x1="700" y1="0" x2="700" y2="356"/>
+  </g>
+
+  <!-- Bathroom Floor -->
+  <rect x="0" y="356" width="800" height="94" fill="url(#bathFloor)" stroke="#94A3B8" stroke-width="2"/>
+  <!-- Soft Non-slip Bath Mat -->
+  <ellipse cx="432" cy="412" rx="236" ry="26" fill="#FEF3C7" stroke="#FBBF24" stroke-width="2.5"/>
+  <ellipse cx="432" cy="412" rx="212" ry="18" fill="none" stroke="#FDE68A" stroke-width="2" stroke-dasharray="8 6"/>
+
+  <!-- Frosted Bathroom Window (Top Left) -->
+  <g id="bath-window">
+    <rect x="34" y="34" width="128" height="102" rx="10" fill="#FFFFFF" stroke="#334155" stroke-width="2.5"/>
+    <rect x="44" y="44" width="108" height="82" rx="6" fill="#E0F2FE"/>
+    <polygon points="44,86 92,44 114,44 44,108" fill="#FFFFFF" opacity="0.65"/>
+    <polygon points="88,126 152,66 152,86 108,126" fill="#FFFFFF" opacity="0.5"/>
+    <line x1="98" y1="44" x2="98" y2="126" stroke="#334155" stroke-width="2.2"/>
+  </g>
+
+  <!-- Towel Rack (Right Wall) with Fluffy Folded Towels -->
+  <g id="towel-rack">
+    <rect x="652" y="138" width="112" height="9" rx="4" fill="#94A3B8" stroke="#334155" stroke-width="2"/>
+    <!-- Sunny yellow towel -->
+    <rect x="664" y="140" width="42" height="84" rx="8" fill="#FDE047" stroke="#334155" stroke-width="2.3"/>
+    <line x1="666" y1="208" x2="704" y2="208" stroke="#F59E0B" stroke-width="3"/>
+    <!-- Mint blue towel -->
+    <rect x="712" y="140" width="42" height="72" rx="8" fill="#38BDF8" stroke="#334155" stroke-width="2.3"/>
+    <line x1="714" y1="196" x2="752" y2="196" stroke="#0284C7" stroke-width="3"/>
+  </g>
+
+  <!-- ==================== LAYER 2: MIRROR, SHELF, TOOTHBRUSHES & SOAP ==================== -->
+  <!-- Round Mirror with Warm Wooden Frame -->
+  <g id="round-mirror">
+    <circle cx="336" cy="134" r="96" fill="#D99B66" stroke="#334155" stroke-width="3"/>
+    <circle cx="336" cy="134" r="86" fill="url(#mirrorGlass)" stroke="#925E2E" stroke-width="2"/>
+    <!-- Glossy diagonal reflection stripes -->
+    <polygon points="274,84 316,56 336,56 262,126" fill="#FFFFFF" opacity="0.72"/>
+    <polygon points="266,144 366,60 384,68 274,162" fill="#FFFFFF" opacity="0.48"/>
+    <!-- Tiny sparkle stars on clean mirror -->
+    <path d="M390 88 L393 95 L400 98 L393 101 L390 108 L387 101 L380 98 L387 95 Z" fill="#FFFFFF"/>
+    <path d="M286 172 L288 177 L293 179 L288 181 L286 186 L284 181 L279 179 L284 177 Z" fill="#FFFFFF"/>
+  </g>
+
+  <!-- Shelf next to Mirror: Toothbrush Cup (2 colorful toothbrushes) & Sparkling Soap Bar -->
+  <g id="bathroom-shelf">
+    <!-- Left Shelf -->
+    <rect x="64" y="230" width="154" height="12" rx="5" fill="#D99B66" stroke="#334155" stroke-width="2.4"/>
+
+    <!-- Toothbrush Cup with 2 Bright Toothbrushes -->
+    <g transform="translate(116, 198)">
+      <!-- Coral-pink toothbrush -->
+      <g transform="rotate(-14)">
+        <rect x="-12" y="-38" width="7" height="54" rx="3.5" fill="#FB7185" stroke="#1E293B" stroke-width="2"/>
+        <rect x="-15" y="-36" width="6" height="14" rx="2" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.8"/>
+        <line x1="-15" y1="-31" x2="-9" y2="-31" stroke="#CBD5E1" stroke-width="1.4"/>
+        <line x1="-15" y1="-26" x2="-9" y2="-26" stroke="#CBD5E1" stroke-width="1.4"/>
+      </g>
+      <!-- Sky-blue toothbrush -->
+      <g transform="rotate(14)">
+        <rect x="5" y="-42" width="7" height="58" rx="3.5" fill="#38BDF8" stroke="#1E293B" stroke-width="2"/>
+        <rect x="9" y="-40" width="6" height="14" rx="2" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.8"/>
+        <line x1="9" y1="-35" x2="15" y2="-35" stroke="#CBD5E1" stroke-width="1.4"/>
+        <line x1="9" y1="-30" x2="15" y2="-30" stroke="#CBD5E1" stroke-width="1.4"/>
+      </g>
+      <!-- Striped toothpaste tube (no text) -->
+      <path d="M-2 -26 L8 -26 L6 8 L0 8 Z" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.8"/>
+      <rect x="-1" y="-18" width="8" height="6" fill="#2DD4BF"/>
+      <rect x="1" y="-31" width="4" height="5" rx="1" fill="#F43F5E" stroke="#1E293B" stroke-width="1.5"/>
+      <!-- Pastel Cup -->
+      <path d="M-20 -2 L20 -2 L16 32 Q0 35 -16 32 Z" fill="#FEF08A" stroke="#1E293B" stroke-width="2.4"/>
+      <path d="M-18 14 L18 14" stroke="#F59E0B" stroke-width="3"/>
+    </g>
+
+    <!-- Soap Dish & Sparkling Pink/Mint Soap Bar -->
+    <g transform="translate(182, 224)">
+      <ellipse cx="0" cy="4" rx="26" ry="7" fill="#FFFFFF" stroke="#1E293B" stroke-width="2.2"/>
+      <rect x="-18" y="-12" width="36" height="16" rx="8" fill="#F9A8D4" stroke="#1E293B" stroke-width="2.2"/>
+      <ellipse cx="-6" cy="-7" rx="7" ry="2.5" fill="#FFFFFF" opacity="0.7"/>
+      <!-- Sparkles around soap -->
+      <path d="M22 -18 L24 -13 L29 -11 L24 -9 L22 -4 L20 -9 L15 -11 L20 -13 Z" fill="#FBBF24"/>
+      <path d="M-24 -14 L-22 -10 L-18 -8 L-22 -6 L-24 -2 L-26 -6 L-30 -8 L-26 -10 Z" fill="#FFFFFF"/>
+    </g>
+  </g>
+
+  <!-- Sink Counter & Pedestal Cabinet -->
+  <g id="bathroom-sink">
+    <!-- Vanity body -->
+    <rect x="172" y="294" width="292" height="82" rx="10" fill="url(#vanityWood)" stroke="#334155" stroke-width="2.8"/>
+    <line x1="318" y1="296" x2="318" y2="376" stroke="#CBD5E1" stroke-width="2.5"/>
+    <circle cx="304" cy="336" r="4.5" fill="#94A3B8" stroke="#334155" stroke-width="1.8"/>
+    <circle cx="332" cy="336" r="4.5" fill="#94A3B8" stroke="#334155" stroke-width="1.8"/>
+    <!-- Porcelain Sink Basin -->
+    <path d="M164 268 L472 268 L468 296 Q318 308 168 296 Z" fill="#FFFFFF" stroke="#334155" stroke-width="2.8"/>
+    <ellipse cx="338" cy="268" rx="92" ry="18" fill="#E0F2FE" stroke="#334155" stroke-width="2.4"/>
+
+    <!-- Curved Chrome Faucet -->
+    <path d="M336 258 L336 232 Q336 210 356 210 Q372 210 372 226" fill="none" stroke="#94A3B8" stroke-width="12" stroke-linecap="round"/>
+    <path d="M336 258 L336 232 Q336 210 356 210 Q372 210 372 226" fill="none" stroke="#E2E8F0" stroke-width="5" stroke-linecap="round"/>
+    <path d="M336 258 L336 232 Q336 210 356 210 Q372 210 372 226" fill="none" stroke="#334155" stroke-width="2.4" stroke-linecap="round"/>
+    <!-- Faucet handle -->
+    <rect x="318" y="248" width="18" height="7" rx="3" fill="#CBD5E1" stroke="#334155" stroke-width="2"/>
+
+    <!-- Gentle Water Stream Flowing Down -->
+    <path d="M367 228 Q364 252 365 276 L379 276 Q380 252 377 228 Z" fill="url(#waterStream)"/>
+    <line x1="371" y1="232" x2="370" y2="270" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" opacity="0.8"/>
+
+    <!-- Liquid soap pump bottle on right counter -->
+    <rect x="424" y="236" width="24" height="32" rx="6" fill="#5EEAD4" stroke="#1E293B" stroke-width="2.2"/>
+    <line x1="436" y1="236" x2="436" y2="224" stroke="#1E293B" stroke-width="3"/>
+    <path d="M428 224 L444 224" stroke="#1E293B" stroke-width="3" stroke-linecap="round"/>
+  </g>
+
+  <!-- Shadows on Floor -->
+  <ellipse cx="298" cy="414" rx="76" ry="14" fill="url(#floorShadowBath)"/>
+  <ellipse cx="566" cy="414" rx="72" ry="14" fill="url(#floorShadowBath)"/>
+
+  <!-- ==================== LAYER 3: FOREGROUND (BE BONG ON STEP STOOL + MOM DEMONSTRATING) ==================== -->
+
+  <!-- Safe Two-Step Kid Stool (Anti-slip rubber pads) -->
+  <g id="safety-step-stool">
+    <!-- Back/upper step -->
+    <path d="M236 334 L354 334 L366 410 L224 410 Z" fill="#60A5FA" stroke="#1E293B" stroke-width="2.8" stroke-linejoin="round"/>
+    <rect x="242" y="330" width="106" height="10" rx="4" fill="#FEF08A" stroke="#1E293B" stroke-width="2.2"/>
+    <!-- Lower front step -->
+    <rect x="218" y="370" width="154" height="14" rx="5" fill="#93C5FD" stroke="#1E293B" stroke-width="2.5"/>
+    <rect x="234" y="372" width="122" height="5" rx="2" fill="#FEF08A"/>
+    <!-- Cutout arch underneath -->
+    <path d="M254 410 Q295 384 336 410 Z" fill="#FEF3C7" stroke="#1E293B" stroke-width="2.5"/>
+  </g>
+
+  <!-- BE BONG (Standing solidly on step stool, sunny yellow shirt with sleeves rolled up, happily lathering foamy hands!) -->
+  <g id="be-bong-washing">
+    <!-- Legs standing securely on top step -->
+    <rect x="272" y="294" width="15" height="36" rx="6" fill="#FBD3B6" stroke="#1E293B" stroke-width="2.5"/>
+    <rect x="300" y="294" width="15" height="36" rx="6" fill="#FBD3B6" stroke="#1E293B" stroke-width="2.5"/>
+    <!-- Shorts/Skirt -->
+    <path d="M262 276 L326 276 L332 302 L256 302 Z" fill="#FB7185" stroke="#1E293B" stroke-width="2.6" stroke-linejoin="round"/>
+    <!-- Cute indoor shoes -->
+    <ellipse cx="279" cy="330" rx="13" ry="6" fill="#FFFFFF" stroke="#1E293B" stroke-width="2.2"/>
+    <ellipse cx="309" cy="330" rx="13" ry="6" fill="#FFFFFF" stroke="#1E293B" stroke-width="2.2"/>
+
+    <!-- Torso (Sunny yellow t-shirt #FBBF24) -->
+    <path d="M266 214 Q294 206 322 214 L328 280 L260 280 Z" fill="#FBBF24" stroke="#1E293B" stroke-width="2.8" stroke-linejoin="round"/>
+    <!-- Rolled sleeves -->
+    <ellipse cx="322" cy="232" rx="11" ry="13" fill="#FEF08A" stroke="#1E293B" stroke-width="2.3"/>
+
+    <!-- Twin Pigtails + Red/Pink Bows -->
+    <circle cx="246" cy="148" r="16" fill="#1E293B" stroke="#1E293B" stroke-width="2.2"/>
+    <circle cx="332" cy="144" r="15" fill="#1E293B" stroke="#1E293B" stroke-width="2.2"/>
+    <g fill="#F43F5E" stroke="#1E293B" stroke-width="2">
+      <ellipse cx="255" cy="140" rx="7.5" ry="4.5" transform="rotate(-30 255 140)"/>
+      <ellipse cx="261" cy="148" rx="7.5" ry="4.5" transform="rotate(24 261 148)"/>
+      <circle cx="258" cy="144" r="3" fill="#FDA4AF"/>
+      <ellipse cx="324" cy="138" rx="7.5" ry="4.5" transform="rotate(28 324 138)"/>
+      <ellipse cx="318" cy="146" rx="7.5" ry="4.5" transform="rotate(-24 318 146)"/>
+      <circle cx="321" cy="142" r="3" fill="#FDA4AF"/>
+    </g>
+
+    <!-- Be Bong's Head (looking excitedly down at bubbly hands) -->
+    <g transform="translate(292, 174) rotate(8)">
+      <circle cx="-31" cy="4" r="7" fill="#FBD3B6" stroke="#1E293B" stroke-width="2.4"/>
+      <ellipse cx="0" cy="2" rx="32" ry="31" fill="#FBD3B6" stroke="#1E293B" stroke-width="2.8"/>
+      <!-- Rosy cheeks -->
+      <ellipse cx="-14" cy="12" rx="7.5" ry="4.5" fill="#FCA5A5" opacity="0.6"/>
+      <ellipse cx="18" cy="12" rx="7.5" ry="4.5" fill="#FCA5A5" opacity="0.6"/>
+      <!-- Cute Bangs -->
+      <path d="M-32 0 Q-32 -29 2 -30 Q33 -28 32 0 Q22 -12 8 -12 Q-2 -6 -12 -12 Q-24 -12 -32 0 Z" fill="#1E293B" stroke="#1E293B" stroke-width="2.2"/>
+      <path d="M-14 -20 Q2 -26 16 -20" fill="none" stroke="#334155" stroke-width="3" stroke-linecap="round"/>
+      <!-- Sparkling happy eyes looking toward soapy hands -->
+      <circle cx="-5" cy="3" r="4.3" fill="#1E293B"/>
+      <circle cx="-3.6" cy="1.8" r="1.6" fill="#FFFFFF"/>
+      <circle cx="16" cy="3" r="4.3" fill="#1E293B"/>
+      <circle cx="17.4" cy="1.8" r="1.6" fill="#FFFFFF"/>
+      <!-- Delighted open smile -->
+      <path d="M-4 15 Q7 25 17 15 Z" fill="#FB7185" stroke="#1E293B" stroke-width="2.2" stroke-linejoin="round"/>
+    </g>
+
+    <!-- Be Bong's Arms Reaching Forward Under Water Stream -->
+    <path d="M316 238 Q340 258 364 256" fill="none" stroke="#FBD3B6" stroke-width="15" stroke-linecap="round"/>
+    <path d="M316 231 Q340 250 364 248" fill="none" stroke="#1E293B" stroke-width="2.4" stroke-linecap="round"/>
+    <path d="M314 246 Q338 266 364 264" fill="none" stroke="#1E293B" stroke-width="2.4" stroke-linecap="round"/>
+
+    <!-- Fluffy White Soap Foam Cloud on Be Bong's Rubbing Hands! -->
+    <g id="be-bong-soap-foam" transform="translate(370, 256)">
+      <circle cx="-10" cy="0" r="12" fill="#FFFFFF" stroke="#93C5FD" stroke-width="2"/>
+      <circle cx="4" cy="-6" r="14" fill="#FFFFFF" stroke="#93C5FD" stroke-width="2"/>
+      <circle cx="14" cy="3" r="12" fill="#FFFFFF" stroke="#93C5FD" stroke-width="2"/>
+      <circle cx="-2" cy="8" r="11" fill="#FFFFFF" stroke="#93C5FD" stroke-width="2"/>
+      <circle cx="8" cy="8" r="9" fill="#F8FAFC"/>
+      <circle cx="-4" cy="-3" r="8" fill="#FFFFFF"/>
+      <!-- Cute fingers peeking slightly inside foam -->
+      <ellipse cx="-2" cy="2" rx="7" ry="4" fill="#FBD3B6" opacity="0.65"/>
+    </g>
+  </g>
+
+  <!-- MOM (Standing next to sink on right, slightly leaning in, demonstrating hand-washing with foamy hands!) -->
+  <g id="mom-washing">
+    <!-- Mom's Navy Trousers (#1E3A5F) -->
+    <path d="M534 294 L608 294 L616 408 L582 408 L572 344 L562 408 L528 408 Z" fill="#1E3A5F" stroke="#1E293B" stroke-width="2.8" stroke-linejoin="round"/>
+    <!-- Mom's comfy indoor slippers -->
+    <ellipse cx="544" cy="410" rx="20" ry="8" fill="#FEF08A" stroke="#1E293B" stroke-width="2.3"/>
+    <ellipse cx="600" cy="410" rx="20" ry="8" fill="#FEF08A" stroke="#1E293B" stroke-width="2.3"/>
+
+    <!-- Mom's Sky Blue Blouse (#38BDF8) with rolled sleeves -->
+    <path d="M524 196 Q568 182 612 198 L616 300 L524 300 Z" fill="#38BDF8" stroke="#1E293B" stroke-width="2.8" stroke-linejoin="round"/>
+    <path d="M548 192 L566 212 L584 192" fill="#E0F2FE" stroke="#1E293B" stroke-width="2.2" stroke-linejoin="round"/>
+
+    <!-- Neck -->
+    <rect x="556" y="166" width="22" height="26" rx="8" fill="#F3BC96" stroke="#1E293B" stroke-width="2.4"/>
+
+    <!-- Low Bun Hair (Right back of head) -->
+    <circle cx="604" cy="148" r="19" fill="#1E293B" stroke="#1E293B" stroke-width="2.2"/>
+    <path d="M594 134 Q584 148 594 162" fill="none" stroke="#FB7185" stroke-width="4" stroke-linecap="round"/>
+
+    <!-- Mom's Head (gently angled toward Be Bong) -->
+    <g transform="translate(560, 134) rotate(-8)">
+      <ellipse cx="0" cy="0" rx="34" ry="37" fill="#FBD3B6" stroke="#1E293B" stroke-width="2.8"/>
+      <ellipse cx="-18" cy="10" rx="7.5" ry="4.5" fill="#FCA5A5" opacity="0.55"/>
+      <ellipse cx="14" cy="10" rx="7" ry="4.5" fill="#FCA5A5" opacity="0.45"/>
+      <!-- Neat dark hair -->
+      <path d="M-34 -4 Q-34 -38 2 -39 Q36 -36 35 2 Q26 12 22 0 Q12 -18 -8 -20 Q-24 -16 -34 -4 Z" fill="#1E293B" stroke="#1E293B" stroke-width="2.2"/>
+      <path d="M-16 -28 Q2 -34 18 -24" fill="none" stroke="#334155" stroke-width="3" stroke-linecap="round"/>
+      <!-- Warm smiling eyes looking at Be Bong -->
+      <circle cx="-16" cy="-2" r="4.1" fill="#1E293B"/>
+      <circle cx="-17.4" cy="-3.4" r="1.5" fill="#FFFFFF"/>
+      <circle cx="6" cy="-2" r="4.1" fill="#1E293B"/>
+      <circle cx="4.6" cy="-3.4" r="1.5" fill="#FFFFFF"/>
+      <!-- Warm smile -->
+      <path d="M-16 14 Q-5 24 6 14" fill="none" stroke="#1E293B" stroke-width="2.6" stroke-linecap="round"/>
+    </g>
+
+    <!-- Mom's Arms Modeling Hand-Washing Motion -->
+    <path d="M532 214 Q498 238 486 258" fill="none" stroke="#38BDF8" stroke-width="22" stroke-linecap="round"/>
+    <path d="M524 206 Q490 230 480 252" fill="none" stroke="#1E293B" stroke-width="2.5" stroke-linecap="round"/>
+    <!-- Rolled cuff + forearm -->
+    <ellipse cx="504" cy="242" rx="11" ry="14" transform="rotate(-35 504 242)" fill="#E0F2FE" stroke="#1E293B" stroke-width="2.2"/>
+    <path d="M498 248 Q482 260 470 256" fill="none" stroke="#FBD3B6" stroke-width="15" stroke-linecap="round"/>
+    <path d="M498 241 Q482 252 470 249" fill="none" stroke="#1E293B" stroke-width="2.4" stroke-linecap="round"/>
+
+    <!-- Mom's Foamy Hands Rubbing Together to Model 6 Steps -->
+    <g id="mom-soap-foam" transform="translate(466, 254)">
+      <circle cx="-8" cy="-2" r="12" fill="#FFFFFF" stroke="#93C5FD" stroke-width="2"/>
+      <circle cx="6" cy="-7" r="13" fill="#FFFFFF" stroke="#93C5FD" stroke-width="2"/>
+      <circle cx="12" cy="5" r="11" fill="#FFFFFF" stroke="#93C5FD" stroke-width="2"/>
+      <circle cx="-4" cy="8" r="10" fill="#FFFFFF" stroke="#93C5FD" stroke-width="2"/>
+      <ellipse cx="2" cy="1" rx="8" ry="5" fill="#FBD3B6" opacity="0.6"/>
+    </g>
+  </g>
+
+  <!-- ==================== FLOATING IRIDESCENT SOAP BUBBLES ==================== -->
+  <g id="floating-bubbles">
+    <g transform="translate(408, 206)">
+      <circle cx="0" cy="0" r="16" fill="url(#bubbleGrad)" stroke="#7DD3FC" stroke-width="1.6"/>
+      <ellipse cx="-5" cy="-5" rx="4.5" ry="2.5" transform="rotate(-35 -5 -5)" fill="#FFFFFF"/>
+    </g>
+    <g transform="translate(442, 168)">
+      <circle cx="0" cy="0" r="11" fill="url(#bubbleGrad)" stroke="#F9A8D4" stroke-width="1.5"/>
+      <circle cx="-3.5" cy="-3.5" r="2.5" fill="#FFFFFF"/>
+    </g>
+    <g transform="translate(382, 162)">
+      <circle cx="0" cy="0" r="9" fill="url(#bubbleGrad)" stroke="#7DD3FC" stroke-width="1.5"/>
+      <circle cx="-2.8" cy="-2.8" r="2" fill="#FFFFFF"/>
+    </g>
+    <g transform="translate(466, 204)">
+      <circle cx="0" cy="0" r="13" fill="url(#bubbleGrad)" stroke="#5EEAD4" stroke-width="1.5"/>
+      <ellipse cx="-4" cy="-4" rx="3.5" ry="2" transform="rotate(-35 -4 -4)" fill="#FFFFFF"/>
+    </g>
+    <g transform="translate(348, 198)">
+      <circle cx="0" cy="0" r="7.5" fill="url(#bubbleGrad)" stroke="#7DD3FC" stroke-width="1.4"/>
+      <circle cx="-2.2" cy="-2.2" r="1.8" fill="#FFFFFF"/>
+    </g>
+    <g transform="translate(424, 128)">
+      <circle cx="0" cy="0" r="14" fill="url(#bubbleGrad)" stroke="#FDE047" stroke-width="1.5"/>
+      <ellipse cx="-4.5" cy="-4.5" rx="4" ry="2.2" transform="rotate(-35 -4.5 -4.5)" fill="#FFFFFF"/>
+    </g>
+    <g transform="translate(486, 146)">
+      <circle cx="0" cy="0" r="8" fill="url(#bubbleGrad)" stroke="#7DD3FC" stroke-width="1.4"/>
+      <circle cx="-2.5" cy="-2.5" r="1.8" fill="#FFFFFF"/>
+    </g>
+    <!-- Clean sparkle stars -->
+    <path d="M402 240 L404 245 L409 247 L404 249 L402 254 L400 249 L395 247 L400 245 Z" fill="#FBBF24"/>
+    <path d="M454 114 L457 120 L463 123 L457 126 L454 132 L451 126 L445 123 L451 120 Z" fill="#FFFFFF"/>
+  </g>
+</svg>

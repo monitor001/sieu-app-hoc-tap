@@ -1,0 +1,742 @@
+import { chooseOption, advanceScene, VERDICT, getGameResume } from './game.js';
+import { createAudioController } from './audio.js';
+import { createSpeechController } from './speech.js';
+import { AUDIO_CLIPS } from './audio-clips.js';
+import { showSituationArt } from './art.js';
+import {
+  MODULES,
+  SERIES,
+  createCurriculumState,
+  selectLesson,
+  completeLesson,
+  returnToModuleHub,
+  getCurriculumProgress,
+  findModule,
+  findLesson,
+  modulesForTrack,
+  setTrack,
+} from './curriculum.js';
+import {
+  APP_ID,
+  PROGRESS_SCHEMA_VERSION,
+  loadProgress,
+  saveProgress as persistProgress,
+  markLessonCompleted,
+  setResume,
+  clearResume,
+  recordAnswer,
+  createDefaultProgress,
+  getProgressSnapshot,
+  publishProgressSnapshot,
+  installProgressMessageHandler,
+} from './progress.js';
+
+const OFFLINE_CACHE_NAME = 'be-gau-loi-hay-v4-4ebb372a';
+const FINISH_PHRASE = 'Bé đã hoàn thành bài này rồi! Hãy cùng người lớn luyện thêm mỗi ngày nhé.';
+const VALID_TRACKS = ['mam-3-6', 'tieu-6-8', 'all'];
+
+const $ = (selector) => document.querySelector(selector);
+const coverPanel = $('#coverPanel');
+const modulePanel = $('#modulePanel');
+const lessonPanel = $('#lessonPanel');
+const gamePanel = $('#gamePanel');
+const finishPanel = $('#finishPanel');
+const moduleGrid = $('#moduleGrid');
+const lessonGrid = $('#lessonGrid');
+const choiceGrid = $('#choiceGrid');
+
+function getValidLessonIds() {
+  return new Set(MODULES.flatMap((mod) => mod.lessons.map((lesson) => lesson.id)));
+}
+
+function loadSavedProgress() {
+  return loadProgress({
+    storage: window.localStorage,
+    defaultTrack: 'mam-3-6',
+    validLessonIds: getValidLessonIds(),
+    validTracks: VALID_TRACKS,
+  });
+}
+
+function saveProgressState() {
+  progressState = {
+    ...progressState,
+    appId: APP_ID,
+    schemaVersion: PROGRESS_SCHEMA_VERSION,
+    completedLessonIds: Array.isArray(curriculum.completedLessonIds) ? [...curriculum.completedLessonIds] : [],
+    track: curriculum.track || progressState?.track || 'mam-3-6',
+  };
+  persistProgress(progressState, {
+    storage: window.localStorage,
+    validLessonIds: getValidLessonIds(),
+    validTracks: VALID_TRACKS,
+  });
+  publishProgressSnapshot(progressState, { totalLessons: SERIES.totalLessons });
+}
+
+let progressState = loadSavedProgress();
+let curriculum = {
+  ...createCurriculumState(),
+  completedLessonIds: [...(progressState.completedLessonIds || [])],
+  track: progressState.track || 'mam-3-6',
+};
+let activeModule = null;
+let activeLesson = null;
+let game = null;
+let lastScene = null;
+let lastCueKey = null;
+let queueNextCue = false;
+let pendingChoice = null;
+let resetConfirmPending = false;
+let resetConfirmTimer = null;
+let speechDelayTimer = null;
+
+const audio = createAudioController();
+const speech = createSpeechController({ muted: () => audio.isMuted() });
+
+function playCue(kind) {
+  try { audio.play(kind); } catch { /* bỏ qua */ }
+}
+
+function say(text, options) {
+  try { return speech.speak(text, options); } catch { return false; }
+}
+
+function stopSpeaking() {
+  if (speechDelayTimer) {
+    clearTimeout(speechDelayTimer);
+    speechDelayTimer = null;
+  }
+  try { audio.cancel?.(); } catch { /* bỏ qua */ }
+  try { speech.cancel(); } catch { /* bỏ qua */ }
+}
+
+function playCueThen(kind, fn, delayMs = 150) {
+  if (speechDelayTimer) {
+    clearTimeout(speechDelayTimer);
+    speechDelayTimer = null;
+  }
+  playCue(kind);
+  if (audio.isMuted()) return;
+  speechDelayTimer = setTimeout(() => {
+    speechDelayTimer = null;
+    if (!audio.isMuted()) fn();
+  }, delayMs);
+}
+
+function setScreen(screen) {
+  coverPanel.hidden = screen !== 'cover';
+  modulePanel.hidden = screen !== 'modules';
+  lessonPanel.hidden = screen !== 'lessons';
+  gamePanel.hidden = screen !== 'game';
+  finishPanel.hidden = screen !== 'finish';
+}
+
+function clearResetConfirmState() {
+  resetConfirmPending = false;
+  if (resetConfirmTimer) {
+    clearTimeout(resetConfirmTimer);
+    resetConfirmTimer = null;
+  }
+  const btn = $('#resetProgressButton');
+  if (btn) {
+    btn.classList.remove('is-confirming');
+    btn.textContent = '↺ Đặt lại tiến độ';
+  }
+}
+
+function getProgressPercent(progress) {
+  return Math.round((progress.completed / Math.max(progress.total, 1)) * 100);
+}
+
+function getVisibleLessons() {
+  return modulesForTrack(curriculum.track ?? 'all').flatMap((mod) => mod.lessons);
+}
+
+function getNextLesson() {
+  const lessons = getVisibleLessons();
+  return lessons.find((lesson) => !curriculum.completedLessonIds.includes(lesson.id)) || null;
+}
+
+function getLessonModule(lessonId) {
+  return MODULES.find((mod) => mod.lessons.some((lesson) => lesson.id === lessonId)) || null;
+}
+
+function renderProgress() {
+  const progress = getCurriculumProgress(curriculum);
+  const percent = getProgressPercent(progress);
+  $('#curriculumProgress').textContent = `${progress.completed} / ${progress.total}`;
+  $('#curriculumProgressFill').style.width = `${percent}%`;
+  $('#curriculumProgressFill').parentElement?.setAttribute('aria-label', `Tiến độ ${percent}%`);
+
+  const summary = $('#progressSummary');
+  if (summary) {
+    const starsEarned = progress.completed * 5;
+    const starsTotal = progress.total * 5;
+    if (progress.total === 0) {
+      summary.textContent = 'Chưa có bài trong lộ trình này.';
+    } else if (progress.completed === 0) {
+      summary.textContent = `Chưa học bài nào • 0% • 0/${starsTotal} sao • Còn ${progress.total} bài.`;
+    } else if (progress.completed >= progress.total) {
+      summary.textContent = `Đã hoàn thành ${progress.total}/${progress.total} bài • 100% • ${starsEarned}/${starsTotal} sao • Bé thật giỏi!`;
+    } else {
+      const remaining = progress.total - progress.completed;
+      summary.textContent = `Đã học ${progress.completed}/${progress.total} bài • ${percent}% • ${starsEarned}/${starsTotal} sao • Còn ${remaining} bài.`;
+    }
+  }
+
+  const suggestion = $('#nextLessonSuggestion');
+  if (suggestion) {
+    const next = getNextLesson();
+    if (!next) {
+      suggestion.textContent = progress.total > 0 ? 'Bé đã học xong lộ trình này. Có thể chọn "Tất cả" hoặc học lại bài yêu thích.' : '';
+    } else {
+      const mod = getLessonModule(next.id);
+      const prefix = progress.completed === 0 ? 'Bắt đầu từ: ' : 'Bài tiếp theo nên học: ';
+      suggestion.textContent = `${prefix}${next.title}${mod ? ` (${mod.title})` : ''}.`;
+    }
+  }
+
+  const resetBtn = $('#resetProgressButton');
+  if (resetBtn) {
+    const hasProgress = curriculum.completedLessonIds.length > 0;
+    resetBtn.hidden = !hasProgress;
+    if (!hasProgress) clearResetConfirmState();
+  }
+}
+
+function onResetProgressClick() {
+  const btn = $('#resetProgressButton');
+  if (!btn || curriculum.completedLessonIds.length === 0) return;
+  if (!resetConfirmPending) {
+    resetConfirmPending = true;
+    btn.classList.add('is-confirming');
+    btn.textContent = 'Bấm lại để đặt lại tiến độ?';
+    if (resetConfirmTimer) clearTimeout(resetConfirmTimer);
+    resetConfirmTimer = setTimeout(clearResetConfirmState, 5000);
+    return;
+  }
+  clearResetConfirmState();
+  curriculum = { ...curriculum, completedLessonIds: [] };
+  progressState = { ...createDefaultProgress(curriculum.track || 'mam-3-6'), track: curriculum.track || 'mam-3-6' };
+  saveProgressState();
+  renderModuleList();
+}
+
+function openModuleCatalogue() {
+  clearResetConfirmState();
+  renderModuleList();
+  setScreen('modules');
+  $('#hubTitle').focus();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function returnToCover() {
+  clearResetConfirmState();
+  curriculum = returnToModuleHub(curriculum);
+  activeModule = null;
+  activeLesson = null;
+  game = null;
+  lastCueKey = null;
+  stopSpeaking();
+  setScreen('cover');
+  $('#coverTitle').focus();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function renderModuleList() {
+  renderProgress();
+  const track = curriculum.track ?? 'mam-3-6';
+  document.querySelectorAll('[data-track-btn]').forEach((btn) => {
+    const active = btn.getAttribute('data-track-btn') === track;
+    btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+    btn.classList.toggle('is-active', active);
+  });
+  const eyebrow = $('#hubEyebrow');
+  if (eyebrow) {
+    eyebrow.textContent =
+      track === 'mam-3-6'
+        ? 'LỘ TRÌNH MẦM - 3–6 TUỔI'
+        : track === 'tieu-6-8'
+          ? 'LỘ TRÌNH TIỂU - 6–8 TUỔI'
+          : 'LỘ TRÌNH ĐẦY ĐỦ - MỌI MODULE';
+  }
+  const nextLesson = getNextLesson();
+  const list = modulesForTrack(track);
+  moduleGrid.replaceChildren(...list.map((mod) => {
+    const done = mod.lessons.filter((lesson) => curriculum.completedLessonIds.includes(lesson.id)).length;
+    const percent = Math.round((done / Math.max(mod.lessonCount, 1)) * 100);
+    const hasNext = nextLesson && mod.lessons.some((lesson) => lesson.id === nextLesson.id);
+    const card = document.createElement('article');
+    card.className = `grade-card${done === mod.lessonCount ? ' completed' : ''}`;
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'grade-card-button';
+    button.setAttribute('aria-label', `Xem ${mod.lessonCount} bài của ${mod.title}`);
+
+    const icon = document.createElement('span');
+    icon.className = 'grade-icon';
+    icon.setAttribute('aria-hidden', 'true');
+    icon.textContent = mod.icon;
+    const label = document.createElement('span');
+    label.className = 'grade-label';
+    label.textContent = hasNext ? 'BƯỚC 1 - GỢI Ý TIẾP THEO' : 'BƯỚC 1 - MODULE';
+    const title = document.createElement('strong');
+    title.className = 'grade-title';
+    title.textContent = mod.title;
+    const overview = document.createElement('span');
+    overview.className = 'grade-overview';
+    overview.textContent = mod.overview;
+    const meta = document.createElement('span');
+    meta.className = 'grade-meta';
+    meta.textContent = `${done}/${mod.lessonCount} bài đã học · ${percent}% · ${mod.situationCount} tình huống`;
+    const action = document.createElement('span');
+    action.className = 'grade-card-action';
+    action.textContent = done === mod.lessonCount ? 'Đã xong - xem lại →' : hasNext ? 'Tiếp tục học →' : 'Chọn module này →';
+
+    button.append(icon, label, title, overview, meta, action);
+    button.addEventListener('click', () => openModule(mod.id));
+    card.append(button);
+    return card;
+  }));
+}
+
+function onSelectTrack(track) {
+  curriculum = setTrack(curriculum, track);
+  saveProgressState();
+  renderModuleList();
+}
+
+function openModule(moduleId) {
+  activeModule = findModule(moduleId);
+  if (!activeModule) return;
+  renderLessonList();
+  setScreen('lessons');
+  $('#lessonPageTitle').focus();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function renderLessonList() {
+  const lessons = activeModule.lessons;
+  const done = lessons.filter((lesson) => curriculum.completedLessonIds.includes(lesson.id)).length;
+  const percent = Math.round((done / Math.max(lessons.length, 1)) * 100);
+  const nextInModule = lessons.find((lesson) => !curriculum.completedLessonIds.includes(lesson.id)) || null;
+  $('#lessonPageEyebrow').textContent = `BƯỚC 2 - ${activeModule.title.toLocaleUpperCase('vi-VN')}`;
+  $('#lessonPageTitle').textContent = `Chọn bài - ${activeModule.title}`;
+  $('#lessonPageDescription').textContent = `${activeModule.overview} Mỗi bài có 5 tình huống. Sau bài, luyện thêm với người lớn theo ghi chú dành cho phụ huynh.`;
+  $('#gradeLessonProgress').textContent = `${done} / ${lessons.length}`;
+  const suggestion = $('#lessonNextSuggestion');
+  if (suggestion) {
+    if (!nextInModule) {
+      suggestion.textContent = `Đã học xong ${lessons.length}/${lessons.length} bài (${percent}%). Bé có thể học lại bài yêu thích.`;
+    } else {
+      const idx = lessons.findIndex((lesson) => lesson.id === nextInModule.id) + 1;
+      suggestion.textContent = done === 0
+        ? `Bắt đầu từ Bài ${idx}: ${nextInModule.title}.`
+        : `Bài đang dở gợi ý: Bài ${idx} - ${nextInModule.title} (${done}/${lessons.length} bài đã xong, ${percent}%).`;
+    }
+  }
+  lessonGrid.replaceChildren(...lessons.map((lesson, index) => {
+    const completed = curriculum.completedLessonIds.includes(lesson.id);
+    const isNext = nextInModule && nextInModule.id === lesson.id;
+    const card = document.createElement('article');
+    card.className = `lesson-card${completed ? ' is-complete' : ''}${isNext ? ' is-next' : ''}`;
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'lesson-card-button';
+    button.setAttribute('aria-label', `Bắt đầu bài ${index + 1}: ${lesson.title}`);
+    const heading = document.createElement('span');
+    heading.className = 'lesson-card-heading';
+    const number = document.createElement('span');
+    number.className = 'lesson-number';
+    number.textContent = `BÀI ${index + 1}`;
+    const status = document.createElement('span');
+    status.className = 'lesson-status';
+    status.textContent = completed ? 'ĐÃ HỌC ✓' : isNext ? 'ĐANG DỞ / TIẾP THEO' : '5 TÌNH HUỐNG';
+    heading.append(number, status);
+    const title = document.createElement('strong');
+    title.className = 'lesson-title';
+    title.textContent = lesson.title;
+    const objective = document.createElement('span');
+    objective.className = 'lesson-card-objective';
+    objective.textContent = lesson.objective;
+    const band = document.createElement('span');
+    band.className = 'lesson-card-action';
+    band.textContent = completed ? 'Học lại bài →' : isNext ? 'Học tiếp →' : 'Bắt đầu →';
+    button.append(heading, title, objective, band);
+    button.addEventListener('click', () => startLesson(lesson.id));
+    card.append(button);
+    return card;
+  }));
+}
+
+function persistCurrentResume() {
+  if (!activeLesson || !game || game.completed) return;
+  const resume = getGameResume(game, activeLesson.id);
+  if (!resume) return;
+  progressState = setResume(progressState, resume);
+  saveProgressState();
+}
+
+function startLesson(lessonId, options = {}) {
+  const resume = progressState?.resume?.lessonId === lessonId ? progressState.resume : null;
+  const sceneIndex = Number.isInteger(options.sceneIndex) ? options.sceneIndex : (resume ? (resume.sceneIndex || 0) : 0);
+  const stars = Number.isFinite(options.stars) ? options.stars : (resume?.stars || 0);
+  const attempts = Number.isFinite(options.attempts) ? options.attempts : (resume?.attempts || 0);
+  const wrong = Number.isFinite(options.wrong) ? options.wrong : (resume?.wrong || 0);
+
+  curriculum = selectLesson(curriculum, lessonId, { sceneIndex, stars, attempts, wrong });
+  activeLesson = findLesson(lessonId);
+  activeModule = findModule(activeLesson?.moduleId);
+  game = curriculum.currentGame;
+  lastCueKey = null;
+  queueNextCue = false;
+  stopSpeaking();
+  persistCurrentResume();
+  renderGame();
+  $('#sceneTitle').focus();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function returnToLessons() {
+  if (activeLesson && game && !game.completed) {
+    persistCurrentResume();
+  }
+  curriculum = returnToModuleHub(curriculum);
+  game = null;
+  activeLesson = null;
+  lastCueKey = null;
+  stopSpeaking();
+  if (!activeModule) {
+    returnToModules();
+    return;
+  }
+  renderLessonList();
+  setScreen('lessons');
+  $('#lessonPageTitle').focus();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function returnToModules() {
+  clearResetConfirmState();
+  if (activeLesson && game && !game.completed) {
+    persistCurrentResume();
+  }
+  curriculum = returnToModuleHub(curriculum);
+  activeModule = null;
+  activeLesson = null;
+  game = null;
+  lastCueKey = null;
+  stopSpeaking();
+  renderModuleList();
+  setScreen('modules');
+  $('#hubTitle').focus();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function completeLessonFlow() {
+  curriculum = completeLesson({ ...curriculum, currentGame: game });
+  if (activeLesson) {
+    progressState = markLessonCompleted(progressState, activeLesson.id, {
+      stars: game?.stars || 0,
+      attempts: game?.attempts || 0,
+      wrong: game?.wrong || 0,
+    });
+    progressState = clearResume(progressState, activeLesson.id);
+  }
+  saveProgressState();
+  renderProgress();
+  const progress = getCurriculumProgress(curriculum);
+  const lessonNumber = activeModule.lessons.findIndex((lesson) => lesson.id === activeLesson.id) + 1;
+  $('#finishEyebrow').textContent = `${progress.completed} / ${progress.total} BÀI ĐÃ HỌC`;
+  $('#finishTitle').textContent = `Bài ${lessonNumber}: ${activeLesson.title} – Hoàn thành!`;
+  $('#finishCopy').textContent = `Bé đã xử lý ${game.scenes.length} tình huống. Tiến độ: ${progress.completed}/${progress.total} bài.`;
+  $('#classPrompt').textContent = activeLesson.teacherPrompt;
+  const parentBlock = $('#parentNoteBlock');
+  const parentText = $('#parentNote');
+  if (parentBlock && parentText) {
+    if (activeLesson.parentNote) {
+      parentBlock.hidden = false;
+      parentText.textContent = activeLesson.parentNote;
+    } else {
+      parentBlock.hidden = true;
+      parentText.textContent = '';
+    }
+  }
+  $('#returnHubButton').textContent = `Về danh sách bài – ${activeModule.title}`;
+  $('#restartButton').textContent = 'Học lại bài này ↺';
+  $('#finishSafetyNote').textContent = 'Ngoài đời, bé luôn cần người lớn đồng hành. Luyện thêm 5–10 phút theo gợi ý phụ huynh nhé.';
+  $('#finishStars').textContent = Array(game.scenes.length).fill('⭐').join(' ');
+  lastCueKey = null;
+  stopSpeaking();
+  playCueThen('finish', () => say(FINISH_PHRASE, { clipKey: 'lesson-finish' }), 300);
+  setScreen('finish');
+  $('#finishTitle').focus?.();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function speakSituation(scene, { queue = false } = {}) {
+  if (!scene) return;
+  const context = scene.context || scene.hazard ? `Tình huống: ${scene.context || scene.hazard}. ` : '';
+  const rawPrompt = (scene.prompt ?? '').trim();
+  const prompt = /[.!?…]$/.test(rawPrompt) ? rawPrompt : `${rawPrompt}.`;
+  if (!queue) stopSpeaking();
+  say(`${context}${prompt}`, { clipKey: scene.id, queue });
+}
+
+function speakChoiceText(scene, choice) {
+  if (!choice) return;
+  stopSpeaking();
+  const clipKey = scene ? `${scene.id}__ans-${choice.id}` : null;
+  playCueThen('start', () => say(choice.text.replace(/[.\s]+$/, ''), { clipKey }), 140);
+}
+
+function onPickChoice(choice) {
+  if (!game || game.awaitingNext || game.completed) return;
+  if (game.verdict) {
+    game = {
+      ...game,
+      verdict: null,
+      feedback: 'Chạm một đáp án để nghe nội dung.',
+      feedbackKind: 'hint',
+    };
+    paintArt({ result: false, correct: false });
+  }
+  pendingChoice = choice;
+  speakChoiceText(lastScene, choice);
+  highlightPendingChoice();
+  renderConfirmAndFeedback();
+}
+
+function onConfirmChoice() {
+  if (!game || !pendingChoice || game.awaitingNext || game.completed) return;
+  const choice = pendingChoice;
+  const confirmedId = choice.id;
+  pendingChoice = null;
+  const wasSafe = choice.safe;
+  game = chooseOption(game, choice.id);
+  progressState = recordAnswer(progressState, { correct: wasSafe });
+  if (activeLesson && !game.completed) {
+    progressState = setResume(progressState, getGameResume(game, activeLesson.id) || {
+      lessonId: activeLesson.id,
+      sceneIndex: game.sceneIndex,
+      stars: game.stars,
+      attempts: game.attempts || 0,
+      wrong: game.wrong || 0,
+    });
+    saveProgressState();
+  }
+  stopSpeaking();
+  const fbKey = lastScene ? `${lastScene.id}__fb-${choice.id}` : null;
+  const verdictKey = game.verdict;
+  const feedbackText = choice.feedback;
+  playCueThen(wasSafe ? 'correct' : 'wrong', () => {
+    say(VERDICT[verdictKey], { clipKey: `verdict-${verdictKey}` });
+    say(feedbackText, { clipKey: fbKey, queue: true });
+  }, wasSafe ? 220 : 170);
+  queueNextCue = false;
+  paintArt({ result: !wasSafe, correct: wasSafe });
+  choiceGrid.querySelectorAll('.choice-button').forEach((button) => {
+    const selected = button.id === `choice-${confirmedId}`;
+    button.classList.toggle('is-selected', selected);
+    button.setAttribute('aria-pressed', selected ? 'true' : 'false');
+    if (wasSafe) button.disabled = true;
+  });
+  if (wasSafe) {
+    $('#stars').textContent = `${'⭐ '.repeat(game.stars)}${'☆ '.repeat(game.scenes.length - game.stars)}`.trim();
+    $('#progressFill').style.width = `${(game.stars / game.scenes.length) * 100}%`;
+  }
+  renderConfirmAndFeedback();
+  if (wasSafe) {
+    window.requestAnimationFrame(() => {
+      const nextBtn = $('#nextSceneButton');
+      if (nextBtn && !nextBtn.hidden) nextBtn.focus({ preventScroll: true });
+    });
+  }
+}
+
+function highlightPendingChoice() {
+  choiceGrid.querySelectorAll('.choice-button').forEach((button) => {
+    const selected = pendingChoice && button.id === `choice-${pendingChoice.id}`;
+    button.classList.toggle('is-selected', Boolean(selected));
+    button.setAttribute('aria-checked', selected ? 'true' : 'false');
+  });
+}
+
+function renderConfirmAndFeedback() {
+  const confirm = $('#confirmChoiceButton');
+  const verdict = $('#verdict');
+  const next = $('#nextSceneButton');
+  const feedback = $('#feedback');
+  if (!confirm || !verdict || !next || !feedback) return;
+
+  const waitingNext = Boolean(game?.awaitingNext);
+  const canConfirm = Boolean(pendingChoice && game && !waitingNext && !game.completed);
+
+  confirm.hidden = waitingNext;
+  confirm.disabled = !canConfirm;
+  confirm.setAttribute('aria-disabled', canConfirm ? 'false' : 'true');
+
+  if (game?.verdict) {
+    verdict.hidden = false;
+    verdict.textContent = VERDICT[game.verdict];
+    verdict.className = `verdict verdict-${game.verdict}`;
+  } else {
+    verdict.hidden = true;
+    verdict.textContent = '';
+    verdict.className = 'verdict';
+  }
+
+  next.hidden = !waitingNext;
+  next.textContent = game && game.sceneIndex + 1 >= game.scenes.length
+    ? 'Xem kết quả bài học →'
+    : 'Tình huống kế tiếp →';
+  next.setAttribute('aria-label', next.textContent.replace(' →', ''));
+
+
+  if (game?.verdict) {
+    feedback.textContent = game.feedback;
+    feedback.className = `feedback ${game.feedbackKind}`;
+  } else if (pendingChoice) {
+    feedback.textContent = 'Đã nghe đáp án. Bấm “Chọn đáp án” để xem đúng hay chưa hay nhé.';
+    feedback.className = 'feedback hint';
+  } else {
+    feedback.textContent = 'Chạm một đáp án để nghe nội dung. Chưa chấm điểm.';
+    feedback.className = 'feedback hint';
+  }
+}
+
+function paintArt({ result = false, correct = false } = {}) {
+  const scene = lastScene;
+  const canvas = $('#sceneArt');
+  const artImage = $('#sceneArtImage');
+  if (!scene || !canvas) return;
+  const artLabel = `${scene.title}. ${scene.context || scene.hazard}. ${scene.prompt}`;
+  showSituationArt(artImage, canvas, scene.id, artLabel, {
+    context: scene.context || scene.hazard,
+    moduleId: activeLesson?.moduleId,
+    lessonId: activeLesson?.id,
+    result,
+    correct,
+  });
+}
+
+function renderGame() {
+  if (game.completed) {
+    completeLessonFlow();
+    return;
+  }
+  pendingChoice = null;
+  setScreen('game');
+  announceAudioStatus('');
+  const scene = game.scenes[game.sceneIndex];
+  lastScene = scene;
+  const lessonNumber = activeModule.lessons.findIndex((lesson) => lesson.id === activeLesson.id) + 1;
+  $('#activityLabel').textContent = `BƯỚC 3 • ${activeModule.title} • BÀI ${lessonNumber}`.toLocaleUpperCase('vi-VN');
+  $('#sceneProgress').textContent = `${game.sceneIndex + 1} / ${game.scenes.length}`;
+  $('#sceneKicker').textContent = `TÌNH HUỐNG ${game.sceneIndex + 1} / ${game.scenes.length} · ${activeModule.title}`;
+  $('#sceneTitle').textContent = scene.title;
+  $('#scenePrompt').textContent = scene.prompt;
+  $('#lessonObjective').textContent = activeLesson.objective;
+  $('#sceneStamp').textContent = `${scene.icon} • ${activeModule.title}`;
+  $('#hazardLabel').textContent = `TÌNH HUỐNG: ${scene.context || scene.hazard || 'Cùng xử lý'}`;
+    $('#stars').textContent = `${'⭐ '.repeat(game.stars)}${'☆ '.repeat(game.scenes.length - game.stars)}`.trim();
+  $('#progressFill').style.width = `${(game.stars / game.scenes.length) * 100}%`;
+  $('#exitActivityButton').textContent = '← Danh sách bài';
+
+  paintArt({ result: false, correct: false });
+
+  const locked = Boolean(game.awaitingNext);
+  choiceGrid.replaceChildren(...scene.choices.map((choice) => {
+    const button = document.createElement('button');
+    button.className = 'choice-button';
+    button.id = `choice-${choice.id}`;
+    button.type = 'button';
+    button.role = 'radio';
+    button.disabled = locked;
+    button.setAttribute('aria-checked', 'false');
+    button.setAttribute('aria-label', `Nghe đáp án: ${choice.text}`);
+
+    const icon = document.createElement('span');
+    icon.className = 'choice-icon';
+    icon.setAttribute('aria-hidden', 'true');
+    icon.textContent = choice.icon;
+
+    const text = document.createElement('span');
+    text.className = 'choice-text';
+    text.textContent = choice.text;
+
+    const audioHint = document.createElement('span');
+    audioHint.className = 'choice-audio-hint';
+    audioHint.setAttribute('aria-hidden', 'true');
+    audioHint.textContent = '🔊';
+
+    button.append(icon, text, audioHint);
+    button.addEventListener('click', () => onPickChoice(choice));
+    return button;
+  }));
+  renderConfirmAndFeedback();
+  cueCurrentSituation();
+}
+
+function cueCurrentSituation() {
+  if (!activeLesson || !game) return;
+  const scene = game.scenes[game.sceneIndex];
+  const cueKey = `${activeLesson.id}:${game.sceneIndex}`;
+  if (cueKey === lastCueKey) return;
+  lastCueKey = cueKey;
+  const queued = queueNextCue;
+  queueNextCue = false;
+  if (!queued) stopSpeaking();
+  playCueThen('start', () => speakSituation(scene, { queue: queued }), 140);
+}
+
+function updateSoundLabel() {
+  const muted = audio.isMuted();
+  $('#soundToggle').setAttribute('aria-pressed', muted ? 'false' : 'true');
+  $('#soundToggle').setAttribute('aria-label', muted ? 'Bật âm thanh' : 'Tắt âm thanh');
+  $('#soundToggleLabel').textContent = muted ? 'Âm thanh: tắt' : 'Âm thanh: bật';
+  $('.sound-icon').textContent = muted ? '🔇' : '🔊';
+  announceAudioStatus(muted ? 'Âm thanh đang tắt. Bấm nút loa để bật lại.' : '');
+}
+
+function registerServiceWorker() {
+  if (!('serviceWorker' in navigator) || location.protocol === 'file:') return;
+  const register = () => {
+    navigator.serviceWorker.register('./sw.js').catch(() => { /* bỏ qua nếu môi trường không hỗ trợ */ });
+  };
+  if (document.readyState === 'complete') {
+    register();
+  } else {
+    window.addEventListener('load', register, { once: true });
+  }
+}
+
+async function cacheAllAudio(button) {
+  const status = $('#offlineCacheStatus');
+  if (!status) return;
+  if (!('caches' in window) || location.protocol === 'file:') {
+    status.textContent = 'Trình duyệt này chưa hỗ trợ lưu offline; bé vẫn nghe giọng đọc bình thường khi có mạng.';
+    return;
+  }
+  const sources = Object.values(AUDIO_CLIPS);
+  button.disabled = true;
+  status.textContent = `Đang tải âm thanh tiếng Việt… 0 / ${sources.length}`;
+  try {
+    const cache = await caches.open(OFFLINE_CACHE_NAME);
+    const batchSize = 25;
+    for (let index = 0; index < sources.length; index += batchSize) {
+      const slice = sources.slice(index, index + batchSize);
+      await cache.addAll(slice);
+      const doneCount = Math.min(index + batchSize, sources.length);
+      status.textContent = `Đang tải âm thanh tiếng Việt… ${doneCount} / ${sources.length}`;
+    }
+    status.textContent = `✓ Đã lưu đủ ${sources.length} câu đọc tiếng Việt. Bé có thể học offline không cần mạng!`;
+    button.textContent = '✓ Đã tải âm thanh offline';
+  } catch {
+    status.textContent = 'Chưa tải xong toàn bộ âm thanh — hãy kiểm tra mạng rồi thử lại nhé.';
+    button.disabled = false;
+  }
+}
+
+$('#coverFactsLessons').text

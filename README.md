@@ -1,0 +1,37 @@
+# Siêu App Bé Học — Quản Lý & Học Tập Tổng Hợp (Web/PWA & Android APK)
+
+Một ứng dụng duy nhất gom cả **10 ứng dụng giáo dục** trong hệ sinh thái `APP chung`, hỗ trợ chạy **Web/GitHub Pages**, **Local**, và đóng gói **Android APK offline 100%**.
+
+## 10 ứng dụng tích hợp
+
+1. **Bé Gấu Lời Hay** (`3–8 tuổi`) — 15 bài kỹ năng sống, 75 tình huống, giọng đọc VieNeu-TTS offline.
+2. **Bé Gấu ATGT** (`6–11 tuổi`) — 25 bài An toàn giao thông lớp 1–5, 125 tình huống, giọng đọc VieNeu-TTS offline.
+3. **Bé Gấu An Toàn** (`3–11 tuổi`) — 12 module, 100 bài học (500 tình huống) an toàn sinh hoạt cho mầm non & tiểu học (nước, điện, cháy bếp, té ngã, người lạ, hóc sặc, cơ thể), 500 tranh WebP & 3.503 file âm thanh MP3 offline.
+3. **Không Ai Hoàn Hảo (UNICEF)** (`0–6 tuổi & Phụ huynh`) — 12 bài đồng hành, truyện đọc to VieNeu-TTS, nhật ký & cẩm nang.
+4. **Nghệ Thuật Cho Bé** (`3–8 tuổi`) — 9 trò vẽ, tô màu, dán sticker, ghép tranh, chọn màu có giọng đọc VieNeu-TTS.
+5. **Góc Game Vui (Star Catch)** (`3–10 tuổi`) — 22 mini-game học mà chơi (ABC, đếm số, xem giờ, phép tính...) và giải trí phản xạ.
+6. **Kể Chuyện Trước Khi Ngủ** (`2–6 tuổi`) — 45 truyện ru ngủ thuộc 7 thể loại mầm non, tranh đêm SVG, giọng đọc VieNeu-TTS offline, hộp nhạc ru, chế độ đèn ngủ và hẹn giờ tắt.
+7. **Kể Chuyện Theo Tranh** (`3–8 tuổi`) — 20 bộ tranh tương tác thuộc 6 thể loại mầm non (80 cảnh SVG), giọng đọc VieNeu-TTS offline, chạm đồ vật nghe gợi ý, ẩn chữ để bé tự kể, xếp 4 tranh và thu âm giọng bé.
+8. **Âm Nhạc & Thể Dục** (`2–6 tuổi`) — Đàn cầu vồng 8 nốt, 4 nhạc cụ gõ nhịp, 12 đồng dao Việt Nam VieNeu-TTS và 8 bài tập thể dục buổi sáng cho trẻ nhỏ.
+9. **29 Chữ Cái Tiếng Việt** (`4–6 tuổi`) — 29 chữ cái chuẩn có dấu (Ă, Â, Đ, Ê, Ô, Ơ, Ư) phát âm VieNeu-TTS, tập tô nét chấm và ghép vần 5 thanh điệu.
+
+## Tính năng quản lý
+
+- **Đồng bộ tiến độ tự động:** đọc trực tiếp `localStorage` của cả 5 ứng dụng trên cùng thiết bị (không cần tài khoản, không gửi dữ liệu ra ngoài).
+- **Trình chạy nhúng:** chuyển nhanh giữa 5 ứng dụng ngay trong Siêu App; hỗ trợ nút Back vật lý trên Android.
+- **Góc Phụ Huynh:** hồ sơ bé, lọc theo độ tuổi, hẹn giờ học & nhắc nghỉ mắt (10/15/20/30 phút), bật/tắt từng ứng dụng, sao lưu & khôi phục toàn bộ tiến độ bằng 1 file JSON.
+
+## Chạy trên máy tính (Local)
+
+```bash
+node serve.mjs
+# Mở http://127.0.0.1:5180/
+```
+
+## Đóng gói Android APK (Offline 100%)
+
+```bash
+npm install
+npm run apk
+# File APK xuất ra tại: dist-apk/SieuApp-BeHoc-v1.0-debug.apk
+```

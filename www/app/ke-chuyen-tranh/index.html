@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; media-src 'self' blob:; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <meta name="referrer" content="no-referrer" />
+  <title>Kể Chuyện Theo Tranh — Sách Tranh Tương Tác Cho Bé</title>
+  <meta name="description" content="20 bộ tranh truyện tương tác thuộc 6 thể loại mầm non với giọng đọc VieNeu-TTS offline: xem tranh nghe kể, ẩn chữ để bé tự kể, xếp tranh đúng thứ tự và ghi âm giọng bé." />
+  <meta name="theme-color" content="#f97316" />
+  <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="stylesheet" href="./styles.css?v=3" />
+</head>
+<body>
+  <!-- Nền bầu trời tươi sáng -->
+  <div class="bg-decor" aria-hidden="true">
+    <span class="blob b1"></span>
+    <span class="blob b2"></span>
+    <span class="blob b3"></span>
+  </div>
+
+  <!-- Thanh đầu trang -->
+  <header class="topbar">
+    <div class="brand" id="brandHome" role="button" tabindex="0" aria-label="Về thư viện sách tranh">
+      <span class="brand-icon" aria-hidden="true">🖼️</span>
+      <div class="brand-text">
+        <span class="brand-title">Kể Chuyện Theo Tranh</span>
+        <span class="brand-sub">Nhìn tranh · Suy nghĩ · Tự kể chuyện hay</span>
+      </div>
+    </div>
+
+    <div class="topbar-stats">
+      <button class="pill-stat music-btn" id="btnBgMusic" type="button" aria-pressed="false" title="Bật/tắt nhạc nền dịu nhẹ">
+        <span aria-hidden="true">🎵</span>
+        <span id="bgMusicLabel">Nhạc nền</span>
+      </button>
+      <div class="pill-stat" title="Số bộ tranh bé đã hoàn thành (tự động theo tổng truyện)">
+        <span aria-hidden="true">🏆</span>
+        <span id="topDoneCount">0/0</span>
+      </div>
+      <div class="pill-stat star" title="Tổng số sao bé đạt được">
+        <span aria-hidden="true">⭐</span>
+        <span id="topStarCount">0</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Màn hình chính: Thư viện bộ tranh -->
+  <main class="container" id="libraryView">
+    <section class="hero">
+      <div class="hero-copy">
+        <span class="hero-tag">🎨 Phát triển ngôn ngữ &amp; tư duy kể chuyện</span>
+        <h1>Bé nhìn tranh và <span class="accent">kể chuyện thật hay!</span></h1>
+        <p class="hero-desc">
+          20 bộ tranh truyện sinh động thuộc 6 thể loại mầm non (Cổ tích Việt Nam, Cảm xúc &amp; Lễ phép, Tình bạn, Thiên nhiên, Nề nếp, Phiêu lưu) với giọng đọc VieNeu-TTS offline.
+        </p>
+        <div class="hero-features">
+          <span class="feat-chip">👆 Chạm đồ vật trong tranh</span>
+          <span class="feat-chip">🧩 Xếp 4 tranh theo cốt truyện</span>
+          <span class="feat-chip">🎙️ Thu âm giọng bé kể</span>
+        </div>
+      </div>
+
+      <div class="hero-summary">
+        <div class="mascot-badge" aria-hidden="true">🦊📖</div>
+        <div class="summary-numbers">
+          <div>
+            <strong id="heroDoneStories">0 / 0</strong>
+            <span>Bộ tranh đã đọc</span>
+          </div>
+          <div>
+            <strong id="heroSolvedPuzzles">0 / 0</strong>
+            <span>Đã xếp tranh</span>
+          </div>
+        </div>
+        <p class="summary-note" id="heroNote">Chọn một bộ tranh bên dưới để bắt đầu hành trình kể chuyện nhé!</p>
+      </div>
+    </section>
+
+    <!-- Lọc chủ đề -->
+    <div class="filter-bar" id="themeFilters" role="group" aria-label="Lọc theo chủ đề tranh">
+      <button class="filter-btn active" data-theme="all" type="button" id="filterAllBtn">✨ Tất cả (20)</button>
+      <button class="filter-btn" data-theme="folktale" type="button">🏮 Cổ tích Việt Nam</button>
+      <button class="filter-btn" data-theme="feelings" type="button">💗 Cảm xúc &amp; Lễ phép</button>
+      <button class="filter-btn" data-theme="friendship" type="button">🤝 Tình bạn &amp; Chia sẻ</button>
+      <button class="filter-btn" data-theme="nature" type="button">🌱 Thiên nhiên kỳ diệu</button>
+      <button class="filter-btn" data-theme="habit" type="button">🏡 Nề nếp &amp; Kiên trì</button>
+      <button class="filter-btn" data-theme="adventure" type="button">🚀 Phiêu lưu vui nhộn</button>
+    </div>
+
+    <!-- Lưới bộ tranh -->
+    <section class="book-grid" id="bookGrid" aria-label="Danh sách bộ tranh truyện"></section>
+  </main>
+
+  <!-- Màn hình chi tiết 1 bộ tranh (3 chế độ) -->
+  <main class="container studio-view" id="storyView" hidden>
+    <div class="studio-top">
+      <button class="btn-back" id="btnBackHome" type="button">← Thư viện tranh</button>
+      <h2 class="studio-title" id="storyTitle">Tên bộ tranh</h2>
+      <span class="story-age-badge" id="storyAge">3–7 tuổi</span>
+    </div>
+
+        <!-- Thanh chuyển 3 chế độ -->
+    <div class="mode-tabs" role="tablist" aria-label="Chọn chế độ kể chuyện">
+      <button class="mode-tab active" id="tabRead" data-mode="read" role="tab" aria-selected="true" aria-controls="modeRead" tabindex="0" type="button">
+        📖 Xem tranh &amp; Nghe kể
+      </button>
+      <button class="mode-tab" id="tabOrder" data-mode="order" role="tab" aria-selected="false" aria-controls="modeOrder" tabindex="-1" type="button">
+        🧩 Xếp tranh đúng thứ tự
+      </button>
+      <button class="mode-tab" id="tabCreate" data-mode="create" role="tab" aria-selected="false" aria-controls="modeCreate" tabindex="-1" type="button">
+        🎤✨ Bé tự kể &amp; Sáng tạo
+      </button>
+    </div>
+
+    <!-- CHẾ ĐỘ 1: Xem tranh & Nghe kể -->
+    <section class="mode-panel" id="modeRead" role="tabpanel" aria-labelledby="tabRead" tabindex="0">
+      <div class="picture-stage-card">
+        <div class="stage-bar">
+          <span class="frame-badge" id="frameCounter">Tranh 1 / 4</span>
+          <div class="stage-tools">
+            <button class="tool-btn" id="btnToggleCaption" type="button" aria-pressed="false" title="Bật để bé nhìn tranh và tự kể trước; phụ huynh đợi bé nói xong rồi mới mở chữ">
+              🙈 Ẩn chữ để bé tự kể
+            </button>
+            <button class="tool-btn primary" id="btnSpeakFrame" type="button">
+              🔊 Nghe kể tranh này
+            </button>
+            <button class="tool-btn autoplay" id="btnAutoStory" type="button" aria-pressed="false">
+              ▶️ Tự kể cả bộ tranh
+            </button>
+          </div>
+        </div>
+
+        <!-- Khung tranh SVG tương tác -->
+        <p class="sr-only" id="readFrameStatus" role="status" aria-live="polite" aria-atomic="true"></p>
+        <div class="svg-frame-box" id="readSvgContainer" role="img" aria-label="Tranh minh họa của câu chuyện" aria-describedby="readCaption readPrompt"></div>
+        <div class="hotspot-tip" id="hotspotTip" role="status" aria-live="polite">💡 Mẹo cho phụ huynh: khuyến khích bé chạm vào nhân vật/đồ vật, rồi hỏi "Con thấy gì? Tiếp theo ra sao?" để bé tự kể trước. (Có thể dùng phím Enter/Space.)</div>
+
+        <!-- Lời kể + câu hỏi gợi mở -->
+        <div class="caption-box" id="captionBox">
+          <p class="caption-text" id="readCaption"></p>
+          <div class="vocab-row" id="vocabRow"></div>
+        </div>
+
+        <div class="prompt-card">
+          <strong>💬 Gợi ý cho phụ huynh hỏi bé:</strong>
+          <span id="readPrompt"></span>
+        </div>
+
+        <!-- Điều hướng 4 tranh -->
+        <div class="frame-nav">
+          <button class="nav-btn" id="btnPrevFrame" type="button">← Tranh trước</button>
+          <div class="thumb-strip" id="thumbStrip"></div>
+          <button class="nav-btn primary" id="btnNextFrame" type="button">Tranh sau →</button>
+        </div>
+
+        <!-- Tốc độ giọng đọc -->
+        <div class="speed-bar" role="group" aria-label="Tốc độ giọng đọc">
+          <span class="speed-label">Giọng đọc:</span>
+          <button class="speed-chip" data-rate="0.82" type="button">🐢 Chậm dịu</button>
+          <button class="speed-chip active" data-rate="0.95" type="button">✨ Vừa phải</button>
+          <button class="speed-chip" data-rate="1.08" type="button">🚀 Tự nhiên</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHẾ ĐỘ 2: Xếp tranh đúng thứ tự -->
+    <section class="mode-panel" id="modeOrder" role="tabpanel" aria-labelledby="tabOrder" tabindex="0" hidden>
+      <div class="order-card">
+        <div class="order-head">
+          <div>
+            <h3>🧩 Xếp 4 tranh theo đúng thứ tự câu chuyện</h3>
+            <p>Bé hãy chạm lần lượt từng bức tranh từ <strong>Bắt đầu (1)</strong> đến <strong>Kết thúc (4)</strong>. Phụ huynh có thể gợi ý: "Đầu tiên là gì? Sau đó thì sao?"</p>
+          </div>
+          <button class="tool-btn" id="btnResetOrder" type="button">🔄 Xếp lại</button>
+        </div>
+
+        <div class="order-slots" id="orderSlots"></div>
+        <div class="order-pool" id="orderPool"></div>
+        <div class="order-feedback" id="orderFeedback" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- CHẾ ĐỘ 3: Bé tự kể & Sáng tạo -->
+    <section class="mode-panel" id="modeCreate" role="tabpanel" aria-labelledby="tabCreate" tabindex="0" hidden>
+      <div class="create-card">
+        <div class="create-head">
+          <div>
+            <h3>🎙️ Sách Truyện Của Riêng Bé</h3>
+            <p>Phụ huynh cùng bé viết lời kể hoặc bấm thu âm giọng bé cho từng bức tranh. Khen nỗ lực của bé, không cần sửa từng câu chữ.</p>
+          </div>
+          <button class="tool-btn primary" id="btnPlayMyStory" type="button" aria-label="Nghe lại truyện bé viết">▶️ Nghe lại truyện bé viết</button>
+        </div>
+
+        <div class="create-frames" id="createFrames"></div>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script type="module" src="./src/app.js?v=3"></script>
+  <script type="module">
+    import { PICTURE_STORIES } from './src/stories.js?v=3';
+    const n = PICTURE_STORIES.length;
+    const allBtn = document.getElementById('filterAllBtn');
+    if (allBtn) allBtn.textContent = `\u2728 T\u1ea5t c\u1ea3 (${n})`;
+    const grid = document.getElementById('bookGrid');
+    if (grid) grid.setAttribute('aria-label', `Danh s\u00e1ch ${n} b\u1ed9 tranh truy\u1ec7n`);
+  </script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js', { 
