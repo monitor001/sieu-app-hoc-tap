@@ -36,7 +36,7 @@ for (const file of ['index.html', 'styles.css', 'icon.svg', 'manifest.webmanifes
 }
 copyDir(path.join(root, 'src'), path.join(www, 'src'));
 
-// 2. Copy 8 ứng dụng con vào www/app/<slug>/
+// 2. Copy 10 ứng dụng con vào www/app/<slug>/
 const targets = [
   { slug: 'be-gau', src: path.join(parentDir, 'APP Be Gau Loi Hay', 'www') },
   { slug: 'be-mit', src: path.join(parentDir, 'APP Be Mit Qua Pho', 'www') },
@@ -46,6 +46,8 @@ const targets = [
   { slug: 'star-catch', src: path.join(parentDir, 'APP star-catch') },
   { slug: 'ke-chuyen-ngu', src: path.join(parentDir, 'APP Ke Chuyen Truoc Khi Ngu') },
   { slug: 'ke-chuyen-tranh', src: path.join(parentDir, 'APP Ke Chuyen Theo Tranh') },
+  { slug: 'am-nhac-van-dong', src: path.join(parentDir, 'APP Am Nhac Va Van Dong') },
+  { slug: 'chu-cai-tieng-viet', src: path.join(parentDir, 'APP Chu Cai Tieng Viet') },
 ];
 
 for (const t of targets) {
@@ -64,4 +66,4 @@ function dirSize(dir) {
   return total;
 }
 const mb = (dirSize(www) / 1048576).toFixed(1);
-console.log(`www/ ready (${mb} MB total, 8 offline apps bundled)`);
+console.log(`www/ ready (${mb} MB total, 10 offline apps bundled)`);

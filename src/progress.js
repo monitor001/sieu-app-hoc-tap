@@ -1,4 +1,4 @@
-// Đọc và đồng bộ tiến độ thực tế từ localStorage của cả 8 ứng dụng (cùng origin)
+// Đọc và đồng bộ tiến độ thực tế từ localStorage của cả 10 ứng dụng (cùng origin)
 // + lưu cấu hình Siêu App (hồ sơ bé, app đang ẩn, lịch sử mở gần đây).
 
 export const HUB_SETTINGS_KEY = 'sieu-app-hoc-tap-settings-v1';
@@ -11,6 +11,8 @@ export const APP_STORAGE_KEYS = {
   artKids: 'art-kids-games-v1',
   bedtime: 'ke-chuyen-truoc-khi-ngu-v1',
   pictureStory: 'ke-chuyen-theo-tranh-v1',
+  musicYoga: 'am-nhac-van-dong-v1',
+  vietAlphabet: 'chu-cai-tieng-viet-v1',
 };
 
 const ART_KIDS_IDS = [
@@ -130,6 +132,16 @@ export function readAllAppsProgress() {
     : 0;
   const pictureStars = Number(pictureRaw?.stars) || 0;
 
+  const musicRaw = safeReadJson(APP_STORAGE_KEYS.musicYoga);
+  const musicDone = Array.isArray(musicRaw?.completedIds)
+    ? new Set(musicRaw.completedIds).size
+    : 0;
+
+  const alphaRaw = safeReadJson(APP_STORAGE_KEYS.vietAlphabet);
+  const alphaDone = Array.isArray(alphaRaw?.learnedKeys)
+    ? new Set(alphaRaw.learnedKeys).size
+    : 0;
+
   const byId = {
     'be-gau-loi-hay': {
       done: Math.min(beGauDone, 15),
@@ -180,6 +192,18 @@ export function readAllAppsProgress() {
       percent: Math.round((Math.min(pictureDone, 20) / 20) * 100),
       detail: `${Math.min(pictureDone, 20)} / 20 bộ tranh · ${pictureStars} sao`,
     },
+    'am-nhac-van-dong': {
+      done: Math.min(musicDone, 20),
+      total: 20,
+      percent: Math.round((Math.min(musicDone, 20) / 20) * 100),
+      detail: `${Math.min(musicDone, 20)} / 20 bài nhạc & yoga`,
+    },
+    'chu-cai-tieng-viet': {
+      done: Math.min(alphaDone, 29),
+      total: 29,
+      percent: Math.round((Math.min(alphaDone, 29) / 29) * 100),
+      detail: `${Math.min(alphaDone, 29)} / 29 chữ cái`,
+    },
   };
 
   const structuredDone = byId['be-gau-loi-hay'].done
@@ -188,8 +212,10 @@ export function readAllAppsProgress() {
     + byId['khong-ai-hoan-hao-unicef'].done
     + byId['art-kids'].done
     + byId['ke-chuyen-truoc-khi-ngu'].done
-    + byId['ke-chuyen-theo-tranh'].done;
-  const structuredTotal = 15 + 25 + 100 + 12 + 9 + 45 + 20; // 226
+    + byId['ke-chuyen-theo-tranh'].done
+    + byId['am-nhac-van-dong'].done
+    + byId['chu-cai-tieng-viet'].done;
+  const structuredTotal = 15 + 25 + 100 + 12 + 9 + 45 + 20 + 20 + 29; // 275
 
   return {
     byId,

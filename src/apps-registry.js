@@ -1,4 +1,4 @@
-// Danh mục 8 ứng dụng trong hệ sinh thái "APP chung"
+// Danh mục 10 ứng dụng trong hệ sinh thái "APP chung"
 // Tự động chọn URL cùng origin khi chạy trên GitHub Pages hoặc server local (serve.mjs).
 
 export function isNativeCapacitor() {
@@ -181,6 +181,48 @@ export const APPS = [
     localPath: '/app/ke-chuyen-tranh/',
     pagesUrl: 'https://monitor001.github.io/ke-chuyen-theo-tranh/',
     repoUrl: 'https://github.com/monitor001/ke-chuyen-theo-tranh',
+  },
+  {
+    id: 'am-nhac-van-dong',
+    name: 'Âm Nhạc & Vận Động',
+    shortName: 'Nhạc & Yoga',
+    tagline: 'Đàn cầu vồng, 12 đồng dao VN & 8 bài Yoga động vật',
+    description: 'Phòng nhạc cầu vồng 8 nốt, 12 bài đồng dao & thơ mầm non VieNeu-TTS và 8 bài vận động Yoga động vật cho bé khỏe mạnh.',
+    icon: '🎵',
+    accent: '#ec4899',
+    accentSoft: '#fce7f3',
+    badge: 'Giọng VieNeu-TTS',
+    category: 'music',
+    categoryLabel: 'Âm nhạc & Thể chất',
+    ages: ['0-3', '3-5', '6-8'],
+    ageLabel: '2–6 tuổi',
+    totalItems: 20,
+    unitLabel: 'bài nhạc & yoga',
+    keywords: ['âm nhạc', 'đàn', 'đồng dao', 'thơ', 'vận động', 'yoga', 'thể chất', 'nhịp điệu', 'mầm non'],
+    localPath: '/app/am-nhac-van-dong/',
+    pagesUrl: 'https://monitor001.github.io/am-nhac-van-dong/',
+    repoUrl: 'https://github.com/monitor001/am-nhac-van-dong',
+  },
+  {
+    id: 'chu-cai-tieng-viet',
+    name: '29 Chữ Cái Tiếng Việt',
+    shortName: '29 Chữ Cái',
+    tagline: '29 chữ cái chuẩn có dấu, tập tô nét & ghép vần 5 dấu',
+    description: 'Học phát âm chuẩn VieNeu-TTS 29 chữ cái tiếng Việt (Ă, Â, Đ, Ê, Ô, Ơ, Ư), bảng tập tô nét chấm và ghép vần 5 thanh điệu.',
+    icon: '🔤',
+    accent: '#0284c7',
+    accentSoft: '#e0f2fe',
+    badge: 'Tiền tiểu học',
+    category: 'literacy',
+    categoryLabel: 'Chữ cái & Ghép vần',
+    ages: ['3-5', '6-8'],
+    ageLabel: '4–6 tuổi',
+    totalItems: 29,
+    unitLabel: 'chữ cái',
+    keywords: ['chữ cái', 'tiếng việt', '29 chữ cái', 'tập tô', 'ghép vần', 'thanh điệu', 'lớp 1', 'tiền tiểu học'],
+    localPath: '/app/chu-cai-tieng-viet/',
+    pagesUrl: 'https://monitor001.github.io/chu-cai-tieng-viet/',
+    repoUrl: 'https://github.com/monitor001/chu-cai-tieng-viet',
   },
 ];
 
