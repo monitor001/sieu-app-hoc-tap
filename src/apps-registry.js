@@ -1,4 +1,4 @@
-// Danh mục 7 ứng dụng trong hệ sinh thái "APP chung"
+// Danh mục 8 ứng dụng trong hệ sinh thái "APP chung"
 // Tự động chọn URL cùng origin khi chạy trên GitHub Pages hoặc server local (serve.mjs).
 
 export function isNativeCapacitor() {
@@ -55,6 +55,27 @@ export const APPS = [
     localPath: '/app/be-mit/',
     pagesUrl: 'https://monitor001.github.io/be-mit-qua-pho/',
     repoUrl: 'https://github.com/monitor001/be-mit-qua-pho',
+  },
+  {
+    id: 'be-gau-an-toan',
+    name: 'Bé Gấu An Toàn',
+    shortName: 'Bé Gấu An Toàn',
+    tagline: 'An toàn sinh hoạt mầm non & tiểu học (500 tình huống)',
+    description: '12 module, 100 bài học (500 tình huống) dạy bé phòng tránh nguy hiểm nước, điện, cháy bếp, té ngã, người lạ, hóc sặc & bảo vệ cơ thể.',
+    icon: '🛡️',
+    accent: '#dc2626',
+    accentSoft: '#fee2e2',
+    badge: '500 tình huống',
+    category: 'safety',
+    categoryLabel: 'An toàn sinh hoạt',
+    ages: ['3-5', '6-8', '8-11'],
+    ageLabel: '3–11 tuổi',
+    totalItems: 100,
+    unitLabel: 'bài an toàn',
+    keywords: ['an toàn', 'bé gấu an toàn', 'điện', 'nước', 'cháy', 'bếp', 'người lạ', 'đi lạc', 'hóc sặc', 'cơ thể', 'mầm non'],
+    localPath: '/app/be-gau-an-toan/',
+    pagesUrl: 'https://monitor001.github.io/be-gau-an-toan/',
+    repoUrl: 'https://github.com/monitor001/be-gau-an-toan',
   },
   {
     id: 'khong-ai-hoan-hao-unicef',

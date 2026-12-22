@@ -12,6 +12,7 @@ const PORT = Number(process.env.PORT || 5180);
 const MOUNTS = [
   ['/app/be-gau', path.join(parentDir, 'APP Be Gau Loi Hay', 'www')],
   ['/app/be-mit', path.join(parentDir, 'APP Be Mit Qua Pho', 'www')],
+  ['/app/be-gau-an-toan', path.join(parentDir, 'APP Be Gau An Toan')],
   ['/app/unicef', path.join(parentDir, 'APP Khong hoan hao Unicef', 'dist')],
   ['/app/art-kids', path.join(parentDir, 'APP art-kids')],
   ['/app/star-catch', path.join(parentDir, 'APP star-catch')],

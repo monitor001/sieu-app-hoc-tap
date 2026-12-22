@@ -1,4 +1,4 @@
-// Đọc và đồng bộ tiến độ thực tế từ localStorage của cả 7 ứng dụng (cùng origin)
+// Đọc và đồng bộ tiến độ thực tế từ localStorage của cả 8 ứng dụng (cùng origin)
 // + lưu cấu hình Siêu App (hồ sơ bé, app đang ẩn, lịch sử mở gần đây).
 
 export const HUB_SETTINGS_KEY = 'sieu-app-hoc-tap-settings-v1';
@@ -6,6 +6,7 @@ export const HUB_SETTINGS_KEY = 'sieu-app-hoc-tap-settings-v1';
 export const APP_STORAGE_KEYS = {
   beGau: 'be-gau-loi-hay-progress-v1',
   beMit: 'be-mit-qua-pho-progress-v1',
+  beGauAnToan: 'be-gau-an-toan:v1',
   unicef: 'khong_ai_hoan_hao_unicef_v1',
   artKids: 'art-kids-games-v1',
   bedtime: 'ke-chuyen-truoc-khi-ngu-v1',
@@ -97,6 +98,11 @@ export function readAllAppsProgress() {
     ? new Set(beMitRaw.completedLessonIds).size
     : 0;
 
+  const anToanRaw = safeReadJson(APP_STORAGE_KEYS.beGauAnToan);
+  const anToanDone = Array.isArray(anToanRaw?.completedLessonIds)
+    ? new Set(anToanRaw.completedLessonIds).size
+    : 0;
+
   const unicefRaw = safeReadJson(APP_STORAGE_KEYS.unicef);
   const unicefDone = Array.isArray(unicefRaw?.completedLessonIds)
     ? new Set(unicefRaw.completedLessonIds).size
@@ -137,6 +143,12 @@ export function readAllAppsProgress() {
       percent: Math.round((Math.min(beMitDone, 25) / 25) * 100),
       detail: `${Math.min(beMitDone, 25)} / 25 bài ATGT`,
     },
+    'be-gau-an-toan': {
+      done: Math.min(anToanDone, 100),
+      total: 100,
+      percent: Math.round((Math.min(anToanDone, 100) / 100) * 100),
+      detail: `${Math.min(anToanDone, 100)} / 100 bài an toàn`,
+    },
     'khong-ai-hoan-hao-unicef': {
       done: Math.min(unicefDone, 12),
       total: 12,
@@ -172,11 +184,12 @@ export function readAllAppsProgress() {
 
   const structuredDone = byId['be-gau-loi-hay'].done
     + byId['be-mit-qua-pho'].done
+    + byId['be-gau-an-toan'].done
     + byId['khong-ai-hoan-hao-unicef'].done
     + byId['art-kids'].done
     + byId['ke-chuyen-truoc-khi-ngu'].done
     + byId['ke-chuyen-theo-tranh'].done;
-  const structuredTotal = 15 + 25 + 12 + 9 + 45 + 20; // 126
+  const structuredTotal = 15 + 25 + 100 + 12 + 9 + 45 + 20; // 226
 
   return {
     byId,

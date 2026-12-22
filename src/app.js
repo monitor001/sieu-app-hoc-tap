@@ -75,9 +75,9 @@ function renderTopbar() {
 
   const badge = $('#envBadge');
   if (isNativeCapacitor()) {
-    badge.textContent = 'ANDROID APK OFFLINE · 7 ỨNG DỤNG TRONG 1';
+    badge.textContent = 'ANDROID APK OFFLINE · 8 ỨNG DỤNG TRONG 1';
   } else if (isLocalHub()) {
-    badge.textContent = 'CHẾ ĐỘ MÁY CỤC BỘ · ĐỒNG BỘ 7 ỨNG DỤNG';
+    badge.textContent = 'CHẾ ĐỘ MÁY CỤC BỘ · ĐỒNG BỘ 8 ỨNG DỤNG';
   } else {
     badge.textContent = 'HỆ SINH THÁI HỌC TẬP OFFLINE & AN TOÀN';
   }

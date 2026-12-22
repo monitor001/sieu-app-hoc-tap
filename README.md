@@ -1,11 +1,12 @@
 # Siêu App Bé Học — Quản Lý & Học Tập Tổng Hợp (Web/PWA & Android APK)
 
-Một ứng dụng duy nhất gom cả **7 ứng dụng giáo dục** trong hệ sinh thái `APP chung`, hỗ trợ chạy **Web/GitHub Pages**, **Local**, và đóng gói **Android APK offline 100%**.
+Một ứng dụng duy nhất gom cả **8 ứng dụng giáo dục** trong hệ sinh thái `APP chung`, hỗ trợ chạy **Web/GitHub Pages**, **Local**, và đóng gói **Android APK offline 100%**.
 
-## 7 ứng dụng tích hợp
+## 8 ứng dụng tích hợp
 
 1. **Bé Gấu Lời Hay** (`3–8 tuổi`) — 15 bài kỹ năng sống, 75 tình huống, giọng đọc VieNeu-TTS offline.
 2. **Bé Gấu ATGT** (`6–11 tuổi`) — 25 bài An toàn giao thông lớp 1–5, 125 tình huống, giọng đọc VieNeu-TTS offline.
+3. **Bé Gấu An Toàn** (`3–11 tuổi`) — 12 module, 100 bài học (500 tình huống) an toàn sinh hoạt cho mầm non & tiểu học (nước, điện, cháy bếp, té ngã, người lạ, hóc sặc, cơ thể), 500 tranh WebP & 3.503 file âm thanh MP3 offline.
 3. **Không Ai Hoàn Hảo (UNICEF)** (`0–6 tuổi & Phụ huynh`) — 12 bài đồng hành, truyện đọc to VieNeu-TTS, nhật ký & cẩm nang.
 4. **Nghệ Thuật Cho Bé** (`3–8 tuổi`) — 9 trò vẽ, tô màu, dán sticker, ghép tranh, chọn màu có giọng đọc VieNeu-TTS.
 5. **Góc Game Vui (Star Catch)** (`3–10 tuổi`) — 22 mini-game học mà chơi (ABC, đếm số, xem giờ, phép tính...) và giải trí phản xạ.
