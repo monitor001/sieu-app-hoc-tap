@@ -10,6 +10,20 @@ import {
 
 const $ = (sel) => document.querySelector(sel);
 
+// Tự động dọn CacheStorage & Service Worker cũ mỗi lần mở trên Web (giữ nguyên localStorage tiến độ của bé)
+if (typeof window !== 'undefined' && !isNativeCapacitor()) {
+  if ('caches' in window) {
+    window.caches.keys()
+      .then((keys) => Promise.all(keys.map((k) => window.caches.delete(k))))
+      .catch(() => {});
+  }
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.getRegistrations()
+      .then((regs) => Promise.all(regs.map((r) => r.unregister())))
+      .catch(() => {});
+  }
+}
+
 const state = {
   tab: 'kid',
   ageFilter: 'all',

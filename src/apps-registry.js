@@ -228,7 +228,8 @@ export const APPS = [
 
 export function resolveAppUrl(app) {
   if (isLocalHub()) return `.${app.localPath}index.html`;
-  return app.pagesUrl;
+  const sep = app.pagesUrl.includes('?') ? '&' : '?';
+  return `${app.pagesUrl}${sep}t=${Date.now()}`;
 }
 
 export const AGE_FILTERS = [
