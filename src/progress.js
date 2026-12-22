@@ -196,7 +196,7 @@ export function readAllAppsProgress() {
       done: Math.min(musicDone, 20),
       total: 20,
       percent: Math.round((Math.min(musicDone, 20) / 20) * 100),
-      detail: `${Math.min(musicDone, 20)} / 20 bài nhạc & yoga`,
+      detail: `${Math.min(musicDone, 20)} / 20 bài nhạc & thể dục`,
     },
     'chu-cai-tieng-viet': {
       done: Math.min(alphaDone, 29),

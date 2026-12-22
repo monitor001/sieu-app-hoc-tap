@@ -12,7 +12,7 @@ Một ứng dụng duy nhất gom cả **10 ứng dụng giáo dục** trong h�
 5. **Góc Game Vui (Star Catch)** (`3–10 tuổi`) — 22 mini-game học mà chơi (ABC, đếm số, xem giờ, phép tính...) và giải trí phản xạ.
 6. **Kể Chuyện Trước Khi Ngủ** (`2–6 tuổi`) — 45 truyện ru ngủ thuộc 7 thể loại mầm non, tranh đêm SVG, giọng đọc VieNeu-TTS offline, hộp nhạc ru, chế độ đèn ngủ và hẹn giờ tắt.
 7. **Kể Chuyện Theo Tranh** (`3–8 tuổi`) — 20 bộ tranh tương tác thuộc 6 thể loại mầm non (80 cảnh SVG), giọng đọc VieNeu-TTS offline, chạm đồ vật nghe gợi ý, ẩn chữ để bé tự kể, xếp 4 tranh và thu âm giọng bé.
-8. **Âm Nhạc & Vận Động** (`2–6 tuổi`) — Đàn cầu vồng 8 nốt, 4 nhạc cụ gõ nhịp, 12 đồng dao Việt Nam VieNeu-TTS và 8 bài Yoga động vật.
+8. **Âm Nhạc & Thể Dục** (`2–6 tuổi`) — Đàn cầu vồng 8 nốt, 4 nhạc cụ gõ nhịp, 12 đồng dao Việt Nam VieNeu-TTS và 8 bài tập thể dục buổi sáng cho trẻ nhỏ.
 9. **29 Chữ Cái Tiếng Việt** (`4–6 tuổi`) — 29 chữ cái chuẩn có dấu (Ă, Â, Đ, Ê, Ô, Ơ, Ư) phát âm VieNeu-TTS, tập tô nét chấm và ghép vần 5 thanh điệu.
 
 ## Tính năng quản lý
