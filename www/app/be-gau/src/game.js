@@ -66,9 +66,11 @@ export function advanceScene(state) {
 
 export function getGameResume(state, lessonId) {
   if (!state || !lessonId || state.completed) return null;
+  const sceneIndex = state.awaitingNext ? (state.sceneIndex || 0) + 1 : (state.sceneIndex || 0);
+  if (sceneIndex >= (state.scenes?.length || 0)) return null;
   return {
     lessonId,
-    sceneIndex: state.sceneIndex || 0,
+    sceneIndex,
     stars: state.stars || 0,
     attempts: state.attempts || 0,
     wrong: state.wrong || 0,

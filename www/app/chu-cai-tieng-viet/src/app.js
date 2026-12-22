@@ -437,8 +437,8 @@ function setupCanvas() {
   window.addEventListener('touchend', end);
   window.addEventListener('touchcancel', end);
 
-  $('#colorDots').innerHTML = COLORS.map((c) =>
-    `<button class="c-dot ${c === state.penColor ? 'active' : ''}" data-c="${c}" style="background:${c}" type="button" aria-label="Chọn màu"></button>`
+    $('#colorDots').innerHTML = COLORS.map((c) =>
+    `<button class="c-dot ${c === state.penColor ? 'active' : ''}" data-c="${c}" style="background:${c}" type="button" role="radio" aria-checked="${c === state.penColor}" aria-label="Màu bút"></button>`
   ).join('');
   $$('.c-dot', $('#colorDots')).forEach((b) => {
     b.addEventListener('click', () => {

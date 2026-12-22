@@ -208,3 +208,5 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
     scroll-behavior: auto !important;
   }
 }
+
+.tab-btn:focus-visible, .sub-tab:focus-visible, .alpha-btn:focus-visible, .tone-card:focus-visible, .quiz-opt:focus-visible, .fam-btn:focus-visible, .c-dot:focus-visible { outline: 3px solid #0369a1; outline-offset: 3px; }

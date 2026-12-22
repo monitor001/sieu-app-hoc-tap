@@ -592,7 +592,11 @@ function renderGame() {
     artStatus.textContent = 'Đang tải hình…';
   }
 
-  showSituationArt(artImage, canvas, scene.id, artLabel).then((hasImage) => {
+  const artLoad = showSituationArt(artImage, canvas, scene.id, artLabel);
+  // Giữ canvas/img ẩn trong lúc chờ tải để tránh canvas rỗng/ảnh hỏng.
+  canvas.hidden = true;
+  artImage.hidden = true;
+  artLoad.then((hasImage) => {
     if (artStatus) {
       artStatus.hidden = true;
       artStatus.textContent = '';
@@ -749,6 +753,7 @@ document.querySelector('.brand')?.addEventListener('click', (event) => {
 
 updateSoundLabel();
 setScreen('cover');
+
 
 
 

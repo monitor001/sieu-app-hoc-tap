@@ -2,39 +2,9 @@ import { BEDTIME_STORIES, renderStoryIllustration } from './stories.js';
 import { audioEngine } from './audio.js';
 
 const STORAGE_KEY = 'ke-chuyen-truoc-khi-ngu-v1';
-const STORY_ID_SET = new Set(BEDTIME_STORIES.map((s) => s && typeof s.id === 'string' ? s.id : '').filter(Boolean));
-const CATEGORY_SET = new Set(['all', 'fav', ...BEDTIME_STORIES.map((s) => s && typeof s.category === 'string' ? s.category : '').filter(Boolean)]);
-const ALLOWED_AMBIENT = new Set(['none', 'lullaby', 'rain', 'waves']);
 
 const $ = (sel) => document.querySelector(sel);
 const $$ = (sel) => Array.from(document.querySelectorAll(sel));
-
-function escapeHTML(value) {
-  return String(value ?? '')
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;')
-    .replace(/'/g, '&#39;');
-}
-
-function sanitizeIdList(value) {
-  if (!Array.isArray(value)) return [];
-  const out = [];
-  const seen = new Set();
-  for (const item of value) {
-    if (typeof item !== 'string') continue;
-    if (!STORY_ID_SET.has(item) || seen.has(item)) continue;
-    seen.add(item);
-    out.push(item);
-    if (out.length >= BEDTIME_STORIES.length) break;
-  }
-  return out;
-}
-
-function sanitizeAmbient(value, fallback = 'none') {
-  return typeof value === 'string' && ALLOWED_AMBIENT.has(value) ? value : fallback;
-}
 
 const state = {
   category: 'all',
@@ -45,6 +15,7 @@ const state = {
   dimMode: false,
   timerSec: 0,
   timerInterval: null,
+  modalTrigger: null,
   progress: loadProgress(),
 };
 
@@ -56,41 +27,29 @@ function clearAutoPlayTimer() {
 }
 
 function loadProgress() {
-  const defaults = { completedStoryIds: [], favoriteIds: [], lastStoryId: null };
   try {
     const raw = window.localStorage.getItem(STORAGE_KEY);
-    if (!raw) return defaults;
+    if (!raw) return { completedStoryIds: [], favoriteIds: [], lastStoryId: null };
     const parsed = JSON.parse(raw);
-    if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) return defaults;
-
-    const completedStoryIds = sanitizeIdList(parsed.completedStoryIds);
-    const favoriteIds = sanitizeIdList(parsed.favoriteIds);
-    const lastStoryId = typeof parsed.lastStoryId === 'string' && STORY_ID_SET.has(parsed.lastStoryId)
-      ? parsed.lastStoryId
-      : null;
-
-    return { completedStoryIds, favoriteIds, lastStoryId };
+    return {
+      completedStoryIds: Array.isArray(parsed.completedStoryIds) ? parsed.completedStoryIds : [],
+      favoriteIds: Array.isArray(parsed.favoriteIds) ? parsed.favoriteIds : [],
+      lastStoryId: typeof parsed.lastStoryId === 'string' ? parsed.lastStoryId : null,
+    };
   } catch {
-    return defaults;
+    return { completedStoryIds: [], favoriteIds: [], lastStoryId: null };
   }
 }
 
 function saveProgress() {
   try {
-    const safe = {
-      completedStoryIds: sanitizeIdList(state.progress.completedStoryIds),
-      favoriteIds: sanitizeIdList(state.progress.favoriteIds),
-      lastStoryId: typeof state.progress.lastStoryId === 'string' && STORY_ID_SET.has(state.progress.lastStoryId)
-        ? state.progress.lastStoryId
-        : null,
-    };
-    state.progress = safe;
-    window.localStorage.setItem(STORAGE_KEY, JSON.stringify(safe));
+    window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state.progress));
   } catch { /* ignore */ }
 }
 
 function showToast(msg) {
-  const el = #toast;
+  const el = $('#toast');
+  if (!el) return;
   el.textContent = msg;
   el.hidden = false;
   clearTimeout(showToast._t);
@@ -99,19 +58,28 @@ function showToast(msg) {
   }, 2600);
 }
 
+function prefersReducedMotion() {
+  return window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+}
+
+function scrollToTop() {
+  window.scrollTo({ top: 0, behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
+}
+
 function createStarfield() {
-  const layer = #starsLayer;
+  const layer = $('#starsLayer');
+  if (!layer) return;
   const frag = document.createDocumentFragment();
   for (let i = 0; i < 42; i += 1) {
     const dot = document.createElement('span');
     dot.className = 'star-dot';
     const size = 1.5 + Math.random() * 2.6;
-    dot.style.width = ${size}px;
-    dot.style.height = ${size}px;
-    dot.style.left = ${Math.random() * 100}%;
-    dot.style.top = ${Math.random() * 88}%;
-    dot.style.setProperty('--dur', ${2.6 + Math.random() * 4.2}s);
-    dot.style.animationDelay = ${Math.random() * 3}s;
+    dot.style.width = `${size}px`;
+    dot.style.height = `${size}px`;
+    dot.style.left = `${Math.random() * 100}%`;
+    dot.style.top = `${Math.random() * 88}%`;
+    dot.style.setProperty('--dur', `${2.6 + Math.random() * 4.2}s`);
+    dot.style.animationDelay = `${Math.random() * 3}s`;
     frag.appendChild(dot);
   }
   layer.appendChild(frag);
@@ -121,21 +89,21 @@ function updateStatsUI() {
   const doneCount = state.progress.completedStoryIds.length;
   const favCount = state.progress.favoriteIds.length;
   const total = BEDTIME_STORIES.length;
-  #topProgressCount.textContent = ${doneCount}/;
-  #statReadCount.textContent = ${doneCount} / ;
-  #statFavCount.textContent = String(favCount);
+  $('#topProgressCount').textContent = `${doneCount}/${total}`;
+  $('#statReadCount').textContent = `${doneCount} / ${total}`;
+  $('#statFavCount').textContent = String(favCount);
 
   if (doneCount === 0) {
-    #heroTip.textContent = 'B?t nh?c ru nh? v? ch?n m?t c?u chuy?n ?? c?ng b? th? gi?n nh?.';
+    $('#heroTip').textContent = 'M?o cho ph? huynh: b?t nh?c ru nh?, ch?n m?t truy?n ng?n, r?i b?m ?T? ??c ti?p c? truy?n?.';
   } else if (doneCount < total) {
-    #heroTip.textContent = Tuy?t v?i! B? ?? nghe  c?u chuy?n ru ng? r?i ?? ??;
+    $('#heroTip').textContent = `Tuy?t v?i! B? ?? nghe ${doneCount} c?u chuy?n ru ng? r?i.`;
   } else {
-    #heroTip.textContent = B? ?? s?u t?m ??  ng?i sao ng? ngon r?i! Th?t gi?i qu? ?;
+    $('#heroTip').textContent = `B? ?? s?u t?m ?? ${total} ng?i sao ng? ngon r?i! Th?t gi?i qu?.`;
   }
 }
 
 function renderStoriesGrid() {
-  const grid = #storiesGrid;
+  const grid = $('#storiesGrid');
   const doneSet = new Set(state.progress.completedStoryIds);
   const favSet = new Set(state.progress.favoriteIds);
 
@@ -146,19 +114,12 @@ function renderStoriesGrid() {
   });
 
   if (list.length === 0) {
-    grid.replaceChildren();
-    const empty = document.createElement('div');
-    empty.className = 'hero-card';
-    empty.style.gridColumn = '1 / -1';
-    empty.style.padding = '36px';
-    const icon = document.createElement('div');
-    icon.style.fontSize = '2.2rem';
-    icon.textContent = '??';
-    const p = document.createElement('p');
-    p.style.color = 'var(--text-muted)';
-    p.textContent = 'Ch?a c? truy?n n?o trong m?c n?y. H?y b?m bi?u t??ng tr?i tim ?? ? trang truy?n ?? l?u truy?n y?u th?ch nh?!';
-    empty.append(icon, p);
-    grid.appendChild(empty);
+    grid.innerHTML = `
+      <div class="hero-card" style="grid-column: 1 / -1; padding: 36px;">
+        <div style="font-size: 2.2rem;">??</div>
+        <p style="color: var(--text-muted);">Ch?a c? truy?n n?o trong m?c n?y. H?y b?m bi?u t??ng tr?i tim ? trang truy?n ?? l?u truy?n y?u th?ch nh?!</p>
+      </div>
+    `;
     return;
   }
 
@@ -166,41 +127,30 @@ function renderStoriesGrid() {
     .map((story) => {
       const isDone = doneSet.has(story.id);
       const isFav = favSet.has(story.id);
-      const safeId = escapeHTML(story.id);
-      const safeTitle = escapeHTML(story.title);
-      const safeSummary = escapeHTML(story.summary);
-      const safeEmoji = escapeHTML(story.emoji);
-      const safeDuration = escapeHTML(story.duration);
-      const safeCat = escapeHTML(story.categoryLabel);
-      const safeAge = escapeHTML(story.age);
-      const illustration = renderStoryIllustration(story, 0, 'card'); // trusted internal SVG
-      return 
-        <article class="story-card" data-story-id="" tabindex="0" role="button" aria-label="??c truy?n ">
+      return `
+        <article class="story-card" data-story-id="${story.id}" tabindex="0" role="button" aria-label="??c truy?n ${story.title}">
           <div class="story-cover">
-            
+            ${renderStoryIllustration(story, 0, 'card')}
             <div class="card-badges">
-              <span class="badge-pill"> </span>
-              
+              <span class="badge-pill">${story.emoji} ${story.duration}</span>
+              ${isDone ? '<span class="badge-pill badge-done">? ?? nghe</span>' : ''}
             </div>
           </div>
           <div class="story-body">
-            <h3 class="story-title"></h3>
-            <p class="story-summary"></p>
+            <h3 class="story-title">${story.title}</h3>
+            <p class="story-summary">${story.summary}</p>
             <div class="story-footer">
-              <span> ? </span>
-              <span></span>
+              <span>${story.categoryLabel} ? ${story.age}</span>
+              <span>${isFav ? '??' : '??'}</span>
             </div>
           </div>
         </article>
-      ;
+      `;
     })
     .join('');
 
-  ('.story-card', grid).forEach((card) => {
-    const open = () => {
-      const storyId = card.dataset.storyId;
-      if (typeof storyId === 'string' && STORY_ID_SET.has(storyId)) openStory(storyId);
-    };
+  $$('.story-card', grid).forEach((card) => {
+    const open = () => openStory(card.dataset.storyId);
     card.addEventListener('click', open);
     card.addEventListener('keydown', (e) => {
       if (e.key === 'Enter' || e.key === ' ') {
@@ -212,7 +162,6 @@ function renderStoriesGrid() {
 }
 
 function openStory(storyId) {
-  if (typeof storyId !== 'string' || !STORY_ID_SET.has(storyId)) return;
   const story = BEDTIME_STORIES.find((s) => s.id === storyId);
   if (!story) return;
 
@@ -224,9 +173,9 @@ function openStory(storyId) {
   state.progress.lastStoryId = story.id;
   saveProgress();
 
-  #libraryView.hidden = true;
-  #readerView.hidden = false;
-  window.scrollTo({ top: 0, behavior: 'smooth' });
+  $('#libraryView').hidden = true;
+  $('#readerView').hidden = false;
+  scrollToTop();
   renderReader();
 }
 
@@ -235,8 +184,8 @@ function closeStory() {
   audioEngine.stopSpeech();
   state.autoPlay = false;
   state.currentStory = null;
-  #readerView.hidden = true;
-  #libraryView.hidden = false;
+  $('#readerView').hidden = true;
+  $('#libraryView').hidden = false;
   updateStatsUI();
   renderStoriesGrid();
 }
@@ -246,58 +195,92 @@ function markStoryCompleted(storyId) {
     state.progress.completedStoryIds.push(storyId);
     saveProgress();
     updateStatsUI();
-    showToast('? B? nh?n ???c 1 Ng?i Sao Ng? Ngon!');
+    showToast('? B? ?? nh?n ???c 1 Ng?i Sao Ng? Ngon!');
   }
 }
 
 function updateSpeakButtons() {
-  const btn = #btnSpeakToggle;
-  const autoBtn = #btnAutoPlay;
-  btn.classList.toggle('speaking', audioEngine.isSpeaking);
-  #speakIcon.textContent = audioEngine.isSpeaking ? '??' : '??';
-  #speakLabel.textContent = audioEngine.isSpeaking ? 'D?ng ??c' : '??c trang n?y';
+  const btn = $('#btnSpeakToggle');
+  const autoBtn = $('#btnAutoPlay');
+  const continueBtn = $('#btnContinueListening');
+  const status = $('#speechStatus');
+  if (!btn || !autoBtn || !continueBtn || !status) return;
+
+  const speaking = audioEngine.isSpeaking;
+  const pending = audioEngine.isSpeechPending;
+  const paused = typeof audioEngine.isSpeechPaused === 'function' ? audioEngine.isSpeechPaused() : false;
+
+  btn.classList.toggle('speaking', speaking);
+  btn.classList.toggle('loading', pending);
+  btn.setAttribute('aria-pressed', String(speaking));
+  btn.setAttribute('aria-label', speaking ? 'T?m d?ng ??c trang n?y' : '??c trang n?y');
+
+  if (pending) {
+    $('#speakIcon').textContent = '?';
+    $('#speakLabel').textContent = '?ang chu?n b?...';
+  } else if (speaking) {
+    $('#speakIcon').textContent = '??';
+    $('#speakLabel').textContent = 'T?m d?ng ??c';
+  } else {
+    $('#speakIcon').textContent = '??';
+    $('#speakLabel').textContent = '??c trang n?y';
+  }
+
+  continueBtn.hidden = !(paused && !state.autoPlay);
   autoBtn.setAttribute('aria-pressed', String(state.autoPlay));
   autoBtn.innerHTML = state.autoPlay
-    ? '<span aria-hidden="true">??</span> ?ang t? k?...'
-    : '<span aria-hidden="true">??</span> T? k? h?t truy?n';
+    ? '<span aria-hidden="true">??</span> ?ang t? ??c ti?p...'
+    : '<span aria-hidden="true">??</span> T? ??c ti?p c? truy?n';
+
+  if (pending) {
+    status.dataset.state = 'loading';
+    status.textContent = '?ang t?i gi?ng ??c trang n?y...';
+  } else if (speaking && state.autoPlay) {
+    status.dataset.state = 'reading';
+    status.textContent = '?ang ??c t? ??ng cho b?. C? th? b?m ?T?m d?ng ??c? b?t c? l?c n?o.';
+  } else if (speaking) {
+    status.dataset.state = 'reading';
+    status.textContent = '?ang ??c trang n?y cho b? nghe.';
+  } else if (paused) {
+    status.dataset.state = 'paused';
+    status.textContent = '?ang t?m d?ng. B?m ?Ti?p t?c nghe? ?? ??c ti?p t? ch? ?? d?ng.';
+  } else {
+    status.dataset.state = 'ready';
+    status.textContent = 'S?n s?ng ??c. Ph? huynh c? th? b?m ???c trang n?y? ho?c ?T? ??c ti?p c? truy?n?.';
+  }
 }
 
 function renderReader() {
   const story = state.currentStory;
-  if (!story || !STORY_ID_SET.has(story.id)) return;
+  if (!story) return;
 
-  const totalPages = Array.isArray(story.pages) ? story.pages.length : 0;
-  if (totalPages === 0) {
-    closeStory();
-    return;
-  }
-  const idx = Math.max(0, Math.min(state.pageIndex, totalPages - 1));
-  state.pageIndex = idx;
+  const totalPages = story.pages.length;
+  const idx = state.pageIndex;
   const isLast = idx === totalPages - 1;
   const isFav = state.progress.favoriteIds.includes(story.id);
 
-  #readerCat.textContent = ${story.emoji} ;
-  #readerDuration.textContent = ${story.duration} ? ;
-  #btnToggleFav.textContent = isFav ? '??' : '??';
-  #readerTitle.textContent = story.title;
-  #readerSubtitle.textContent = story.subtitle;
-  #readerIllustration.innerHTML = renderStoryIllustration(story, idx, 'stage'); // trusted internal SVG
-  #pageLabel.textContent = Trang  / ;
-  #readerText.textContent = String(story.pages[idx] ?? '');
+  $('#readerCat').textContent = `${story.emoji} ${story.categoryLabel}`;
+  $('#readerDuration').textContent = `${story.duration} ? ${story.age}`;
+  $('#btnToggleFav').textContent = isFav ? '??' : '??';
+  $('#readerTitle').textContent = story.title;
+  $('#readerSubtitle').textContent = story.subtitle;
+  $('#readerIllustration').innerHTML = renderStoryIllustration(story, idx, 'stage');
+  $('#pageLabel').textContent = `Trang ${idx + 1} / ${totalPages}`;
+  $('#readerText').textContent = story.pages[idx];
 
-  #pageDots.innerHTML = story.pages
-    .map((_, i) => <span class="page-dot "></span>)
+  $('#pageDots').innerHTML = story.pages
+    .map((_, i) => `<span class="page-dot ${i === idx ? 'active' : ''}"></span>`)
     .join('');
 
-  #whisperBox.hidden = !isLast;
+  $('#whisperBox').hidden = !isLast;
   if (isLast) {
-    #whisperPrompt.textContent = story.whisper;
-    #goodnightWish.textContent = story.goodnight;
+    $('#whisperPrompt').textContent = story.whisper;
+    $('#goodnightWish').textContent = story.goodnight;
     markStoryCompleted(story.id);
   }
 
-  #btnPrevPage.disabled = idx === 0;
-  #btnNextPage.textContent = isLast ? '?? Ho?n th?nh' : 'Trang sau ?';
+  $('#btnPrevPage').disabled = idx === 0;
+  $('#btnNextPage').textContent = isLast ? '?? Ho?n th?nh' : 'Trang sau ?';
   updateSpeakButtons();
 }
 
@@ -307,13 +290,17 @@ function speakCurrentPage() {
   if (!story) return;
   const isLast = state.pageIndex === story.pages.length - 1;
   const text = isLast
-    ? ${story.pages[state.pageIndex]} 
+    ? `${story.pages[state.pageIndex]} ${story.goodnight}`
     : story.pages[state.pageIndex];
 
-  const audioKey = ${story.id}-p;
+  const audioKey = `${story.id}-p${state.pageIndex}`;
   const ok = audioEngine.speak(text, {
     audioKey,
-    onStart: () => updateSpeakButtons(),
+    onStart: () => {
+      updateSpeakButtons();
+    },
+    onPause: () => updateSpeakButtons(),
+    onResume: () => updateSpeakButtons(),
     onEnd: () => {
       updateSpeakButtons();
       if (state.autoPlay && state.currentStory) {
@@ -349,8 +336,8 @@ function speakCurrentPage() {
 
 function updateAmbientUI() {
   const active = audioEngine.currentSound !== 'none';
-  #btnLullabyQuick.setAttribute('aria-pressed', String(active));
-  ('#soundOptions .sound-btn').forEach((btn) => {
+  $('#btnLullabyQuick').setAttribute('aria-pressed', String(active));
+  $$('#soundOptions .sound-btn').forEach((btn) => {
     btn.classList.toggle('active', btn.dataset.sound === audioEngine.currentSound);
   });
 }
@@ -358,26 +345,25 @@ function updateAmbientUI() {
 function startSleepTimer(minutes) {
   clearInterval(state.timerInterval);
   state.timerInterval = null;
-  const safeMinutes = Number.isFinite(Number(minutes)) ? Math.max(0, Math.min(120, Math.floor(Number(minutes)))) : 0;
-  state.timerSec = safeMinutes * 60;
+  state.timerSec = minutes * 60;
 
-  ('#timerOptions .timer-btn').forEach((btn) => {
-    btn.classList.toggle('active', Number(btn.dataset.min) === safeMinutes);
+  $$('#timerOptions .timer-btn').forEach((btn) => {
+    btn.classList.toggle('active', Number(btn.dataset.min) === minutes);
   });
 
-  if (safeMinutes === 0) {
-    #timerStatus.textContent = 'Ch?a b?t h?n gi? t?t.';
+  if (minutes === 0) {
+    $('#timerStatus').textContent = 'Ch?a b?t h?n gi? t?t. Nh?c v? gi?ng ??c s? ti?p t?c cho ??n khi ph? huynh t?t.';
     return;
   }
 
   const updateLabel = () => {
     const m = Math.floor(state.timerSec / 60);
     const s = state.timerSec % 60;
-    #timerStatus.textContent = ? T? ??ng t?t nh?c & gi?ng ??c sau :;
+    $('#timerStatus').textContent = `? T? ??ng t?t nh?c & gi?ng ??c sau ${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
   };
 
   updateLabel();
-  showToast(? ?? h?n gi? t?t sau  ph?t);
+  showToast(`?? ?? h?n gi? t?t sau ${minutes} ph?t`);
 
   state.timerInterval = setInterval(() => {
     state.timerSec -= 1;
@@ -389,16 +375,79 @@ function startSleepTimer(minutes) {
       audioEngine.fadeOutAll(() => updateAmbientUI());
       updateSpeakButtons();
       updateAmbientUI();
-      #timerStatus.textContent = '?? ?? h?t gi? ? nh?c v? gi?ng ??c ?? t?t ?m d?u.';
-      showToast('?? H?t gi? h?n ? ch?c b? ng? th?t ngon!');
+      $('#timerStatus').textContent = '?? ?? h?t gi? h?n. Nh?c v? gi?ng ??c ?? t?t ?m ?? b? ng? ngon.';
+      showToast('?? H?t gi? h?n. Ch?c b? ng? th?t ngon!');
       return;
     }
     updateLabel();
   }, 1000);
 }
 
+function getFocusable(container) {
+  if (!container) return [];
+  return Array.from(
+    container.querySelectorAll(
+      'button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
+    )
+  ).filter((el) => !el.hidden && el.getAttribute('aria-hidden') !== 'true');
+}
+
+function openAmbientModal(triggerEl) {
+  const modal = $('#ambientModal');
+  const card = $('#ambientModalCard');
+  if (!modal || !card) return;
+  state.modalTrigger = triggerEl || document.activeElement;
+  modal.hidden = false;
+  document.body.classList.add('modal-open');
+  updateAmbientUI();
+  const focusables = getFocusable(card);
+  (focusables[0] || card).focus({ preventScroll: true });
+}
+
+function closeAmbientModal() {
+  const modal = $('#ambientModal');
+  if (!modal || modal.hidden) return;
+  modal.hidden = true;
+  document.body.classList.remove('modal-open');
+  const trigger = state.modalTrigger;
+  state.modalTrigger = null;
+  if (trigger && typeof trigger.focus === 'function') {
+    trigger.focus({ preventScroll: true });
+  }
+}
+
+function handleModalKeydown(e) {
+  const modal = $('#ambientModal');
+  if (!modal || modal.hidden) return;
+  if (e.key === 'Escape') {
+    e.preventDefault();
+    closeAmbientModal();
+    return;
+  }
+  if (e.key !== 'Tab') return;
+  const card = $('#ambientModalCard');
+  const focusables = getFocusable(card);
+  if (focusables.length === 0) {
+    e.preventDefault();
+    card.focus();
+    return;
+  }
+  const first = focusables[0];
+  const last = focusables[focusables.length - 1];
+  const active = document.activeElement;
+  if (e.shiftKey) {
+    if (active === first || active === card) {
+      e.preventDefault();
+      last.focus();
+    }
+  } else if (active === last) {
+    e.preventDefault();
+    first.focus();
+  }
+}
+
 function bindEvents() {
-  const brandHome = #brandHome;
+  const brandHome = $('#brandHome');
   brandHome.addEventListener('click', closeStory);
   brandHome.addEventListener('keydown', (e) => {
     if (e.key === 'Enter' || e.key === ' ') {
@@ -406,25 +455,24 @@ function bindEvents() {
       closeStory();
     }
   });
-  #btnBackLibrary.addEventListener('click', closeStory);
+  $('#btnBackLibrary').addEventListener('click', closeStory);
 
-  #btnRandomStory.addEventListener('click', () => {
+  $('#btnRandomStory').addEventListener('click', () => {
     const pick = BEDTIME_STORIES[Math.floor(Math.random() * BEDTIME_STORIES.length)];
     openStory(pick.id);
   });
 
   // L?c danh m?c
-  ('#categoryFilters .filter-chip').forEach((btn) => {
+  $$('#categoryFilters .filter-chip').forEach((btn) => {
     btn.addEventListener('click', () => {
-      const cat = typeof btn.dataset.cat === 'string' ? btn.dataset.cat : 'all';
-      state.category = CATEGORY_SET.has(cat) ? cat : 'all';
-      ('#categoryFilters .filter-chip').forEach((b) => b.classList.toggle('active', b.dataset.cat === state.category));
+      state.category = btn.dataset.cat;
+      $$('#categoryFilters .filter-chip').forEach((b) => b.classList.toggle('active', b === btn));
       renderStoriesGrid();
     });
   });
 
   // ?i?u khi?n trong Reader
-  #btnPrevPage.addEventListener('click', () => {
+  $('#btnPrevPage').addEventListener('click', () => {
     if (!state.currentStory || state.pageIndex === 0) return;
     clearAutoPlayTimer();
     audioEngine.stopSpeech();
@@ -433,7 +481,7 @@ function bindEvents() {
     renderReader();
   });
 
-  #btnNextPage.addEventListener('click', () => {
+  $('#btnNextPage').addEventListener('click', () => {
     if (!state.currentStory) return;
     clearAutoPlayTimer();
     audioEngine.stopSpeech();
@@ -446,13 +494,13 @@ function bindEvents() {
     }
   });
 
-  #btnToggleFav.addEventListener('click', () => {
+  $('#btnToggleFav').addEventListener('click', () => {
     if (!state.currentStory) return;
     const id = state.currentStory.id;
     const idx = state.progress.favoriteIds.indexOf(id);
     if (idx >= 0) {
       state.progress.favoriteIds.splice(idx, 1);
-      showToast('?? b? kh?i m?c y?u th?ch');
+      showToast('?? b? kh?i m?c y?u th?ch.');
     } else {
       state.progress.favoriteIds.push(id);
       showToast('?? ?? l?u v?o truy?n y?u th?ch!');
@@ -462,20 +510,36 @@ function bindEvents() {
     renderReader();
   });
 
-  #btnSpeakToggle.addEventListener('click', () => {
+  $('#btnSpeakToggle').addEventListener('click', () => {
     if (audioEngine.isSpeaking) {
       clearAutoPlayTimer();
       state.autoPlay = false;
-      audioEngine.stopSpeech();
+      const paused = audioEngine.pauseSpeech ? audioEngine.pauseSpeech() : false;
+      if (!paused) {
+        audioEngine.stopSpeech();
+      }
       updateSpeakButtons();
     } else if (audioEngine.isSpeechPending) {
       return;
     } else {
-      speakCurrentPage();
+      const resumed = !state.autoPlay && audioEngine.resumeSpeech ? audioEngine.resumeSpeech() : false;
+      if (resumed) {
+        updateSpeakButtons();
+      } else {
+        speakCurrentPage();
+      }
     }
   });
 
-  #btnAutoPlay.addEventListener('click', () => {
+  $('#btnContinueListening').addEventListener('click', () => {
+    if (audioEngine.resumeSpeech && audioEngine.resumeSpeech()) {
+      updateSpeakButtons();
+      return;
+    }
+    speakCurrentPage();
+  });
+
+  $('#btnAutoPlay').addEventListener('click', () => {
     if (state.autoPlay) {
       clearAutoPlayTimer();
       state.autoPlay = false;
@@ -484,71 +548,75 @@ function bindEvents() {
     } else {
       clearAutoPlayTimer();
       state.autoPlay = true;
-      speakCurrentPage();
+      if (audioEngine.isSpeechPaused && audioEngine.isSpeechPaused()) {
+        audioEngine.resumeSpeech();
+        updateSpeakButtons();
+      } else {
+        speakCurrentPage();
+      }
     }
   });
 
-  ('.speed-chip').forEach((btn) => {
+  $$('.speed-chip').forEach((btn) => {
     btn.addEventListener('click', () => {
-      const rate = Number(btn.dataset.rate);
-      const safeRate = Number.isFinite(rate) ? Math.max(0.75, Math.min(1.25, rate)) : 0.85;
-      audioEngine.setSpeechRate(safeRate);
-      ('.speed-chip').forEach((b) => b.classList.toggle('active', b === btn));
-      showToast(?? ch?nh gi?ng ??c: );
+      audioEngine.setSpeechRate(Number(btn.dataset.rate) || 0.85);
+      $$('.speed-chip').forEach((b) => b.classList.toggle('active', b === btn));
+      showToast(`?? ch?nh t?c ?? ??c: ${btn.textContent.trim()}`);
     });
   });
 
   // Ch? ?? ??n ng?
-  #btnDimMode.addEventListener('click', () => {
+  $('#btnDimMode').addEventListener('click', () => {
     state.dimMode = !state.dimMode;
     document.body.classList.toggle('dim-active', state.dimMode);
-    #btnDimMode.setAttribute('aria-pressed', String(state.dimMode));
-    showToast(state.dimMode ? '??? ?? b?t ch? ?? ??n Ng? d?u m?t' : '?? t?t ch? ?? ??n Ng?');
+    $('#btnDimMode').setAttribute('aria-pressed', String(state.dimMode));
+    showToast(state.dimMode ? '?? ?? b?t ch? ?? ??n Ng? d?u m?t.' : '?? t?t ch? ?? ??n Ng?.');
   });
 
   // B?t nhanh nh?c ru
-  #btnLullabyQuick.addEventListener('click', () => {
+  $('#btnLullabyQuick').addEventListener('click', () => {
     if (audioEngine.currentSound === 'none') {
       audioEngine.playAmbient('lullaby');
-      showToast('?? ?ang ph?t H?p Nh?c Ru Ng?');
+      showToast('?? ?ang ph?t h?p nh?c ru ng?.');
     } else {
       audioEngine.stopAmbient();
-      showToast('?? ?? t?t nh?c ru');
+      showToast('?? ?? t?t nh?c ru.');
     }
     updateAmbientUI();
   });
 
-  // Modal ?m thanh & h?n gi?
-  #btnOpenAmbient.addEventListener('click', () => {
-    #ambientModal.hidden = false;
+  // Modal ?m thanh & h?n gi? (focus trap + Esc + tr? focus)
+  $('#btnOpenAmbient').addEventListener('click', (e) => openAmbientModal(e.currentTarget));
+  $('#btnCloseAmbient').addEventListener('click', closeAmbientModal);
+  $('#ambientModal').addEventListener('click', (e) => {
+    if (e.target === $('#ambientModal')) closeAmbientModal();
   });
-  #btnCloseAmbient.addEventListener('click', () => {
-    #ambientModal.hidden = true;
-  });
-  #ambientModal.addEventListener('click', (e) => {
-    if (e.target === #ambientModal) #ambientModal.hidden = true;
-  });
+  document.addEventListener('keydown', handleModalKeydown);
 
-  ('#soundOptions .sound-btn').forEach((btn) => {
+  $$('#soundOptions .sound-btn').forEach((btn) => {
     btn.addEventListener('click', () => {
-      const sound = typeof btn.dataset.sound === 'string' ? btn.dataset.sound : 'none';
-      audioEngine.playAmbient(sanitizeAmbient(sound, 'none'));
+      audioEngine.playAmbient(btn.dataset.sound);
       updateAmbientUI();
     });
   });
 
-  #volumeSlider.addEventListener('input', (e) => {
+  $('#volumeSlider').addEventListener('input', (e) => {
     const val = Number(e.target.value);
-    const safeVal = Number.isFinite(val) ? Math.max(5, Math.min(100, val)) : 40;
-    #volumeVal.textContent = ${safeVal}%;
-    audioEngine.setVolume(safeVal / 100);
+    $('#volumeVal').textContent = `${val}%`;
+    audioEngine.setVolume(val / 100);
   });
 
-  ('#timerOptions .timer-btn').forEach((btn) => {
+  $$('#timerOptions .timer-btn').forEach((btn) => {
     btn.addEventListener('click', () => {
-      const min = Number(btn.dataset.min);
-      startSleepTimer(Number.isFinite(min) ? min : 0);
+      startSleepTimer(Number(btn.dataset.min));
     });
+  });
+}
+
+function registerServiceWorker() {
+  if (!('serviceWorker' in navigator)) return;
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js', { scope: './' }).catch(() => {});
   });
 }
 
@@ -557,3 +625,4 @@ createStarfield();
 updateStatsUI();
 renderStoriesGrid();
 bindEvents();
+registerServiceWorker();

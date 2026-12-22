@@ -1,16 +1,16 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Game Box - Vui Nh?n</title>
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self'; font-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self'" />
   <meta name="referrer" content="no-referrer" />
   <meta name="theme-color" content="#24124a" />
   <link rel="manifest" href="./manifest.webmanifest" />
   <link rel="icon" href="./icon.svg" type="image/svg+xml" />
-  <title>Game Box - Vui Nh?n</title>
-<html lang="vi">
+  <html lang="vi">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Game Box - Vui Nh?n</title>
+  
   <style>
     :root{--bg1:#0f1028;--bg2:#24124a;--card:#ffffff12;--card2:#ffffff1f;--text:#f7f7ff;--muted:#cfd2ff;--accent:#ffd76a;--accent2:#7df9ff;--ok:#8dffbf}
     *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -120,7 +120,7 @@
 <body>
   <div class="stars" aria-hidden="true"></div>
   <div class="wrap">
-    <header class="hero">
+  <header class="hero">
       <div class="badge">GAME BOX MINI ? 22 TR? CH?I</div>
       <h1>G?c Game Vui</h1>
       <p class="sub">Ch?n m?t tr? ch?i ?? gi?i tr? v? h?c t?p nh? nh?ng. T?t c? ch?y tr?c ti?p tr?n tr?nh duy?t, ch?i t?t tr?n c? ?i?n tho?i v? m?y t?nh.</p>
@@ -141,14 +141,13 @@
           <span id="progressLast">G?n nh?t: ch?a c?</span>
         </div>
       </div>
-
     </header>
 
     <section class="toolbar" aria-labelledby="tools-title">
       <h2 id="tools-title" class="searchLabel">C?ng c? t?m ki?m v? l?c tr? ch?i</h2>
       <div class="searchRow">
         <label class="searchLabel" for="searchInput">T?m ki?m tr? ch?i</label>
-        <input class="searchInput" id="searchInput" name="search" type="search" inputmode="search" placeholder="T?m nhanh tr? ch?i... (v? d?: b?t sao, m?u s?c, 2048, ??ng h?)" aria-label="Tìm kiếm trò chơi theo t?n ho?c m? t?" autocomplete="off" spellcheck="false" />
+        <input class="searchInput" id="searchInput" name="search" type="search" inputmode="search" placeholder="T?m nhanh tr? ch?i... (v? d?: b?t sao, m?u s?c, 2048, ??ng h?)" aria-label="T?m ki?m tr? ch?i theo t?n ho?c m? t?" autocomplete="off" />
         <button class="clearBtn" id="clearSearch" type="button" aria-label="X?a t? kh?a t?m ki?m" title="X?a t?m ki?m"><span aria-hidden="true">?</span></button>
       </div>
       <div class="filterBar">
@@ -164,7 +163,6 @@
         <div class="countInfo" id="countInfo" role="status" aria-live="polite" aria-atomic="true">?ang hi?n 22 / 22 tr? ch?i</div>
       </div>
     </section>
-
 
     <section class="suggest" aria-label="G?i ? cho b? theo ?? tu?i">
       <h2>?? G?i ? cho b?</h2>
@@ -202,6 +200,8 @@
         </div>
       </div>
     </section>
+
+
     <section class="groupSection" data-group="fun" aria-labelledby="sec-fun">
       <div class="sectionTitle"><span id="sec-fun">?? Game vui nh?n <small style="font-weight:700;color:#d6d9ff">(4+ ? ph?n x?, gi?i tr?)</small></span><span class="sectionCount" data-sec-count="fun">8 tr? ch?i</span></div>
       <div class="grid">
