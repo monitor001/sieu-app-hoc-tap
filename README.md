@@ -9,8 +9,8 @@ Một ứng dụng duy nhất gom cả **7 ứng dụng giáo dục** trong hệ
 3. **Không Ai Hoàn Hảo (UNICEF)** (`0–6 tuổi & Phụ huynh`) — 12 bài đồng hành, truyện đọc to VieNeu-TTS, nhật ký & cẩm nang.
 4. **Nghệ Thuật Cho Bé** (`3–8 tuổi`) — 9 trò vẽ, tô màu, dán sticker, ghép tranh, chọn màu có giọng đọc VieNeu-TTS.
 5. **Góc Game Vui (Star Catch)** (`3–10 tuổi`) — 22 mini-game học mà chơi (ABC, đếm số, xem giờ, phép tính...) và giải trí phản xạ.
-6. **Kể Chuyện Trước Khi Ngủ** (`2–6 tuổi`) — 30 truyện ru ngủ mầm non ấm áp, tranh đêm SVG, giọng đọc VieNeu-TTS offline, hộp nhạc ru, chế độ đèn ngủ và hẹn giờ tắt.
-7. **Kể Chuyện Theo Tranh** (`3–8 tuổi`) — 16 bộ tranh tương tác (64 cảnh SVG), giọng đọc VieNeu-TTS offline, chạm đồ vật nghe gợi ý, ẩn chữ để bé tự kể, xếp 4 tranh đúng thứ tự và thu âm giọng bé.
+6. **Kể Chuyện Trước Khi Ngủ** (`2–6 tuổi`) — 45 truyện ru ngủ thuộc 7 thể loại mầm non, tranh đêm SVG, giọng đọc VieNeu-TTS offline, hộp nhạc ru, chế độ đèn ngủ và hẹn giờ tắt.
+7. **Kể Chuyện Theo Tranh** (`3–8 tuổi`) — 20 bộ tranh tương tác thuộc 6 thể loại mầm non (80 cảnh SVG), giọng đọc VieNeu-TTS offline, chạm đồ vật nghe gợi ý, ẩn chữ để bé tự kể, xếp 4 tranh và thu âm giọng bé.
 
 ## Tính năng quản lý
 

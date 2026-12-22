@@ -157,16 +157,16 @@ export function readAllAppsProgress() {
       detail: starCatchPlayed > 0 ? `${starCatchPlayed} / 22 trò có điểm kỷ lục` : '22 mini-game sẵn sàng',
     },
     'ke-chuyen-truoc-khi-ngu': {
-      done: Math.min(bedtimeDone, 30),
-      total: 30,
-      percent: Math.round((Math.min(bedtimeDone, 30) / 30) * 100),
-      detail: `${Math.min(bedtimeDone, 30)} / 30 truyện ru ngủ`,
+      done: Math.min(bedtimeDone, 45),
+      total: 45,
+      percent: Math.round((Math.min(bedtimeDone, 45) / 45) * 100),
+      detail: `${Math.min(bedtimeDone, 45)} / 45 truyện ru ngủ`,
     },
     'ke-chuyen-theo-tranh': {
-      done: Math.min(pictureDone, 16),
-      total: 16,
-      percent: Math.round((Math.min(pictureDone, 16) / 16) * 100),
-      detail: `${Math.min(pictureDone, 16)} / 16 bộ tranh · ${pictureStars} sao`,
+      done: Math.min(pictureDone, 20),
+      total: 20,
+      percent: Math.round((Math.min(pictureDone, 20) / 20) * 100),
+      detail: `${Math.min(pictureDone, 20)} / 20 bộ tranh · ${pictureStars} sao`,
     },
   };
 
@@ -176,7 +176,7 @@ export function readAllAppsProgress() {
     + byId['art-kids'].done
     + byId['ke-chuyen-truoc-khi-ngu'].done
     + byId['ke-chuyen-theo-tranh'].done;
-  const structuredTotal = 15 + 25 + 12 + 9 + 30 + 16; // 107
+  const structuredTotal = 15 + 25 + 12 + 9 + 45 + 20; // 126
 
   return {
     byId,
