@@ -1,6 +1,6 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Game Box - Vui Nh?n</title>
+  <title>Game Box - Vui Nhộn</title>
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self'; font-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self'" />
   <meta name="referrer" content="no-referrer" />
   <meta name="theme-color" content="#24124a" />
@@ -121,124 +121,125 @@
   <div class="stars" aria-hidden="true"></div>
   <div class="wrap">
   <header class="hero">
-      <div class="badge">GAME BOX MINI ? 22 TR? CH?I</div>
-      <h1>G?c Game Vui</h1>
-      <p class="sub">Ch?n m?t tr? ch?i ?? gi?i tr? v? h?c t?p nh? nh?ng. T?t c? ch?y tr?c ti?p tr?n tr?nh duy?t, ch?i t?t tr?n c? ?i?n tho?i v? m?y t?nh.</p>
-      <div class="age-legend" aria-label="Nh?n ?? tu?i">
-        <span class="age-pill age-pill-fun">?? Vui nh?n ? 4+</span>
-        <span class="age-pill age-pill-kids">?? B? 3?5 tu?i</span>
-        <span class="age-pill age-pill-primary">?? Ti?u h?c 5?8 tu?i</span>
+      <div class="badge">GAME BOX MINI · 22 TRÒ CHƠI</div>
+      <h1>Góc Game Vui</h1>
+      <p class="sub">Chọn một trò chơi để giải trí và học tập nhẹ nhàng. Tất cả chạy trực tiếp trên trình duyệt, chơi tốt trên cả điện thoại và máy tính.</p>
+      <div class="age-legend" aria-label="Nhãn độ tuổi">
+        <span class="age-pill age-pill-fun">🎮 Vui nhộn · 4+</span>
+        <span class="age-pill age-pill-kids">🧒 Bé 3–5 tuổi</span>
+        <span class="age-pill age-pill-primary">📚 Tiểu học 5–8 tuổi</span>
       </div>
       <div class="progressPanel" id="progressPanel" aria-live="polite">
         <div class="progressTop">
-          <div class="progressTitle">Ti?n ?? c?a b?</div>
-          <div class="progressMeta" id="progressMeta">0/22 tr?</div>
+          <div class="progressTitle">Tiến độ của bé</div>
+          <div class="progressMeta" id="progressMeta">0/22 trò</div>
         </div>
         <div class="progressBar" aria-hidden="true"><div class="progressFill" id="progressFill"></div></div>
         <div class="progressStats">
-          <span id="progressDone">?? ch?i: 0/22</span>
-          <span id="progressStars">Sao: 0 ?</span>
-          <span id="progressLast">G?n nh?t: ch?a c?</span>
+          <span id="progressDone">Đã chơi: 0/22</span>
+          <span id="progressStars">Sao: 0 ⭐</span>
+          <span id="progressLast">Gần nhất: chưa có</span>
         </div>
       </div>
     </header>
 
     <section class="toolbar" aria-labelledby="tools-title">
-      <h2 id="tools-title" class="searchLabel">C?ng c? t?m ki?m v? l?c tr? ch?i</h2>
+      <h2 id="tools-title" class="searchLabel">Công cụ tìm kiếm và lọc trò chơi</h2>
       <div class="searchRow">
-        <label class="searchLabel" for="searchInput">T?m ki?m tr? ch?i</label>
-        <input class="searchInput" id="searchInput" name="search" type="search" inputmode="search" placeholder="T?m nhanh tr? ch?i... (v? d?: b?t sao, m?u s?c, 2048, ??ng h?)" aria-label="T?m ki?m tr? ch?i theo t?n ho?c m? t?" autocomplete="off" />
-        <button class="clearBtn" id="clearSearch" type="button" aria-label="X?a t? kh?a t?m ki?m" title="X?a t?m ki?m"><span aria-hidden="true">?</span></button>
+        <label class="searchLabel" for="searchInput">Tìm kiếm trò chơi</label>
+        <input class="searchInput" id="searchInput" name="search" type="search" inputmode="search" placeholder="Tìm nhanh trò chơi... (ví dụ: bắt sao, màu sắc, 2048, đồng hồ)" aria-label="Tìm kiếm trò chơi theo tên hoặc mô tả" autocomplete="off" />
+        <button class="clearBtn" id="clearSearch" type="button" aria-label="Xóa từ khóa tìm kiếm" title="Xóa tìm kiếm"><span aria-hidden="true">✕</span></button>
       </div>
       <div class="filterBar">
         <div>
-          <div class="filterLabel" id="filter-label">L?c theo nh?m</div>
+          <div class="filterLabel" id="filter-label">Lọc theo nhóm</div>
           <div class="filters" role="group" aria-labelledby="filter-label">
-            <button class="filterBtn active" type="button" data-filter="all" aria-pressed="true">T?t c? (<span data-count="all">22</span>)</button>
-            <button class="filterBtn" type="button" data-filter="fun" aria-pressed="false">?? Vui nh?n (<span data-count="fun">8</span>)</button>
-            <button class="filterBtn" type="button" data-filter="kids" aria-pressed="false">?? 3?5 tu?i (<span data-count="kids">11</span>)</button>
-            <button class="filterBtn" type="button" data-filter="primary" aria-pressed="false">?? 5?8 tu?i (<span data-count="primary">3</span>)</button>
+            <button class="filterBtn active" type="button" data-filter="all" aria-pressed="true">Tất cả (<span data-count="all">22</span>)</button>
+            <button class="filterBtn" type="button" data-filter="fun" aria-pressed="false">🎮 Vui nhộn (<span data-count="fun">8</span>)</button>
+            <button class="filterBtn" type="button" data-filter="kids" aria-pressed="false">🧒 3–5 tuổi (<span data-count="kids">11</span>)</button>
+            <button class="filterBtn" type="button" data-filter="primary" aria-pressed="false">📚 5–8 tuổi (<span data-count="primary">3</span>)</button>
           </div>
         </div>
-        <div class="countInfo" id="countInfo" role="status" aria-live="polite" aria-atomic="true">?ang hi?n 22 / 22 tr? ch?i</div>
+        <div class="countInfo" id="countInfo" role="status" aria-live="polite" aria-atomic="true">Đang hiện 22 / 22 trò chơi</div>
       </div>
     </section>
 
-    <section class="suggest" aria-label="G?i ? cho b? theo ?? tu?i">
-      <h2>?? G?i ? cho b?</h2>
-      <p class="lead">M?i b? kh?c nhau, ??y ch? l? g?i ? ?? ph? huynh ch?n nhanh tr? ph? h?p. N?n ng?i c?ng b? 5?10 ph?t ??u, ch?i 10?15 ph?t r?i ngh? m?t.</p>
-            <div class="suggest-grid">
+    <section class="suggest" aria-label="Gợi ý cho bé theo độ tuổi">
+      <h2>💡 Gợi ý cho bé</h2>
+      <p class="lead">Mỗi bé khác nhau, đây chỉ là gợi ý để phụ huynh chọn nhanh trò phù hợp. Nên ngồi cùng bé 5–10 phút đầu, chơi 10–15 phút rồi nghỉ mắt.</p>
+      <div class="suggest-grid">
         <div class="suggest-card">
-          <h3><span class="age-pill age-pill-kids">?? 3?5 tu?i</span></h3>
-          <p>B?t ??u v?i tr? nh?n bi?t ??n gi?n: m?u, h?nh, ??m, con v?t. ?u ti?n thao t?c ch?m/ch?n 1 b??c, h?nh to, ph?n h?i r?.</p>
+          <h3><span class="age-pill age-pill-kids">🧒 3–5 tuổi</span></h3>
+          <p>Bắt đầu với trò nhận biết đơn giản: màu, hình, đếm, con vật. Ưu tiên thao tác chạm/chọn 1 bước, hình to, phản hồi rõ.</p>
           <div class="chips">
-            <span class="chip hot">B? Ch?n M?u</span>
-            <span class="chip">??m V?t Vui</span>
-            <span class="chip">H?nh D?ng Vui</span>
-            <span class="chip">B? ?o?n Con V?t</span>
+            <span class="chip hot">Bé Chọn Màu</span>
+            <span class="chip">Đếm Vật Vui</span>
+            <span class="chip">Hình Dạng Vui</span>
+            <span class="chip">Bé Đoán Con Vật</span>
           </div>
         </div>
         <div class="suggest-card">
-          <h3><span class="age-pill age-pill-primary">?? 5?8 tu?i</span></h3>
-          <p>T?ng d?n th? th?ch: gh?p ch?, ph?p t?nh, xem gi?, nh? h?nh. Ph? h?p b? ?ang l?m quen ch? s?, ch? c?i v? t? duy logic.</p>
+          <h3><span class="age-pill age-pill-primary">📚 5–8 tuổi</span></h3>
+          <p>Tăng dần thử thách: ghép chữ, phép tính, xem giờ, nhớ hình. Phù hợp bé đang làm quen chữ số, chữ cái và tư duy logic.</p>
           <div class="chips">
-            <span class="chip hot">Gh?p Ch? Vui</span>
-            <span class="chip">Ph?p T?nh Nhanh</span>
-            <span class="chip">Gi? N?o R?i?</span>
-            <span class="chip">L?t H?nh K? ?c</span>
+            <span class="chip hot">Ghép Chữ Vui</span>
+            <span class="chip">Phép Tính Nhanh</span>
+            <span class="chip">Giờ Nào Rồi?</span>
+            <span class="chip">Lật Hình Ký Ức</span>
           </div>
         </div>
         <div class="suggest-card">
-          <h3><span class="age-pill age-pill-fun">?? Vui nh?n ? 4+</span></h3>
-          <p>Nh?m ph?n x?/gi?i tr?: n?, nh?y, b?n, ch?m, x?p s?. H?p khi b? mu?n "x? h?i"; ph? huynh n?n ??t gi?i h?n th?i gian.</p>
+          <h3><span class="age-pill age-pill-fun">🎮 Vui nhộn · 4+</span></h3>
+          <p>Nhóm phản xạ/giải trí: né, nhảy, bắn, chém, xếp số. Hợp khi bé muốn "xả hơi"; phụ huynh nên đặt giới hạn thời gian.</p>
           <div class="chips">
-            <span class="chip hot">B?t Sao</span>
-            <span class="chip">N? Xe</span>
-            <span class="chip">??p Chu?t</span>
-            <span class="chip">X?p S? 2048</span>
+            <span class="chip hot">Bắt Sao</span>
+            <span class="chip">Né Xe</span>
+            <span class="chip">Đập Chuột</span>
+            <span class="chip">Xếp Số 2048</span>
           </div>
         </div>
       </div>
     </section>
+
 
 
     <section class="groupSection" data-group="fun" aria-labelledby="sec-fun">
-      <div class="sectionTitle"><span id="sec-fun">?? Game vui nh?n <small style="font-weight:700;color:#d6d9ff">(4+ ? ph?n x?, gi?i tr?)</small></span><span class="sectionCount" data-sec-count="fun">8 tr? ch?i</span></div>
+      <div class="sectionTitle"><span id="sec-fun">🎮 Game vui nhộn <small style="font-weight:700;color:#d6d9ff">(4+ · phản xạ, giải trí)</small></span><span class="sectionCount" data-sec-count="fun">8 trò chơi</span></div>
       <div class="grid">
-        <a class="card" data-group="fun" data-game="bat-sao" data-best-key="star-catch-best-v1" data-best-label="K? l?c" href="./bat-sao/"><div class="glow"></div><span class="age-badge fun">4+</span><div class="icon" aria-hidden="true">?</div><h2 class="name">B?t Sao</h2><p class="desc">Di chuy?n gi? ?? h?ng sao r?i, n? bom v? l?p k? l?c ?i?m cao.</p><div class="progress" data-progress><span class="dot" aria-hidden="true"></span><span class="progress-text">Ch?a ch?i</span></div><div class="meta"><span class="tag">Ph?n x?</span><span class="play">Ch?i</span></div></a>
-        <a class="card" data-group="fun" data-game="lat-hinh" data-best-key="memory-best-moves-v1" data-best-label="K? l?c" data-best-suffix=" l??t" data-lower-better="1" href="./lat-hinh/"><div class="glow"></div><span class="age-badge fun">4+</span><div class="icon" aria-hidden="true">??</div><h2 class="name">L?t H?nh K? ?c</h2><p class="desc">L?t th? v? t?m c?c c?p gi?ng nhau. C?ng ?t l??t c?ng gi?i.</p><div class="progress" data-progress><span class="dot" aria-hidden="true"></span><span class="progress-text">Ch?a ch?i</span></div><div class="meta"><span class="tag">Tr? nh?</span><span class="play">Ch?i</span></div></a>
-        <a class="card" data-group="fun" data-game="nhay-nhay" data-best-key="jump-best-v1" data-best-label="K? l?c" href="./nhay-nhay/"><div class="glow"></div><span class="age-badge fun">4+</span><div class="icon" aria-hidden="true">??</div><h2 class="name">Nh?y Nh?y</h2><p class="desc">Nh?n ?? nh?y qua ch??ng ng?i v?t. ??n gi?n nh?ng g?y nghi?n.</p><div class="progress" data-progress><span class="dot" aria-hidden="true"></span><span class="progress-text">Ch?a ch?i</span></div><div class="meta"><span class="tag">Nhanh tay</span><span class="play">Ch?i</span></div></a>
-        <a class="card" data-group="fun" data-game="chem-hoa-qua" data-best-key="fruit-best-v1" data-best-label="K? l?c" href="./chem-hoa-qua/"><div class="glow"></div><span class="age-badge fun">4+</span><div class="icon" aria-hidden="true">??</div><h2 class="name">Ch?m Hoa Qu?</h2><p class="desc">Vu?t ?? ch?m hoa qu? bay l?n, n? bom v? gi? combo ?i?m cao.</p><div class="progress" data-progress><span class="dot" aria-hidden="true"></span><span class="progress-text">Ch?a ch?i</span></div><div class="meta"><span class="tag">Ch?m nhanh</span><span class="play">Ch?i</span></div></a>
-        <a class="card" data-group="fun" data-game="bao-ve-dai-ngan-ha" data-best-key="galaxy-best-v2" data-best-label="K? l?c" href="./bao-ve-dai-ngan-ha/"><div class="glow"></div><span class="age-badge fun">4+</span><div class="icon" aria-hidden="true">??</div><h2 class="name">B?o V? D?i Ng?n H?</h2><p class="desc">L?i phi thuy?n b?n ??ch, nh?t n?ng c?p v? kh? v? b?o v? d?i ng?n h?.</p><div class="progress" data-progress><span class="dot" aria-hidden="true"></span><span class="progress-text">Ch?a ch?i</span></div><div class="meta"><span class="tag">B?n s?ng</span><span class="play">Ch?i</span></div></a>
-        <a class="card" data-group="fun" data-game="ne-xe" data-best-key="car-best-v1" data-best-label="K? l?c" href="./ne-xe/"><div class="glow"></div><span class="age-badge fun">4+</span><div class="icon" aria-hidden="true">??</div><h2 class="name">N? Xe</h2><p class="desc">L?i xe n? ch??ng ng?i v? thu xu tr?n ???ng cao t?c.</p><div class="progress" data-progress><span class="dot" aria-hidden="true"></span><span class="progress-text">Ch?a ch?i</span></div><div class="meta"><span class="tag">T?c ??</span><span class="play">Ch?i</span></div></a>
-        <a class="card" data-group="fun" data-game="dap-chuot" data-best-key="whack-best-v1" data-best-label="K? l?c" href="./dap-chuot/"><div class="glow"></div><span class="age-badge fun">4+</span><div class="icon" aria-hidden="true">??</div><h2 class="name">??p Chu?t</h2><p class="desc">??p nhanh chu?t chui l?n ?? ghi ?i?m, c? thanh ch?nh t?c ??.</p><div class="progress" data-progress><span class="dot" aria-hidden="true"></span><span class="progress-text">Ch?a ch?i</span></div><div class="meta"><span class="tag">Nhanh tay</span><span class="play">Ch?i</span></div></a>
-        <a class="card" data-group="fun" data-game="xep-so-2048" data-best-key="2048-best-v1" data-best-label="K? l?c" href="./xep-so-2048/"><div class="glow"></div><span class="age-badge fun">4+</span><div class="icon" aria-hidden="true">??</div><h2 class="name">X?p S? 2048</h2><p class="desc">Vu?t gh?p c?c ? s? gi?ng nhau ?? t?o 2048.</p><div class="progress" data-progress><span class="dot" aria-hidden="true"></span><span class="progress-text">Ch?a ch?i</span></div><div class="meta"><span class="tag">Gi?i ??</span><span class="play">Ch?i</span></div></a>
+        <a class="card" data-group="fun" data-game="bat-sao" data-best-key="star-catch-best-v1" data-best-label="Kỷ lục" href="./bat-sao/"><div class="glow"></div><span class="age-badge fun">4+</span><div class="icon" aria-hidden="true">⭐</div><h2 class="name">Bắt Sao</h2><p class="desc">Di chuyển giỏ để hứng sao rơi, né bom và lập kỷ lục điểm cao.</p><div class="progress" data-progress><span class="dot" aria-hidden="true"></span><span class="progress-text">Ch?a c?</span></div><div class="meta"><span class="tag">Phản xạ</span><span class="play">Chơi</span></div></a>
+        <a class="card" data-group="fun" data-game="lat-hinh" data-best-key="memory-best-moves-v1" data-best-label="Kỷ lục" data-best-suffix=" lượt" data-lower-better="1" href="./lat-hinh/"><div class="glow"></div><span class="age-badge fun">4+</span><div class="icon" aria-hidden="true">🃏</div><h2 class="name">Lật Hình Ký Ức</h2><p class="desc">Lật thẻ và tìm các cặp giống nhau. Càng ít lượt càng giỏi.</p><div class="progress" data-progress><span class="dot" aria-hidden="true"></span><span class="progress-text">Ch?a c?</span></div><div class="meta"><span class="tag">Trí nhớ</span><span class="play">Chơi</span></div></a>
+        <a class="card" data-group="fun" data-game="nhay-nhay" data-best-key="jump-best-v1" data-best-label="Kỷ lục" href="./nhay-nhay/"><div class="glow"></div><span class="age-badge fun">4+</span><div class="icon" aria-hidden="true">🐸</div><h2 class="name">Nhảy Nhảy</h2><p class="desc">Nhấn để nhảy qua chướng ngại vật. Đơn giản nhưng gây nghiện.</p><div class="progress" data-progress><span class="dot" aria-hidden="true"></span><span class="progress-text">Ch?a c?</span></div><div class="meta"><span class="tag">Nhanh tay</span><span class="play">Chơi</span></div></a>
+        <a class="card" data-group="fun" data-game="chem-hoa-qua" data-best-key="fruit-best-v1" data-best-label="Kỷ lục" href="./chem-hoa-qua/"><div class="glow"></div><span class="age-badge fun">4+</span><div class="icon" aria-hidden="true">🍉</div><h2 class="name">Chém Hoa Quả</h2><p class="desc">Vuốt để chém hoa quả bay lên, né bom và giữ combo điểm cao.</p><div class="progress" data-progress><span class="dot" aria-hidden="true"></span><span class="progress-text">Ch?a c?</span></div><div class="meta"><span class="tag">Chém nhanh</span><span class="play">Chơi</span></div></a>
+        <a class="card" data-group="fun" data-game="bao-ve-dai-ngan-ha" data-best-key="galaxy-best-v2" data-best-label="Kỷ lục" href="./bao-ve-dai-ngan-ha/"><div class="glow"></div><span class="age-badge fun">4+</span><div class="icon" aria-hidden="true">🚀</div><h2 class="name">Bảo Vệ Dải Ngân Hà</h2><p class="desc">Lái phi thuyền bắn địch, nhặt nâng cấp vũ khí và bảo vệ dải ngân hà.</p><div class="progress" data-progress><span class="dot" aria-hidden="true"></span><span class="progress-text">Ch?a c?</span></div><div class="meta"><span class="tag">Bắn súng</span><span class="play">Chơi</span></div></a>
+        <a class="card" data-group="fun" data-game="ne-xe" data-best-key="car-best-v1" data-best-label="Kỷ lục" href="./ne-xe/"><div class="glow"></div><span class="age-badge fun">4+</span><div class="icon" aria-hidden="true">🚗</div><h2 class="name">Né Xe</h2><p class="desc">Lái xe né chướng ngại và thu xu trên đường cao tốc.</p><div class="progress" data-progress><span class="dot" aria-hidden="true"></span><span class="progress-text">Ch?a c?</span></div><div class="meta"><span class="tag">Tốc độ</span><span class="play">Chơi</span></div></a>
+        <a class="card" data-group="fun" data-game="dap-chuot" data-best-key="whack-best-v1" data-best-label="Kỷ lục" href="./dap-chuot/"><div class="glow"></div><span class="age-badge fun">4+</span><div class="icon" aria-hidden="true">🐹</div><h2 class="name">Đập Chuột</h2><p class="desc">Đập nhanh chuột chui lên để ghi điểm, có thanh chỉnh tốc độ.</p><div class="progress" data-progress><span class="dot" aria-hidden="true"></span><span class="progress-text">Ch?a c?</span></div><div class="meta"><span class="tag">Nhanh tay</span><span class="play">Chơi</span></div></a>
+        <a class="card" data-group="fun" data-game="xep-so-2048" data-best-key="2048-best-v1" data-best-label="Kỷ lục" href="./xep-so-2048/"><div class="glow"></div><span class="age-badge fun">4+</span><div class="icon" aria-hidden="true">🔢</div><h2 class="name">Xếp Số 2048</h2><p class="desc">Vuốt ghép các ô số giống nhau để tạo 2048.</p><div class="progress" data-progress><span class="dot" aria-hidden="true"></span><span class="progress-text">Ch?a c?</span></div><div class="meta"><span class="tag">Giải đố</span><span class="play">Chơi</span></div></a>
       </div>
     </section>
 
     <section class="groupSection" data-group="kids" aria-labelledby="sec-kids">
-      <div class="sectionTitle"><span id="sec-kids">?? H?c m? ch?i <small style="font-weight:700;color:#d6d9ff">(3?5 tu?i ? nh?n bi?t, l?m quen)</small></span><span class="sectionCount" data-sec-count="kids">11 tr? ch?i</span></div>
+      <div class="sectionTitle"><span id="sec-kids">🧒 Học mà chơi <small style="font-weight:700;color:#d6d9ff">(3–5 tuổi · nhận biết, làm quen)</small></span><span class="sectionCount" data-sec-count="kids">11 trò chơi</span></div>
       <div class="grid">
-        <a class="card" data-group="kids" data-game="mau-sac" data-best-key="mau-sac-best-v1" data-best-label="K? l?c" href="./mau-sac/"><div class="glow"></div><span class="age-badge kids">3?5 tu?i</span><div class="icon" aria-hidden="true">??</div><h2 class="name">B? Ch?n M?u</h2><p class="desc">12 m?u s?c + 5 ch? ??: m?u c? b?n, ?? v?t, tr?i c?y & ??ng v?t, xe c?, qu?n ?o.</p><div class="progress" data-progress><span class="dot" aria-hidden="true"></span><span class="progress-text">Ch?a ch?i</span></div><div class="meta"><span class="tag edu">M?u s?c</span><span class="play">Ch?i</span></div></a>
-        <a class="card" data-group="kids" data-game="dem-vat" data-best-key="dem-vat-best-v1" data-best-label="K? l?c" href="./dem-vat/"><div class="glow"></div><span class="age-badge kids">3?5 tu?i</span><div class="icon" aria-hidden="true">??</div><h2 class="name">??m V?t Vui</h2><p class="desc">??m ?? v?t d? th??ng v? ch?n s? ??ng t? 1 ??n 5.</p><div class="progress" data-progress><span class="dot" aria-hidden="true"></span><span class="progress-text">Ch?a ch?i</span></div><div class="meta"><span class="tag edu">??m s?</span><span class="play">Ch?i</span></div></a>
-        <a class="card" data-group="kids" data-game="hinh-vui" data-best-key="hinh-vui-best-v1" data-best-label="K? l?c" href="./hinh-vui/"><div class="glow"></div><span class="age-badge kids">3?5 tu?i</span><div class="icon" aria-hidden="true">??</div><h2 class="name">H?nh D?ng Vui</h2><p class="desc">T?m h?nh tr?n, vu?ng, tam gi?c, ng?i sao, tr?i tim theo y?u c?u.</p><div class="progress" data-progress><span class="dot" aria-hidden="true"></span><span class="progress-text">Ch?a ch?i</span></div><div class="meta"><span class="tag edu">H?nh d?ng</span><span class="play">Ch?i</span></div></a>
-        <a class="card" data-group="kids" data-game="dong-vat" data-best-key="dong-vat-best-v1" data-best-label="K? l?c" href="./dong-vat/"><div class="glow"></div><span class="age-badge kids">3?5 tu?i</span><div class="icon" aria-hidden="true">??</div><h2 class="name">B? ?o?n Con V?t</h2><p class="desc">Nghe c?u ?? vui v? ch?n ??ng con v?t. D? th??ng cho b? 3?5 tu?i.</p><div class="progress" data-progress><span class="dot" aria-hidden="true"></span><span class="progress-text">Ch?a ch?i</span></div><div class="meta"><span class="tag edu">??ng v?t</span><span class="play">Ch?i</span></div></a>
-        <a class="card" data-group="kids" data-game="to-nho" data-best-key="to-nho-best-v1" data-best-label="K? l?c" href="./to-nho/"><div class="glow"></div><span class="age-badge kids">3?5 tu?i</span><div class="icon" aria-hidden="true">??</div><h2 class="name">To Hay Nh?</h2><p class="desc">Nh?n h?nh v? ch?n con n?o to h?n ho?c nh? h?n. D? hi?u cho b? 3?5 tu?i.</p><div class="progress" data-progress><span class="dot" aria-hidden="true"></span><span class="progress-text">Ch?a ch?i</span></div><div class="meta"><span class="tag edu">So s?nh</span><span class="play">Ch?i</span></div></a>
-        <a class="card" data-group="kids" data-game="trai-cay" data-best-key="trai-cay-best-v1" data-best-label="K? l?c" href="./trai-cay/"><div class="glow"></div><span class="age-badge kids">3?5 tu?i</span><div class="icon" aria-hidden="true">??</div><h2 class="name">?? Vui Tr?i C?y</h2><p class="desc">Nghe c?u ?? vui v? ch?n ??ng tr?i c?y. B? v?a ch?i v?a h?c t?n qu?.</p><div class="progress" data-progress><span class="dot" aria-hidden="true"></span><span class="progress-text">Ch?a ch?i</span></div><div class="meta"><span class="tag edu">Tr?i c?y</span><span class="play">Ch?i</span></div></a>
-        <a class="card" data-group="kids" data-game="abc-vui" data-best-key="abc-vui-best-v1" data-best-label="K? l?c" href="./abc-vui/"><div class="glow"></div><span class="age-badge kids">3?5 tu?i</span><div class="icon" aria-hidden="true">??</div><h2 class="name">B? H?c Ch? ABC</h2><p class="desc">H?c ch? c?i ABC (A?Z chia nh?m d? ??n kh?) k?m h?nh minh h?a v? gi?ng ??c.</p><div class="progress" data-progress><span class="dot" aria-hidden="true"></span><span class="progress-text">Ch?a ch?i</span></div><div class="meta"><span class="tag edu">Ch? c?i</span><span class="play">Ch?i</span></div></a>
-        <a class="card" data-group="kids" data-game="cam-xuc" data-best-key="cam-xuc-best-v1" data-best-label="K? l?c" href="./cam-xuc/"><div class="glow"></div><span class="age-badge kids">3?5 tu?i</span><div class="icon" aria-hidden="true">??</div><h2 class="name">B? ?o?n C?m X?c</h2><p class="desc">Nh?n khu?n m?t v? ch?n c?m x?c ??ng: vui, bu?n, gi?n, ng?c nhi?n, s?.</p><div class="progress" data-progress><span class="dot" aria-hidden="true"></span><span class="progress-text">Ch?a ch?i</span></div><div class="meta"><span class="tag edu">C?m x?c</span><span class="play">Ch?i</span></div></a>
-        <a class="card" data-group="kids" data-game="phuong-tien" data-best-key="phuong-tien-best-v1" data-best-label="K? l?c" href="./phuong-tien/"><div class="glow"></div><span class="age-badge kids">3?5 tu?i</span><div class="icon" aria-hidden="true">??</div><h2 class="name">B? Bi?t Xe C?</h2><p class="desc">Nh?n bi?t xe c?u h?a, m?y bay, t?u thuy?n v? ph??ng ti?n quen thu?c.</p><div class="progress" data-progress><span class="dot" aria-hidden="true"></span><span class="progress-text">Ch?a ch?i</span></div><div class="meta"><span class="tag edu">Xe c?</span><span class="play">Ch?i</span></div></a>
-        <a class="card" data-group="kids" data-game="rau-cu-qua" data-best-key="rau-cu-qua-best-v1" data-best-label="K? l?c" href="./rau-cu-qua/"><div class="glow"></div><span class="age-badge kids">3?5 tu?i</span><div class="icon" aria-hidden="true">??</div><h2 class="name">Rau C? Qu? Vui</h2><p class="desc">T?m ??ng rau, c?, qu? quen thu?c trong b?a ?n h?ng ng?y.</p><div class="progress" data-progress><span class="dot" aria-hidden="true"></span><span class="progress-text">Ch?a ch?i</span></div><div class="meta"><span class="tag edu">Rau c?</span><span class="play">Ch?i</span></div></a>
-        <a class="card" data-group="kids" data-game="so-sanh-nho" data-best-key="so-sanh-nho-best-v1" data-best-label="K? l?c" href="./so-sanh-nho/"><div class="glow"></div><span class="age-badge kids">3?5 tu?i</span><div class="icon" aria-hidden="true">??</div><h2 class="name">B? T?m S? L?n Nh?</h2><p class="desc">Ch?n s? l?n nh?t ho?c nh? nh?t trong c?c s? 1?10. Luy?n c?m gi?c v? s?.</p><div class="progress" data-progress><span class="dot" aria-hidden="true"></span><span class="progress-text">Ch?a ch?i</span></div><div class="meta"><span class="tag edu">S? h?c</span><span class="play">Ch?i</span></div></a>
+        <a class="card" data-group="kids" data-game="mau-sac" data-best-key="mau-sac-best-v1" data-best-label="Kỷ lục" href="./mau-sac/"><div class="glow"></div><span class="age-badge kids">3–5 tuổi</span><div class="icon" aria-hidden="true">🎨</div><h2 class="name">Bé Chọn Màu</h2><p class="desc">12 màu sắc + 5 chủ đề: màu cơ bản, đồ vật, trái cây & động vật, xe cộ, quần áo.</p><div class="progress" data-progress><span class="dot" aria-hidden="true"></span><span class="progress-text">Ch?a c?</span></div><div class="meta"><span class="tag edu">Màu sắc</span><span class="play">Chơi</span></div></a>
+        <a class="card" data-group="kids" data-game="dem-vat" data-best-key="dem-vat-best-v1" data-best-label="Kỷ lục" href="./dem-vat/"><div class="glow"></div><span class="age-badge kids">3–5 tuổi</span><div class="icon" aria-hidden="true">🔢</div><h2 class="name">Đếm Vật Vui</h2><p class="desc">Đếm đồ vật dễ thương và chọn số đúng từ 1 đến 5.</p><div class="progress" data-progress><span class="dot" aria-hidden="true"></span><span class="progress-text">Ch?a c?</span></div><div class="meta"><span class="tag edu">Đếm số</span><span class="play">Chơi</span></div></a>
+        <a class="card" data-group="kids" data-game="hinh-vui" data-best-key="hinh-vui-best-v1" data-best-label="Kỷ lục" href="./hinh-vui/"><div class="glow"></div><span class="age-badge kids">3–5 tuổi</span><div class="icon" aria-hidden="true">🔷</div><h2 class="name">Hình Dạng Vui</h2><p class="desc">Tìm hình tròn, vuông, tam giác, ngôi sao, trái tim theo yêu cầu.</p><div class="progress" data-progress><span class="dot" aria-hidden="true"></span><span class="progress-text">Ch?a c?</span></div><div class="meta"><span class="tag edu">Hình dạng</span><span class="play">Chơi</span></div></a>
+        <a class="card" data-group="kids" data-game="dong-vat" data-best-key="dong-vat-best-v1" data-best-label="Kỷ lục" href="./dong-vat/"><div class="glow"></div><span class="age-badge kids">3–5 tuổi</span><div class="icon" aria-hidden="true">🐶</div><h2 class="name">Bé Đoán Con Vật</h2><p class="desc">Nghe câu đố vui và chọn đúng con vật. Dễ thương cho bé 3–5 tuổi.</p><div class="progress" data-progress><span class="dot" aria-hidden="true"></span><span class="progress-text">Ch?a c?</span></div><div class="meta"><span class="tag edu">Động vật</span><span class="play">Chơi</span></div></a>
+        <a class="card" data-group="kids" data-game="to-nho" data-best-key="to-nho-best-v1" data-best-label="Kỷ lục" href="./to-nho/"><div class="glow"></div><span class="age-badge kids">3–5 tuổi</span><div class="icon" aria-hidden="true">🐘</div><h2 class="name">To Hay Nhỏ</h2><p class="desc">Nhìn hình và chọn con nào to hơn hoặc nhỏ hơn. Dễ hiểu cho bé 3–5 tuổi.</p><div class="progress" data-progress><span class="dot" aria-hidden="true"></span><span class="progress-text">Ch?a c?</span></div><div class="meta"><span class="tag edu">So sánh</span><span class="play">Chơi</span></div></a>
+        <a class="card" data-group="kids" data-game="trai-cay" data-best-key="trai-cay-best-v1" data-best-label="Kỷ lục" href="./trai-cay/"><div class="glow"></div><span class="age-badge kids">3–5 tuổi</span><div class="icon" aria-hidden="true">🍎</div><h2 class="name">Đố Vui Trái Cây</h2><p class="desc">Nghe câu đố vui và chọn đúng trái cây. Bé vừa chơi vừa học tên quả.</p><div class="progress" data-progress><span class="dot" aria-hidden="true"></span><span class="progress-text">Ch?a c?</span></div><div class="meta"><span class="tag edu">Trái cây</span><span class="play">Chơi</span></div></a>
+        <a class="card" data-group="kids" data-game="abc-vui" data-best-key="abc-vui-best-v1" data-best-label="Kỷ lục" href="./abc-vui/"><div class="glow"></div><span class="age-badge kids">3–5 tuổi</span><div class="icon" aria-hidden="true">🔤</div><h2 class="name">Bé Học Chữ ABC</h2><p class="desc">Học chữ cái ABC (A–Z chia nhóm dễ đến khó) kèm hình minh họa và giọng đọc.</p><div class="progress" data-progress><span class="dot" aria-hidden="true"></span><span class="progress-text">Ch?a c?</span></div><div class="meta"><span class="tag edu">Chữ cái</span><span class="play">Chơi</span></div></a>
+        <a class="card" data-group="kids" data-game="cam-xuc" data-best-key="cam-xuc-best-v1" data-best-label="Kỷ lục" href="./cam-xuc/"><div class="glow"></div><span class="age-badge kids">3–5 tuổi</span><div class="icon" aria-hidden="true">😊</div><h2 class="name">Bé Đoán Cảm Xúc</h2><p class="desc">Nhìn khuôn mặt và chọn cảm xúc đúng: vui, buồn, giận, ngạc nhiên, sợ.</p><div class="progress" data-progress><span class="dot" aria-hidden="true"></span><span class="progress-text">Ch?a c?</span></div><div class="meta"><span class="tag edu">Cảm xúc</span><span class="play">Chơi</span></div></a>
+        <a class="card" data-group="kids" data-game="phuong-tien" data-best-key="phuong-tien-best-v1" data-best-label="Kỷ lục" href="./phuong-tien/"><div class="glow"></div><span class="age-badge kids">3–5 tuổi</span><div class="icon" aria-hidden="true">🚒</div><h2 class="name">Bé Biết Xe Cộ</h2><p class="desc">Nhận biết xe cứu hỏa, máy bay, tàu thuyền và phương tiện quen thuộc.</p><div class="progress" data-progress><span class="dot" aria-hidden="true"></span><span class="progress-text">Ch?a c?</span></div><div class="meta"><span class="tag edu">Xe cộ</span><span class="play">Chơi</span></div></a>
+        <a class="card" data-group="kids" data-game="rau-cu-qua" data-best-key="rau-cu-qua-best-v1" data-best-label="Kỷ lục" href="./rau-cu-qua/"><div class="glow"></div><span class="age-badge kids">3–5 tuổi</span><div class="icon" aria-hidden="true">🥕</div><h2 class="name">Rau Củ Quả Vui</h2><p class="desc">Tìm đúng rau, củ, quả quen thuộc trong bữa ăn hằng ngày.</p><div class="progress" data-progress><span class="dot" aria-hidden="true"></span><span class="progress-text">Ch?a c?</span></div><div class="meta"><span class="tag edu">Rau củ</span><span class="play">Chơi</span></div></a>
+        <a class="card" data-group="kids" data-game="so-sanh-nho" data-best-key="so-sanh-nho-best-v1" data-best-label="Kỷ lục" href="./so-sanh-nho/"><div class="glow"></div><span class="age-badge kids">3–5 tuổi</span><div class="icon" aria-hidden="true">🔟</div><h2 class="name">Bé Tìm Số Lớn Nhỏ</h2><p class="desc">Chọn số lớn nhất hoặc nhỏ nhất trong các số 1–10. Luyện cảm giác về số.</p><div class="progress" data-progress><span class="dot" aria-hidden="true"></span><span class="progress-text">Ch?a c?</span></div><div class="meta"><span class="tag edu">Số học</span><span class="play">Chơi</span></div></a>
       </div>
     </section>
 
     <section class="groupSection" data-group="primary" aria-labelledby="sec-primary">
-      <div class="sectionTitle"><span id="sec-primary">?? Luy?n tr? tu? <small style="font-weight:700;color:#d6d9ff">(5?8 tu?i ? t? duy, ch? s?)</small></span><span class="sectionCount" data-sec-count="primary">3 tr? ch?i</span></div>
+      <div class="sectionTitle"><span id="sec-primary">📚 Luyện trí tuệ <small style="font-weight:700;color:#d6d9ff">(5–8 tuổi · tư duy, chữ số)</small></span><span class="sectionCount" data-sec-count="primary">3 trò chơi</span></div>
       <div class="grid">
-        <a class="card" data-group="primary" data-game="phep-tinh-nhanh" data-best-key="math-best-v1" data-best-label="K? l?c" href="./phep-tinh-nhanh/"><div class="glow"></div><span class="age-badge primary">5?8 tu?i</span><div class="icon" aria-hidden="true">??</div><h2 class="name">Ph?p T?nh Nhanh</h2><p class="desc">B? ch?n ??p ?n ??ng cho ph?p c?ng, tr?, nh?n ?? ghi ?i?m v? l?n c?p.</p><div class="progress" data-progress><span class="dot" aria-hidden="true"></span><span class="progress-text">Ch?a ch?i</span></div><div class="meta"><span class="tag primary">To?n</span><span class="play">Ch?i</span></div></a>
-        <a class="card" data-group="primary" data-game="ghep-chu-vui" data-best-key="word-best-v1" data-best-label="K? l?c" href="./ghep-chu-vui/"><div class="glow"></div><span class="age-badge primary">5?8 tu?i</span><div class="icon" aria-hidden="true">??</div><h2 class="name">Gh?p Ch? Vui</h2><p class="desc">Nh?n h?nh g?i ? v? gh?p ch? c?i th?nh t? ti?ng Vi?t c? d?u chu?n.</p><div class="progress" data-progress><span class="dot" aria-hidden="true"></span><span class="progress-text">Ch?a ch?i</span></div><div class="meta"><span class="tag primary">Gh?p ch?</span><span class="play">Ch?i</span></div></a>
-        <a class="card" data-group="primary" data-game="gio-nao-roi" data-best-key="clock-best-v1" data-best-label="K? l?c" href="./gio-nao-roi/"><div class="glow"></div><span class="age-badge primary">5?8 tu?i</span><div class="icon" aria-hidden="true">??</div><h2 class="name">Gi? N?o R?i?</h2><p class="desc">Nh?n ??ng h? kim v? ch?n gi? ??ng, luy?n k? n?ng xem gi?.</p><div class="progress" data-progress><span class="dot" aria-hidden="true"></span><span class="progress-text">Ch?a ch?i</span></div><div class="meta"><span class="tag primary">Xem gi?</span><span class="play">Ch?i</span></div></a>
+        <a class="card" data-group="primary" data-game="phep-tinh-nhanh" data-best-key="math-best-v1" data-best-label="Kỷ lục" href="./phep-tinh-nhanh/"><div class="glow"></div><span class="age-badge primary">5–8 tuổi</span><div class="icon" aria-hidden="true">🧮</div><h2 class="name">Phép Tính Nhanh</h2><p class="desc">Bé chọn đáp án đúng cho phép cộng, trừ, nhân để ghi điểm và lên cấp.</p><div class="progress" data-progress><span class="dot" aria-hidden="true"></span><span class="progress-text">Ch?a c?</span></div><div class="meta"><span class="tag primary">Toán</span><span class="play">Chơi</span></div></a>
+        <a class="card" data-group="primary" data-game="ghep-chu-vui" data-best-key="word-best-v1" data-best-label="Kỷ lục" href="./ghep-chu-vui/"><div class="glow"></div><span class="age-badge primary">5–8 tuổi</span><div class="icon" aria-hidden="true">🧩</div><h2 class="name">Ghép Chữ Vui</h2><p class="desc">Nhìn hình gợi ý và ghép chữ cái thành từ tiếng Việt có dấu chuẩn.</p><div class="progress" data-progress><span class="dot" aria-hidden="true"></span><span class="progress-text">Ch?a c?</span></div><div class="meta"><span class="tag primary">Ghép chữ</span><span class="play">Chơi</span></div></a>
+        <a class="card" data-group="primary" data-game="gio-nao-roi" data-best-key="clock-best-v1" data-best-label="Kỷ lục" href="./gio-nao-roi/"><div class="glow"></div><span class="age-badge primary">5–8 tuổi</span><div class="icon" aria-hidden="true">🕒</div><h2 class="name">Giờ Nào Rồi?</h2><p class="desc">Nhìn đồng hồ kim và chọn giờ đúng, luyện kỹ năng xem giờ.</p><div class="progress" data-progress><span class="dot" aria-hidden="true"></span><span class="progress-text">Ch?a c?</span></div><div class="meta"><span class="tag primary">Xem giờ</span><span class="play">Chơi</span></div></a>
       </div>
     </section>
 
@@ -246,10 +247,10 @@
       <div class="emptyIcon" aria-hidden="true">??</div>
       <h2>Kh?ng t?m th?y trò chơi ph? h?p</h2>
       <p id="emptyStateText">Th? t? kh?a kh?c ho?c x?a b? l?c ?? xem t?t c? trò chơi.</p>
-      <button class="resetFilterBtn" id="resetFilters" type="button">Hi?n t?t c? tr? ch?i</button>
+      <button class="resetFilterBtn" id="resetFilters" type="button">Hiện tất cả trò chơi</button>
     </div>
 
-    <div class="footer">M?o: th?m trang n?y v?o m?n h?nh ch?nh ?? ch?i nh? app. ? D? li?u ?i?m/c?u h?nh ch? l?u tr?n m?y (localStorage).</div>
+    <div class="footer">Mẹo: thêm trang này vào màn hình chính để chơi như app. · Dữ liệu điểm/cấu hình chỉ lưu trên máy (localStorage).</div>
   </div>
   <script src="./shared/progress.js"></script>
   <script>

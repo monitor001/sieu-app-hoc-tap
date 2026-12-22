@@ -1,7 +1,7 @@
 ﻿import { chooseOption, advanceScene, VERDICT } from './game.mjs';
 import { createAudioController } from './audio.mjs';
 import { createSpeechController } from './speech.mjs';
-import { showSituationArt } from './art.mjs';
+import { artUrlForSituation } from './art.mjs';
 import { drawSafetyScene } from './scene-art.mjs';
 import {
   MODULES,
@@ -592,19 +592,39 @@ function renderGame() {
     artStatus.textContent = 'Đang tải hình…';
   }
 
-  const artLoad = showSituationArt(artImage, canvas, scene.id, artLabel);
+  const candidates = artUrlForSituation(scene.id) || [];
   // Giữ canvas/img ẩn trong lúc chờ tải để tránh canvas rỗng/ảnh hỏng.
   canvas.hidden = true;
   artImage.hidden = true;
-  artLoad.then((hasImage) => {
+  artImage.removeAttribute('src');
+  artImage.alt = '';
+
+  const tryLoad = (index) => new Promise((resolve) => {
+    if (index >= candidates.length) {
+      resolve(false);
+      return;
+    }
+    const probe = new Image();
+    probe.onload = () => {
+      artImage.src = candidates[index];
+      artImage.alt = artLabel;
+      artImage.hidden = false;
+      artImage.classList.remove('is-pending-art');
+      canvas.hidden = true;
+      resolve(true);
+    };
+    probe.onerror = () => {
+      tryLoad(index + 1).then(resolve);
+    };
+    probe.src = candidates[index];
+  });
+
+  tryLoad(0).then((hasImage) => {
     if (artStatus) {
       artStatus.hidden = true;
       artStatus.textContent = '';
     }
-    if (hasImage) {
-      artImage.alt = artLabel;
-      return;
-    }
+    if (hasImage) return;
     // Fallback an toàn: vẽ canvas minh họa (không render <img src=""> hỏng)
     artImage.hidden = true;
     artImage.removeAttribute('src');
@@ -753,6 +773,8 @@ document.querySelector('.brand')?.addEventListener('click', (event) => {
 
 updateSoundLabel();
 setScreen('cover');
+
+
 
 
 
