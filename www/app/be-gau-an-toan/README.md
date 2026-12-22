@@ -18,7 +18,7 @@ Game web giáo dục an toàn cho trẻ (prototype), chơi cùng người lớn.
 - Đây là **prototype thử nghiệm**, **chưa** được chuyên gia / Bộ Y tế / giáo viên phê duyệt.
 - **Không** thay giám sát người lớn hay hướng dẫn an toàn chính thức.
 - **Không** thu thập tên, số điện thoại hay dữ liệu cá nhân của trẻ.
-- Một số chủ đề (điện, hóa chất, người lạ, an toàn cơ thể...) cần phụ huynh/GV đồng hành và giải thích phù hợp độ tuổi.
+- Một số chủ đề (điện, hóa chất, người lạ, an toàn cơ thể...) cần phụ huynh/GV đồng hành và giải thích phù hợp độ tuổi. Khi bé học, nên có người lớn ngồi cùng.
 
 ## Chạy local
 

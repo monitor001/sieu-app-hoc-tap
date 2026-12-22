@@ -749,3 +749,6 @@ document.querySelector('.brand')?.addEventListener('click', (event) => {
 
 updateSoundLabel();
 setScreen('cover');
+
+
+

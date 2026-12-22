@@ -739,4 +739,69 @@ async function cacheAllAudio(button) {
   }
 }
 
-$('#coverFactsLessons').text
+$('#coverFactsLessons').textContent = String(SERIES.totalLessons);
+$('#coverFactsSituations').textContent = String(SERIES.totalSituations);
+$('#coverFactsModules').textContent = String(SERIES.moduleCount);
+
+document.querySelectorAll('[data-track-btn]').forEach((btn) => {
+  btn.addEventListener('click', () => onSelectTrack(btn.getAttribute('data-track-btn')));
+});
+
+$('#startCourseButton').addEventListener('click', openModuleCatalogue);
+$('#offlineCacheButton')?.addEventListener('click', (event) => cacheAllAudio(event.currentTarget));
+$('#resetProgressButton')?.addEventListener('click', onResetProgressClick);
+$('#backToCoverButton').addEventListener('click', returnToCover);
+$('#backToModules').addEventListener('click', returnToModules);
+$('#exitActivityButton').addEventListener('click', returnToLessons);
+$('#confirmChoiceButton').addEventListener('click', onConfirmChoice);
+$('#nextSceneButton').addEventListener('click', () => {
+  if (!game?.awaitingNext) return;
+  stopSpeaking();
+  pendingChoice = null;
+  const finishing = game.sceneIndex + 1 >= game.scenes.length;
+  game = advanceScene(game);
+  queueNextCue = false;
+  if (finishing || game.completed) {
+    completeLessonFlow();
+    return;
+  }
+  if (activeLesson) {
+    progressState = setResume(progressState, getGameResume(game, activeLesson.id) || {
+      lessonId: activeLesson.id,
+      sceneIndex: game.sceneIndex,
+      stars: game.stars,
+      attempts: game.attempts || 0,
+      wrong: game.wrong || 0,
+    });
+    saveProgressState();
+  }
+  renderGame();
+});
+$('#returnHubButton').addEventListener('click', returnToLessons);
+$('#restartButton').addEventListener('click', () => {
+  if (!activeLesson) return;
+  startLesson(activeLesson.id);
+});
+$('#speakSceneButton').addEventListener('click', () => {
+  stopSpeaking();
+  playCueThen('start', () => speakSituation(lastScene, { queue: false }), 140);
+});
+$('#soundToggle').addEventListener('click', () => {
+  audio.toggle();
+  if (audio.isMuted()) stopSpeaking();
+  updateSoundLabel();
+});
+
+document.querySelector('.brand')?.addEventListener('click', (event) => {
+  event.preventDefault();
+  returnToCover();
+});
+
+installProgressMessageHandler(() => getProgressSnapshot(progressState, { totalLessons: SERIES.totalLessons }));
+publishProgressSnapshot(progressState, { totalLessons: SERIES.totalLessons });
+updateSoundLabel();
+renderProgress();
+setScreen('cover');
+registerServiceWorker();
+
+void MODULES;

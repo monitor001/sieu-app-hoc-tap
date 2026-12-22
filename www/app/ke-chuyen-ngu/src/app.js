@@ -7,7 +7,7 @@ const CATEGORY_SET = new Set(['all', 'fav', ...BEDTIME_STORIES.map((s) => s && t
 const ALLOWED_AMBIENT = new Set(['none', 'lullaby', 'rain', 'waves']);
 
 const $ = (sel) => document.querySelector(sel);
-const  = (sel) => Array.from(document.querySelectorAll(sel));
+const $$ = (sel) => Array.from(document.querySelectorAll(sel));
 
 function escapeHTML(value) {
   return String(value ?? '')

@@ -88,31 +88,37 @@ function speakAudio(key, fallbackText, onEnd) {
   const fallback = () => {
     if (token !== voiceToken) return;
     if (!('speechSynthesis' in window)) {
+      setAudioStatus('Âm thanh: thiết bị không hỗ trợ phát âm thanh.', 'error');
       finish();
       return;
     }
     try {
+      setAudioStatus('Âm thanh: đang dùng giọng đọc dự phòng của thiết bị.', 'warn');
       const u = new SpeechSynthesisUtterance(String(fallbackText || ''));
       u.lang = 'vi-VN';
       u.rate = 0.9;
       if (onEnd) {
         u.onend = finish;
-        u.onerror = finish;
+        u.onerror = () => { setAudioStatus('Âm thanh: không phát được giọng đọc dự phòng.', 'error'); finish(); };
         fallbackTimer = setTimeout(finish, 3000);
+      } else {
+        u.onerror = () => setAudioStatus('Âm thanh: không phát được giọng đọc dự phòng.', 'error');
       }
       window.speechSynthesis.speak(u);
     } catch {
+      setAudioStatus('Âm thanh: không phát được trên thiết bị này.', 'error');
       finish();
     }
   };
   const safeKey = safeAudioKey(key);
   if (!safeKey) { fallback(); return; }
   const audioPath = `./assets/audio/${safeKey}.mp3?v=2`;
+  setAudioStatus('Âm thanh: đang phát...', '');
   const el = new Audio(audioPath);
   voiceEl = el;
-  el.onended = () => { if (voiceEl === el) voiceEl = null; finish(); };
-  el.onerror = () => { if (voiceEl === el) voiceEl = null; fallback(); };
-  el.play().catch(() => { if (voiceEl === el) voiceEl = null; fallback(); });
+  el.onended = () => { if (voiceEl === el) voiceEl = null; setAudioStatus('Âm thanh: sẵn sàng.', ''); finish(); };
+  el.onerror = () => { if (voiceEl === el) voiceEl = null; setAudioStatus('Âm thanh: không tải được file âm thanh, đang thử giọng đọc dự phòng.', 'warn'); fallback(); };
+  el.play().catch(() => { if (voiceEl === el) voiceEl = null; setAudioStatus('Âm thanh: bị chặn hoặc lỗi phát, đang thử giọng đọc dự phòng.', 'warn'); fallback(); });
 }
 
 function clampInt(n, min, max, fallback) {
@@ -344,9 +350,9 @@ function renderBoard() {
   $('#spotHint').textContent = `Chữ ${item.upper} phát âm chuẩn là "${item.name}" — Ví dụ: ${item.word}.`;
 
   $('#alphabetGrid').innerHTML = VI_ALPHABET.map((l, i) => `
-    <button class="alpha-btn ${i === state.idx ? 'active' : ''} ${state.doneKeys.includes(l.key) ? 'done' : ''}" data-i="${i}" type="button">
-      <span class="alpha-big">${l.upper}</span>
-      <span class="alpha-sm">${l.lower} ${l.emoji}</span>
+    <button class="alpha-btn ${i === state.idx ? 'active' : ''} ${state.doneKeys.includes(l.key) ? 'done' : ''}" data-i="${i}" type="button" aria-label="Chữ ${l.upper}. ${l.word}" aria-pressed="${i === state.idx}" aria-current="${i === state.idx ? 'true' : 'false'}">
+      <span class="alpha-big" aria-hidden="true">${l.upper}</span>
+      <span class="alpha-sm" aria-hidden="true">${l.lower} ${l.emoji}</span>
     </button>
   `).join('');
 
@@ -437,7 +443,11 @@ function setupCanvas() {
   $$('.c-dot', $('#colorDots')).forEach((b) => {
     b.addEventListener('click', () => {
       state.penColor = b.dataset.c;
-      $$('.c-dot', $('#colorDots')).forEach((x) => x.classList.toggle('active', x === b));
+      $$('.c-dot', $('#colorDots')).forEach((x) => {
+        const on = x === b;
+        x.classList.toggle('active', on);
+        x.setAttribute('aria-checked', String(on));
+      });
     });
   });
 }
@@ -450,7 +460,7 @@ function renderTones() {
 
   // Cấp độ 1
   $('#wordFamilies').innerHTML = TONE_FAMILIES.map((f) =>
-    `<button class="fam-btn ${f.id === state.familyId ? 'active' : ''}" data-fam="${f.id}" type="button">${f.label}</button>`
+    `<button class="fam-btn ${f.id === state.familyId ? 'active' : ''}" data-fam="${f.id}" type="button" aria-pressed="${f.id === state.familyId}">${f.label}</button>`
   ).join('');
   $$('.fam-btn', $('#wordFamilies')).forEach((btn) => {
     btn.addEventListener('click', () => {
@@ -542,7 +552,7 @@ function renderQuiz() {
       <div class="quiz-options">
         ${options.map((o) => `<button class="quiz-opt" data-k="${o.key}" type="button">${o.word}</button>`).join('')}
       </div>
-      <div class="quiz-feedback" id="quizFb"></div>
+      <div class="quiz-feedback" id="quizFb" role="status" aria-live="polite" aria-atomic="true"></div>
     `;
 
     const playQ = () => {
@@ -615,7 +625,7 @@ function renderQuiz() {
         <button class="btn-amber" id="btnHintBuild" type="button">🔊 Nghe gợi ý</button>
         <button class="btn-sky" id="btnCheckBuild" type="button">✅ Kiểm tra tiếng bé ghép</button>
       </div>
-      <div class="quiz-feedback" id="quizFb"></div>
+      <div class="quiz-feedback" id="quizFb" role="status" aria-live="polite" aria-atomic="true"></div>
     `;
 
     $$('[data-b-onset]', body).forEach((b) => b.addEventListener('click', () => {
@@ -671,7 +681,7 @@ function renderQuiz() {
     <div class="quiz-options" style="grid-template-columns:repeat(3,1fr);">
       ${item.choices.map((c) => `<button class="quiz-opt" data-c="${c}" type="button">${c}</button>`).join('')}
     </div>
-    <div class="quiz-feedback" id="quizFb"></div>
+    <div class="quiz-feedback" id="quizFb" role="status" aria-live="polite" aria-atomic="true"></div>
   `;
   $('#btnHintFill').addEventListener('click', () => {
     if (state.quizLocked) return;
@@ -712,48 +722,89 @@ function switchTab(tab, options = {}) {
     const on = b.dataset.tab === nextTab;
     b.classList.toggle('active', on);
     b.setAttribute('aria-selected', String(on));
+    b.setAttribute('tabindex', on ? '0' : '-1');
   });
-  $('#panelBoard').hidden = nextTab !== 'board';
-  $('#panelTrace').hidden = nextTab !== 'trace';
-  $('#panelTones').hidden = nextTab !== 'tones';
-  $('#panelQuiz').hidden = nextTab !== 'quiz';
+  const panels = {
+    board: $('#panelBoard'),
+    trace: $('#panelTrace'),
+    tones: $('#panelTones'),
+    quiz: $('#panelQuiz'),
+  };
+  Object.entries(panels).forEach(([name, panel]) => {
+    const on = name === nextTab;
+    panel.hidden = !on;
+    panel.setAttribute('aria-hidden', String(!on));
+  });
   if (nextTab === 'trace') drawGuideLetter();
   if (nextTab === 'quiz') renderQuiz();
   if (emit) saveProgress({ touchPlayed: true, emit: true });
 }
 
-function bindEvents() {
-  $$('.tab-btn').forEach((b) => b.addEventListener('click', () => switchTab(b.dataset.tab)));
+function bindTabKeyboard(tabs, activate) {
+  tabs.forEach((tab, i) => {
+    tab.addEventListener('keydown', (e) => {
+      if (!['ArrowLeft', 'ArrowRight', 'Home', 'End', 'Enter', ' '].includes(e.key)) return;
+      if (e.key === 'Enter' || e.key === ' ') return; // native button activation
+      e.preventDefault();
+      let next = i;
+      if (e.key === 'ArrowRight') next = (i + 1) % tabs.length;
+      if (e.key === 'ArrowLeft') next = (i - 1 + tabs.length) % tabs.length;
+      if (e.key === 'Home') next = 0;
+      if (e.key === 'End') next = tabs.length - 1;
+      tabs[next].focus();
+      activate(tabs[next]);
+    });
+  });
+}
 
-  $$('[data-plevel]').forEach((b) => {
+function bindEvents() {
+  const mainTabs = $$('.tab-btn');
+  mainTabs.forEach((b) => b.addEventListener('click', () => switchTab(b.dataset.tab)));
+  bindTabKeyboard(mainTabs, (t) => t.click());
+
+  const plevelTabs = $$('[data-plevel]');
+  plevelTabs.forEach((b) => {
     b.addEventListener('click', () => {
       stopVoice();
       state.phonicsLevel = VALID_PHONICS_LEVELS.has(b.dataset.plevel) ? b.dataset.plevel : '1';
-      $$('[data-plevel]').forEach((x) => x.classList.toggle('active', x === b));
+      plevelTabs.forEach((x) => {
+        const on = x === b;
+        x.classList.toggle('active', on);
+        x.setAttribute('aria-selected', String(on));
+        x.setAttribute('tabindex', on ? '0' : '-1');
+      });
       saveProgress({ touchPlayed: true, emit: true });
       renderTones();
     });
   });
+  bindTabKeyboard(plevelTabs, (t) => t.click());
 
-  $$('[data-qmode]').forEach((b) => {
+  const qmodeTabs = $$('[data-qmode]');
+  qmodeTabs.forEach((b) => {
     b.addEventListener('click', () => {
       stopVoice();
       state.quizLocked = false;
       state.quizMode = VALID_QUIZ_MODES.has(b.dataset.qmode) ? b.dataset.qmode : 'listen';
       state.quizIdx = 0;
       state.buildSel = { onset: '', rhyme: '', tone: 'ngang' };
-      $$('[data-qmode]').forEach((x) => x.classList.toggle('active', x === b));
+      qmodeTabs.forEach((x) => {
+        const on = x === b;
+        x.classList.toggle('active', on);
+        x.setAttribute('aria-selected', String(on));
+        x.setAttribute('tabindex', on ? '0' : '-1');
+      });
       saveProgress({ touchPlayed: true, emit: true });
       renderQuiz();
     });
   });
+  bindTabKeyboard(qmodeTabs, (t) => t.click());
 
   $('#btnSpeakLetter').addEventListener('click', () => {
     const cur = VI_ALPHABET[state.idx];
     markLearned(cur.key);
     saveProgress({ touchPlayed: true, emit: true });
     renderBoard();
-    speakAudio(`let-${cur.key}`, `Ch? ${cur.name}. ${cur.word}.`);
+    speakAudio(`let-${cur.key}`, `Chữ ${cur.name}. ${cur.word}.`);
   });
 
   $('#btnGoTrace').addEventListener('click', () => switchTab('trace'));
@@ -778,22 +829,40 @@ function bindEvents() {
     renderBoard();
     saveProgress({ touchPlayed: true, emit: true });
     speakAudio(`let-${cur.key}`, `Hoan h?! B?n ?? t?p t? xong ch? ${cur.name} r?i!`);
-    showToast(`Gi?i qu?! B?n ?? t?p t? ch? ${cur.upper}!`);
+    showToast(`Giỏi quá! Bé đã tập tô chữ ${cur.upper}!`);
   });
 }
 
 function hydrateUiFromState() {
-  $$('[data-plevel]').forEach((b) => b.classList.toggle('active', b.dataset.plevel === state.phonicsLevel));
-  $$('[data-qmode]').forEach((b) => b.classList.toggle('active', b.dataset.qmode === state.quizMode));
+  $$('[data-plevel]').forEach((b) => {
+    const on = b.dataset.plevel === state.phonicsLevel;
+    b.classList.toggle('active', on);
+    b.setAttribute('aria-selected', String(on));
+    b.setAttribute('tabindex', on ? '0' : '-1');
+  });
+  $$('[data-qmode]').forEach((b) => {
+    const on = b.dataset.qmode === state.quizMode;
+    b.classList.toggle('active', on);
+    b.setAttribute('aria-selected', String(on));
+    b.setAttribute('tabindex', on ? '0' : '-1');
+  });
   $$('.tab-btn').forEach((b) => {
     const on = b.dataset.tab === state.tab;
     b.classList.toggle('active', on);
     b.setAttribute('aria-selected', String(on));
+    b.setAttribute('tabindex', on ? '0' : '-1');
   });
-  $('#panelBoard').hidden = state.tab !== 'board';
-  $('#panelTrace').hidden = state.tab !== 'trace';
-  $('#panelTones').hidden = state.tab !== 'tones';
-  $('#panelQuiz').hidden = state.tab !== 'quiz';
+  const panels = {
+    board: $('#panelBoard'),
+    trace: $('#panelTrace'),
+    tones: $('#panelTones'),
+    quiz: $('#panelQuiz'),
+  };
+  Object.entries(panels).forEach(([name, panel]) => {
+    const on = name === state.tab;
+    panel.hidden = !on;
+    panel.setAttribute('aria-hidden', String(!on));
+  });
 }
 
 function handleParentCommand(event) {
@@ -811,6 +880,7 @@ renderBoard();
 setupCanvas();
 renderTones();
 bindEvents();
+switchTab(state.tab, { emit: false });
 hydrateUiFromState();
 if (state.tab === 'trace') drawGuideLetter();
 if (state.tab === 'quiz') renderQuiz();

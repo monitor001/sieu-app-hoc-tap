@@ -5,7 +5,7 @@
   <meta name="theme-color" content="#24124a" />
   <link rel="manifest" href="./manifest.webmanifest" />
   <link rel="icon" href="./icon.svg" type="image/svg+xml" />
-  <title>Game Box - Vui Nh?n</title><!DOCTYPE html>
+  <title>Game Box - Vui Nh?n</title>
 <html lang="vi">
 <head>
   <meta charset="UTF-8" />
@@ -418,4 +418,123 @@
         let totalVisible = 0;
 
         for (const item of cardIndex) {
-          const matchGroup = activeFilter === 'all'
+          const matchGroup = activeFilter === 'all' || item.group === activeFilter;
+          const matchQuery = !q || item.text.includes(q);
+          const visible = matchGroup && matchQuery;
+          item.el.classList.toggle('hidden', !visible);
+          item.el.setAttribute('aria-hidden', visible ? 'false' : 'true');
+          item.el.tabIndex = visible ? 0 : -1;
+          if (visible) {
+            totalVisible++;
+            if (groupVisible[item.group] !== undefined) groupVisible[item.group]++;
+          }
+        }
+
+        for (const sec of sections) {
+          const g = sec.dataset.group;
+          const count = groupVisible[g] || 0;
+          sec.classList.toggle('hidden', count === 0);
+          sec.setAttribute('aria-hidden', count === 0 ? 'true' : 'false');
+          const badge = sec.querySelector('[data-sec-count]');
+          if (badge) badge.textContent = count + ' trò chơi';
+        }
+
+        const filterNameMap = { all: 't?t c? nh?m', fun: 'nh?m Vui nhộn', kids: 'nh?m B? 3–5 tuổi', primary: 'nh?m Ti?u h?c 5–8 tuổi' };
+        const filterName = filterNameMap[activeFilter] || 'nh?m ?? ch?n';
+        countInfo.textContent = '?ang hi?n ' + totalVisible + ' / ' + total + ' trò chơi (' + filterName + ')';
+
+        const noResult = totalVisible === 0;
+        emptyState.classList.toggle('show', noResult);
+        if (noResult) {
+          const safeQ = rawQ.trim();
+          if (safeQ && activeFilter !== 'all') {
+            emptyStateText.textContent = 'Kh?ng c? tr? n?o kh?p "' + safeQ + '" trong ' + filterName + '. Th? t? kh?a kh?c ho?c hi?n t?t c? trò chơi.';
+          } else if (safeQ) {
+            emptyStateText.textContent = 'Kh?ng c? tr? n?o kh?p "' + safeQ + '". Th? t? kh?a kh?c, v? d?: sao, m?u s?c, to?n, ??ng h?.';
+          } else {
+            emptyStateText.textContent = 'Nh?m n?y ch?a c? tr? ph? h?p. H?y ch?n "Tất cả" ?? xem to?n b? trò chơi.';
+          }
+        }
+      }
+
+      filterBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeFilter = btn.dataset.filter || 'all';
+          filterBtns.forEach((b) => {
+            const isActive = b === btn;
+            b.classList.toggle('active', isActive);
+            b.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+          });
+          applyFilters();
+        });
+      });
+
+      searchInput.addEventListener('input', applyFilters);
+      searchInput.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && searchInput.value) {
+          searchInput.value = '';
+          applyFilters();
+        }
+      });
+
+      clearBtn.addEventListener('click', () => {
+        searchInput.value = '';
+        searchInput.focus({ preventScroll: true });
+        applyFilters();
+      });
+
+      resetFiltersBtn.addEventListener('click', () => {
+        searchInput.value = '';
+        activeFilter = 'all';
+        filterBtns.forEach((b) => {
+          const isActive = b.dataset.filter === 'all';
+          b.classList.toggle('active', isActive);
+          b.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+        });
+        applyFilters();
+        searchInput.focus({ preventScroll: true });
+      });
+
+      for (const item of cardIndex) {
+        item.el.addEventListener('click', () => {
+          markPlayed(item.game);
+          renderProgress(item);
+          var scp = getScp();
+          if (scp && item.game) { try { scp.markPlayed(item.game); } catch (_) {} }
+          renderStarCatchProgress();
+        });
+        item.el.addEventListener('keydown', (e) => {
+          if (e.key === ' ' || e.key === 'Spacebar') {
+            e.preventDefault();
+            item.el.click();
+          }
+        });
+      }
+
+      window.addEventListener('focus', () => { refreshProgress(); renderStarCatchProgress(); });
+      document.addEventListener('visibilitychange', () => { if (!document.hidden) { refreshProgress(); renderStarCatchProgress(); } });
+      window.addEventListener('storage', (e) => {
+        if (!e || !e.key || e.key === 'star-catch-progress-v1' || e.key === 'star-catch-last-played-v1') {
+          refreshProgress(); renderStarCatchProgress();
+        }
+      });
+      window.addEventListener('sieu-app-progress', renderStarCatchProgress);
+
+      updateFilterLabels();
+      refreshProgress();
+      renderStarCatchProgress();
+      applyFilters();
+    })();
+  </script>
+  <script>
+    (() => {
+      if (!('serviceWorker' in navigator)) return;
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js', { scope: './' }).catch((err) => {
+          console.warn('SW register failed:', err);
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
