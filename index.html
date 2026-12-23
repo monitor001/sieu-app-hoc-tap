@@ -11,7 +11,7 @@
   <meta name="apple-mobile-web-app-title" content="Siêu App Bé Học" />
   <link rel="icon" href="./icon.svg" type="image/svg+xml" />
   <link rel="manifest" href="./manifest.webmanifest" />
-  <link rel="stylesheet" href="./styles.css?v=14" />
+  <link rel="stylesheet" href="./styles.css?v=15" />
   <title>Siêu App Học Tập &amp; Quản Lý Cho Bé</title>
 </head>
 <body>
@@ -240,6 +240,19 @@
     <iframe id="wsFrame" class="workspace-frame" title="Ứng dụng học tập" allow="autoplay; microphone"></iframe>
   </div>
 
+  <!-- ==================== KHÓA PHỤ HUYNH (PARENTAL GATE) ==================== -->
+  <div id="parentGateOverlay" class="break-overlay" hidden role="dialog" aria-modal="true" aria-labelledby="parentGateTitle">
+    <div class="break-card gate-card">
+      <div class="break-icon" aria-hidden="true">🔐👨‍👩‍👧</div>
+      <h2 id="parentGateTitle">Góc dành cho Phụ huynh</h2>
+      <p>Để tránh bé bấm nhầm cài đặt, ba mẹ vui lòng chọn đáp án đúng cho câu hỏi nhỏ sau:</p>
+      <div id="parentGateQuestion" class="gate-question">7 × 4 = ?</div>
+      <div id="parentGateChoices" class="gate-choices"></div>
+      <p id="parentGateError" class="gate-error" role="status" aria-live="polite"></p>
+      <button id="parentGateCancelBtn" class="btn btn-soft" type="button">← Quay lại góc bé học</button>
+    </div>
+  </div>
+
   <!-- ==================== MÀN HÌNH NHẮC NGHỈ MẮT ==================== -->
   <div id="breakOverlay" class="break-overlay" hidden role="alertdialog" aria-modal="true" aria-labelledby="breakTitle">
     <div class="break-card">
@@ -253,6 +266,6 @@
     </div>
   </div>
 
-  <script type="module" src="./src/app.js?v=14"></script>
+  <script type="module" src="./src/app.js?v=15"></script>
 </body>
 </html>

@@ -1049,3 +1049,56 @@ body.modal-open {
   border-color: #0284c7;
   color: #ffffff;
 }
+
+/* Khóa Phụ Huynh (Parental Gate) */
+.gate-card {
+  max-width: 420px;
+}
+
+.gate-question {
+  font-size: 2rem;
+  font-weight: 900;
+  color: #0369a1;
+  background: #e0f2fe;
+  border: 2px solid #7dd3fc;
+  border-radius: 16px;
+  padding: 12px 18px;
+  margin: 12px 0 14px;
+  letter-spacing: 1px;
+}
+
+.gate-choices {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.gate-choice-btn {
+  padding: 14px 10px;
+  border-radius: 14px;
+  border: 2px solid #cbd5e1;
+  background: #ffffff;
+  font-size: 1.35rem;
+  font-weight: 900;
+  color: #0f172a;
+  cursor: pointer;
+  transition: transform 0.1s ease, border-color 0.12s ease, background 0.12s ease;
+}
+
+.gate-choice-btn:hover {
+  border-color: #0284c7;
+  background: #f0f9ff;
+}
+
+.gate-choice-btn:active {
+  transform: scale(0.95);
+}
+
+.gate-error {
+  min-height: 22px;
+  margin: 4px 0 10px;
+  color: #dc2626;
+  font-weight: 700;
+  font-size: 0.9rem;
+}

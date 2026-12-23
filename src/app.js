@@ -342,17 +342,16 @@ $('#brandHomeBtn').addEventListener('click', () => {
 
 $('#tabKidBtn').addEventListener('click', () => {
   state.tab = 'kid';
+  parentUnlocked = false;
   refreshProgress();
 });
 
 $('#tabParentBtn').addEventListener('click', () => {
-  state.tab = 'parent';
-  refreshProgress();
+  requestParentTab();
 });
 
 $('#timerPillBtn').addEventListener('click', () => {
-  state.tab = 'parent';
-  renderTopbar();
+  requestParentTab();
 });
 
 $('#searchInput').addEventListener('input', (e) => {
@@ -503,7 +502,13 @@ window.addEventListener('storage', () => {
 });
 
 window.addEventListener('keydown', (e) => {
-  if (e.key === 'Escape' && state.activeAppId) closeWorkspace();
+  if (e.key === 'Escape') {
+    if (!$('#parentGateOverlay').hidden) {
+      $('#parentGateOverlay').hidden = true;
+      return;
+    }
+    if (state.activeAppId) closeWorkspace();
+  }
 });
 
 // Hỗ trợ nút Back vật lý trên Android APK (Capacitor)
@@ -557,6 +562,73 @@ $('#testAudioRateBtn')?.addEventListener('click', () => {
       window.speechSynthesis.speak(u);
     } catch { /* ignore */ }
   }
+});
+
+let parentUnlocked = false;
+let parentGateAnswer = 0;
+
+function buildParentGateQuestion() {
+  const useMul = Math.random() < 0.65;
+  let text = '';
+  let ans = 0;
+  if (useMul) {
+    const a = 4 + Math.floor(Math.random() * 6); // 4..9
+    const b = 3 + Math.floor(Math.random() * 6); // 3..8
+    ans = a * b;
+    text = `${a} × ${b} = ?`;
+  } else {
+    const a = 12 + Math.floor(Math.random() * 18); // 12..29
+    const b = 11 + Math.floor(Math.random() * 17); // 11..27
+    ans = a + b;
+    text = `${a} + ${b} = ?`;
+  }
+  parentGateAnswer = ans;
+
+  const opts = new Set([ans]);
+  const offsets = [-6, -4, -3, -2, -1, 1, 2, 3, 4, 5, 6, 10];
+  while (opts.size < 4) {
+    const pick = ans + offsets[Math.floor(Math.random() * offsets.length)];
+    if (pick > 0 && pick !== ans) opts.add(pick);
+  }
+  const shuffled = [...opts].sort(() => Math.random() - 0.5);
+
+  $('#parentGateQuestion').textContent = text;
+  $('#parentGateError').textContent = '';
+  const wrap = $('#parentGateChoices');
+  wrap.innerHTML = shuffled
+    .map((n) => `<button class="gate-choice-btn" data-gate-ans="${n}" type="button">${n}</button>`)
+    .join('');
+}
+
+function requestParentTab() {
+  if (state.tab === 'parent' || parentUnlocked) {
+    state.tab = 'parent';
+    refreshProgress();
+    return;
+  }
+  buildParentGateQuestion();
+  $('#parentGateOverlay').hidden = false;
+}
+
+$('#parentGateChoices')?.addEventListener('click', (e) => {
+  const btn = e.target.closest('[data-gate-ans]');
+  if (!btn) return;
+  const val = Number(btn.dataset.gateAns);
+  if (val === parentGateAnswer) {
+    parentUnlocked = true;
+    $('#parentGateOverlay').hidden = true;
+    state.tab = 'parent';
+    refreshProgress();
+  } else {
+    $('#parentGateError').textContent = 'Chưa đúng rồi, hãy nhờ ba mẹ mở giúp nhé!';
+    window.setTimeout(() => {
+      if (!$('#parentGateOverlay').hidden) buildParentGateQuestion();
+    }, 850);
+  }
+});
+
+$('#parentGateCancelBtn')?.addEventListener('click', () => {
+  $('#parentGateOverlay').hidden = true;
 });
 
 renderAudioRateUI();
