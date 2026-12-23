@@ -551,17 +551,29 @@ function renderAudioRateUI() {
   });
 }
 
+let testRateAudio = null;
 $('#testAudioRateBtn')?.addEventListener('click', () => {
   const rate = Number(state.settings.audioRate) || 1.0;
-  if ('speechSynthesis' in window) {
-    try {
-      window.speechSynthesis.cancel();
-      const u = new SpeechSynthesisUtterance('Xin chào bé yêu! Đây là tốc độ đọc âm thanh chung cho cả mười một ứng dụng.');
-      u.lang = 'vi-VN';
-      u.rate = rate;
-      window.speechSynthesis.speak(u);
-    } catch { /* ignore */ }
-  }
+  try {
+    if (testRateAudio) {
+      testRateAudio.pause();
+      testRateAudio.currentTime = 0;
+    }
+    const audio = new Audio('./assets/audio/sample-rate-test.mp3?v=16');
+    if ('preservesPitch' in audio) audio.preservesPitch = true;
+    audio.defaultPlaybackRate = rate;
+    audio.playbackRate = rate;
+    testRateAudio = audio;
+    audio.play().catch(() => {
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance('Xin chào bé yêu! Đây là giọng đọc tiếng Việt dùng chung cho cả mười một ứng dụng học tập của bé.');
+        u.lang = 'vi-VN';
+        u.rate = rate;
+        window.speechSynthesis.speak(u);
+      }
+    });
+  } catch { /* ignore */ }
 });
 
 let parentUnlocked = false;

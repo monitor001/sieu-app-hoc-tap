@@ -35,6 +35,9 @@ for (const file of ['index.html', 'styles.css', 'icon.svg', 'manifest.webmanifes
   fs.copyFileSync(path.join(root, file), path.join(www, file));
 }
 copyDir(path.join(root, 'src'), path.join(www, 'src'));
+if (fs.existsSync(path.join(root, 'assets'))) {
+  copyDir(path.join(root, 'assets'), path.join(www, 'assets'));
+}
 
 // 2. Copy 11 ứng dụng con vào www/app/<slug>/
 const targets = [
