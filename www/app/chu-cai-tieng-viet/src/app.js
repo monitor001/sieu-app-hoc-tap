@@ -112,7 +112,7 @@ function speakAudio(key, fallbackText, onEnd) {
   };
   const safeKey = safeAudioKey(key);
   if (!safeKey) { fallback(); return; }
-  const audioPath = `./assets/audio/${safeKey}.mp3?v=2`;
+  const audioPath = `./assets/audio/${safeKey}.mp3?v=3`;
   setAudioStatus('Âm thanh: đang phát...', '');
   const el = new Audio(audioPath);
   voiceEl = el;
