@@ -14,7 +14,7 @@ Một ứng dụng duy nhất gom cả **11 ứng dụng giáo dục** trong h�
 7. **Kể Chuyện Theo Tranh** (`3–8 tuổi`) — 20 bộ tranh tương tác thuộc 6 thể loại mầm non (80 ảnh minh họa AI), giọng đọc VieNeu-TTS offline, gợi ý tương tác theo từng tranh, ẩn chữ để bé tự kể, xếp 4 tranh và thu âm giọng bé.
 8. **Âm Nhạc & Thể Dục** (`2–6 tuổi`) — Đàn cầu vồng 8 nốt, 4 nhạc cụ gõ nhịp, 30 đồng dao Việt Nam VieNeu-TTS, 9 bài tập thể dục có thẻ minh họa Bé Gấu bằng ảnh AI và 9 hoạt động Bé Tự Lập mỗi ngày.
 9. **29 Chữ Cái Tiếng Việt** (`4–6 tuổi`) — 29 chữ cái chuẩn có dấu (Ă, Â, Đ, Ê, Ô, Ơ, Ư) phát âm VieNeu-TTS, tập tô nét chấm và ghép vần 5 thanh điệu.
-10. **Bé Khám Phá 3 Tuổi** (`2–4 tuổi`) — 25 chủ đề tráo thẻ tiếng Việt (663 thẻ SVG nguyên bản), 5 trò chơi nhận biết không cần biết chữ và 88 âm thanh quanh bé với giọng đọc VieNeu-TTS offline.
+10. **Bé Khám Phá 3 Tuổi** (`2–4 tuổi`) — 25 chủ đề tráo thẻ tiếng Việt (663 thẻ, gồm 634 ảnh minh họa chân thực và 29 hình SVG gốc), 5 trò chơi nhận biết không cần biết chữ và 88 âm thanh quanh bé với giọng đọc VieNeu-TTS offline.
 
 ## Tính năng quản lý
 
