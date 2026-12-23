@@ -89,9 +89,9 @@ function renderTopbar() {
 
   const badge = $('#envBadge');
   if (isNativeCapacitor()) {
-    badge.textContent = 'ANDROID APK OFFLINE · 10 ỨNG DỤNG TRONG 1';
+    badge.textContent = 'ANDROID APK OFFLINE · 11 ỨNG DỤNG TRONG 1';
   } else if (isLocalHub()) {
-    badge.textContent = 'CHẾ ĐỘ MÁY CỤC BỘ · ĐỒNG BỘ 10 ỨNG DỤNG';
+    badge.textContent = 'CHẾ ĐỘ MÁY CỤC BỘ · ĐỒNG BỘ 11 ỨNG DỤNG';
   } else {
     badge.textContent = 'HỆ SINH THÁI HỌC TẬP OFFLINE & AN TOÀN';
   }
@@ -398,6 +398,22 @@ document.addEventListener('click', (e) => {
   const presetBtn = e.target.closest('[data-minutes]');
   if (presetBtn) {
     startTimer(Number(presetBtn.dataset.minutes));
+    return;
+  }
+  const rateBtn = e.target.closest('[data-audio-rate]');
+  if (rateBtn) {
+    const rate = Number(rateBtn.dataset.audioRate) || 1.0;
+    state.settings.audioRate = rate;
+    saveHubSettings(state.settings);
+    renderAudioRateUI();
+    try {
+      $('#wsFrame')?.contentWindow?.postMessage({ type: 'sieu-app-audio-rate', rate }, '*');
+    } catch { /* ignore */ }
+    const msg = $('#audioRateSavedMsg');
+    if (msg) {
+      msg.textContent = `Đã áp dụng tốc độ ${rate}x cho cả 11 ứng dụng!`;
+      window.setTimeout(() => { msg.textContent = ''; }, 2500);
+    }
   }
 });
 
@@ -510,4 +526,38 @@ try {
   });
 } catch { /* ignore on web */ }
 
+const AUDIO_RATE_LABELS = {
+  0.75: '0.75x (Chậm)',
+  0.85: '0.85x (Hơi chậm)',
+  1: '1.0x (Chuẩn)',
+  1.15: '1.15x (Hơi nhanh)',
+  1.3: '1.3x (Nhanh)',
+};
+
+function renderAudioRateUI() {
+  const rate = Number(state.settings.audioRate) || 1.0;
+  const label = AUDIO_RATE_LABELS[rate] || `${rate}x`;
+  const lblEl = $('#audioRateLabel');
+  if (lblEl) lblEl.textContent = `Đang chọn: ${label}`;
+  document.querySelectorAll('[data-audio-rate]').forEach((btn) => {
+    const active = Math.abs(Number(btn.dataset.audioRate) - rate) < 0.01;
+    btn.classList.toggle('active', active);
+    btn.setAttribute('aria-pressed', String(active));
+  });
+}
+
+$('#testAudioRateBtn')?.addEventListener('click', () => {
+  const rate = Number(state.settings.audioRate) || 1.0;
+  if ('speechSynthesis' in window) {
+    try {
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance('Xin chào bé yêu! Đây là tốc độ đọc âm thanh chung cho cả mười một ứng dụng.');
+      u.lang = 'vi-VN';
+      u.rate = rate;
+      window.speechSynthesis.speak(u);
+    } catch { /* ignore */ }
+  }
+});
+
+renderAudioRateUI();
 renderAll();

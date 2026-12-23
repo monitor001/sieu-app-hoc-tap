@@ -1043,3 +1043,9 @@ body.modal-open {
     justify-content: center;
   }
 }
+
+.chip-btn.active {
+  background: #0284c7;
+  border-color: #0284c7;
+  color: #ffffff;
+}

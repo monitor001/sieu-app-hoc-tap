@@ -2,6 +2,7 @@
 // + lưu cấu hình Siêu App (hồ sơ bé, app đang ẩn, lịch sử mở gần đây).
 
 export const HUB_SETTINGS_KEY = 'sieu-app-hoc-tap-settings-v1';
+export const AUDIO_RATE_KEY = 'sieu-app-audio-rate';
 
 export const APP_STORAGE_KEYS = {
   beGau: 'be-gau-loi-hay-progress-v1',
@@ -31,6 +32,7 @@ const ART_KIDS_IDS = [
 const DEFAULT_SETTINGS = {
   childName: '',
   childAgeGroup: 'all',
+  audioRate: 1.0,
   hiddenAppIds: [],
   recentApps: [], // [{ id, at }]
 };
@@ -47,10 +49,19 @@ function safeReadJson(key) {
 
 export function loadHubSettings() {
   const parsed = safeReadJson(HUB_SETTINGS_KEY);
-  if (!parsed || typeof parsed !== 'object') return { ...DEFAULT_SETTINGS };
+  const storedRate = Number(window.localStorage.getItem(AUDIO_RATE_KEY));
+  if (!parsed || typeof parsed !== 'object') {
+    const rate = storedRate >= 0.5 && storedRate <= 1.8 ? storedRate : 1.0;
+    return { ...DEFAULT_SETTINGS, audioRate: rate };
+  }
+  const parsedRate = Number(parsed.audioRate);
+  const audioRate = parsedRate >= 0.5 && parsedRate <= 1.8
+    ? parsedRate
+    : (storedRate >= 0.5 && storedRate <= 1.8 ? storedRate : 1.0);
   return {
     childName: typeof parsed.childName === 'string' ? parsed.childName.slice(0, 40) : '',
     childAgeGroup: typeof parsed.childAgeGroup === 'string' ? parsed.childAgeGroup : 'all',
+    audioRate,
     hiddenAppIds: Array.isArray(parsed.hiddenAppIds) ? parsed.hiddenAppIds.filter((x) => typeof x === 'string') : [],
     recentApps: Array.isArray(parsed.recentApps) ? parsed.recentApps.slice(0, 12) : [],
   };
@@ -59,6 +70,10 @@ export function loadHubSettings() {
 export function saveHubSettings(settings) {
   try {
     window.localStorage.setItem(HUB_SETTINGS_KEY, JSON.stringify(settings));
+    const rate = Number(settings?.audioRate);
+    if (rate >= 0.5 && rate <= 1.8) {
+      window.localStorage.setItem(AUDIO_RATE_KEY, String(rate));
+    }
   } catch { /* ignore quota / private mode */ }
 }
 
