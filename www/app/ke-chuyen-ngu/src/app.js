@@ -764,6 +764,7 @@ function bindEvents() {
     saveProgress();
     updateStatsUI();
     renderReader();
+    touchLastPlayed({ reason: 'toggle-favorite' });
   });
 
   $('#btnSpeakToggle').addEventListener('click', () => {
