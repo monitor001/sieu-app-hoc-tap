@@ -215,7 +215,8 @@ export function readAllAppsProgress() {
     + byId['ke-chuyen-theo-tranh'].done
     + byId['am-nhac-van-dong'].done
     + byId['chu-cai-tieng-viet'].done;
-  const structuredTotal = 15 + 25 + 100 + 12 + 9 + 85 + 20 + 20 + 29; // 315 mục cấu trúcreturn {
+  const structuredTotal = 15 + 25 + 100 + 12 + 9 + 85 + 20 + 20 + 29; // 315 mục cấu trúc
+  return {
     byId,
     summary: {
       structuredDone,
