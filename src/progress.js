@@ -33,6 +33,7 @@ const DEFAULT_SETTINGS = {
   childName: '',
   childAgeGroup: 'all',
   audioRate: 1.0,
+  kidLock: false,
   hiddenAppIds: [],
   recentApps: [], // [{ id, at }]
 };
@@ -62,6 +63,7 @@ export function loadHubSettings() {
     childName: typeof parsed.childName === 'string' ? parsed.childName.slice(0, 40) : '',
     childAgeGroup: typeof parsed.childAgeGroup === 'string' ? parsed.childAgeGroup : 'all',
     audioRate,
+    kidLock: Boolean(parsed.kidLock),
     hiddenAppIds: Array.isArray(parsed.hiddenAppIds) ? parsed.hiddenAppIds.filter((x) => typeof x === 'string') : [],
     recentApps: Array.isArray(parsed.recentApps) ? parsed.recentApps.slice(0, 12) : [],
   };

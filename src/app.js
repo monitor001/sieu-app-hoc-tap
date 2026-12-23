@@ -290,6 +290,36 @@ function stopTimer() {
   renderTimerUI();
 }
 
+function applyWorkspaceLockUI() {
+  const locked = Boolean(state.settings.kidLock);
+  const overlay = $('#workspaceOverlay');
+  overlay.classList.toggle('kid-locked', locked);
+  $('#wsSwitcher').hidden = locked;
+  $('#wsOpenExternal').hidden = locked || isNativeCapacitor();
+  $('#wsBackBtn').textContent = locked ? '🔒 Thoát (Phụ huynh)' : '← Trang chủ';
+  const lockBtn = $('#wsLockBtn');
+  if (lockBtn) {
+    lockBtn.hidden = locked;
+  }
+}
+
+function tryEnterFullscreen() {
+  try {
+    const el = document.documentElement;
+    if (!document.fullscreenElement && el.requestFullscreen) {
+      el.requestFullscreen().catch(() => {});
+    }
+  } catch { /* ignore */ }
+}
+
+function tryExitFullscreen() {
+  try {
+    if (document.fullscreenElement && document.exitFullscreen) {
+      document.exitFullscreen().catch(() => {});
+    }
+  } catch { /* ignore */ }
+}
+
 function openWorkspace(appId) {
   const app = APPS.find((a) => a.id === appId);
   if (!app) return;
@@ -301,7 +331,6 @@ function openWorkspace(appId) {
   $('#wsAppTitle').textContent = `${app.icon} ${app.name}`;
   $('#wsFrame').src = url;
   $('#wsOpenExternal').href = url;
-  $('#wsOpenExternal').hidden = isNativeCapacitor();
 
   const hidden = new Set(state.settings.hiddenAppIds);
   $('#wsSwitcher').innerHTML = APPS.filter((a) => !hidden.has(a.id))
@@ -313,8 +342,10 @@ function openWorkspace(appId) {
     )
     .join('');
 
+  applyWorkspaceLockUI();
   $('#workspaceOverlay').hidden = false;
   document.body.classList.add('modal-open');
+  if (state.settings.kidLock) tryEnterFullscreen();
 }
 
 function closeWorkspace() {
@@ -322,7 +353,16 @@ function closeWorkspace() {
   $('#wsFrame').src = 'about:blank';
   state.activeAppId = null;
   document.body.classList.remove('modal-open');
+  tryExitFullscreen();
   refreshProgress();
+}
+
+function requestCloseWorkspace() {
+  if (state.settings.kidLock) {
+    openParentGate(() => closeWorkspace());
+    return;
+  }
+  closeWorkspace();
 }
 
 function renderAll() {
@@ -391,6 +431,7 @@ document.addEventListener('click', (e) => {
   }
   const switchBtn = e.target.closest('[data-switch]');
   if (switchBtn) {
+    if (state.settings.kidLock) return;
     openWorkspace(switchBtn.dataset.switch);
     return;
   }
@@ -416,7 +457,14 @@ document.addEventListener('click', (e) => {
   }
 });
 
-$('#wsBackBtn').addEventListener('click', closeWorkspace);
+$('#wsBackBtn').addEventListener('click', requestCloseWorkspace);
+$('#wsLockBtn')?.addEventListener('click', () => {
+  state.settings.kidLock = true;
+  saveHubSettings(state.settings);
+  renderKidLockUI();
+  applyWorkspaceLockUI();
+  tryEnterFullscreen();
+});
 $('#wsReloadBtn').addEventListener('click', () => {
   const frame = $('#wsFrame');
   if (frame.src && frame.src !== 'about:blank') {
@@ -507,7 +555,7 @@ window.addEventListener('keydown', (e) => {
       $('#parentGateOverlay').hidden = true;
       return;
     }
-    if (state.activeAppId) closeWorkspace();
+    if (state.activeAppId) requestCloseWorkspace();
   }
 });
 
@@ -519,7 +567,7 @@ try {
       return;
     }
     if (state.activeAppId) {
-      closeWorkspace();
+      requestCloseWorkspace();
       return;
     }
     if (state.tab === 'parent') {
@@ -578,6 +626,32 @@ $('#testAudioRateBtn')?.addEventListener('click', () => {
 
 let parentUnlocked = false;
 let parentGateAnswer = 0;
+let parentGateOnSuccess = null;
+
+function openParentGate(onSuccess) {
+  parentGateOnSuccess = onSuccess;
+  buildParentGateQuestion();
+  $('#parentGateOverlay').hidden = false;
+}
+
+function renderKidLockUI() {
+  const locked = Boolean(state.settings.kidLock);
+  const cb = $('#kidLockToggle');
+  const txt = $('#kidLockStatusText');
+  if (cb) cb.checked = locked;
+  if (txt) {
+    txt.textContent = locked
+      ? '🔒 Đang BẬT — Bé không thể tự thoát app hay chuyển sang app khác'
+      : '🔓 Đang TẮT — Bé có thể tự chuyển giữa các ứng dụng';
+  }
+}
+
+$('#kidLockToggle')?.addEventListener('change', (e) => {
+  state.settings.kidLock = Boolean(e.target.checked);
+  saveHubSettings(state.settings);
+  renderKidLockUI();
+  if (state.activeAppId) applyWorkspaceLockUI();
+});
 
 function buildParentGateQuestion() {
   const useMul = Math.random() < 0.65;
@@ -618,8 +692,11 @@ function requestParentTab() {
     refreshProgress();
     return;
   }
-  buildParentGateQuestion();
-  $('#parentGateOverlay').hidden = false;
+  openParentGate(() => {
+    parentUnlocked = true;
+    state.tab = 'parent';
+    refreshProgress();
+  });
 }
 
 $('#parentGateChoices')?.addEventListener('click', (e) => {
@@ -627,10 +704,10 @@ $('#parentGateChoices')?.addEventListener('click', (e) => {
   if (!btn) return;
   const val = Number(btn.dataset.gateAns);
   if (val === parentGateAnswer) {
-    parentUnlocked = true;
     $('#parentGateOverlay').hidden = true;
-    state.tab = 'parent';
-    refreshProgress();
+    const cb = parentGateOnSuccess;
+    parentGateOnSuccess = null;
+    if (cb) cb();
   } else {
     $('#parentGateError').textContent = 'Chưa đúng rồi, hãy nhờ ba mẹ mở giúp nhé!';
     window.setTimeout(() => {
@@ -641,7 +718,9 @@ $('#parentGateChoices')?.addEventListener('click', (e) => {
 
 $('#parentGateCancelBtn')?.addEventListener('click', () => {
   $('#parentGateOverlay').hidden = true;
+  parentGateOnSuccess = null;
 });
 
 renderAudioRateUI();
+renderKidLockUI();
 renderAll();

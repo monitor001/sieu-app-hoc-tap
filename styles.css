@@ -1102,3 +1102,35 @@ body.modal-open {
   font-weight: 700;
   font-size: 0.9rem;
 }
+
+/* Chế độ Khóa Bé Tập Trung */
+.lock-toggle-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: #f8fafc;
+  border: 2px solid #e2e8f0;
+  font-weight: 700;
+  color: #0f172a;
+  cursor: pointer;
+}
+
+.lock-toggle-row input[type="checkbox"] {
+  width: 22px;
+  height: 22px;
+  accent-color: #dc2626;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.workspace-overlay.kid-locked .workspace-bar {
+  background: #1e293b;
+}
+
+.workspace-overlay.kid-locked .ws-back {
+  background: #dc2626;
+  color: #ffffff;
+  border-color: #ef4444;
+}

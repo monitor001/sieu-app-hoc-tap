@@ -11,7 +11,7 @@
   <meta name="apple-mobile-web-app-title" content="Siêu App Bé Học" />
   <link rel="icon" href="./icon.svg" type="image/svg+xml" />
   <link rel="manifest" href="./manifest.webmanifest" />
-  <link rel="stylesheet" href="./styles.css?v=15" />
+  <link rel="stylesheet" href="./styles.css?v=17" />
   <title>Siêu App Học Tập &amp; Quản Lý Cho Bé</title>
 </head>
 <body>
@@ -190,6 +190,17 @@
           <p id="audioRateSavedMsg" class="status-msg" role="status" aria-live="polite"></p>
         </article>
 
+        <!-- Chế độ Khóa Bé Tập Trung (Khóa chuyển app) -->
+        <article class="panel-card">
+          <h3>🔒 Khóa ứng dụng (Tránh bé bấm nhầm)</h3>
+          <p class="panel-desc">Khi bật, lúc mở 1 ứng dụng cho bé sẽ <strong>ẩn thanh chuyển app khác, ẩn nút mở tab mới, bật toàn màn hình</strong> và yêu cầu câu hỏi phụ huynh để thoát ra.</p>
+          <label class="lock-toggle-row">
+            <input type="checkbox" id="kidLockToggle" />
+            <span id="kidLockStatusText">Đang tắt — Bé có thể tự chuyển giữa các ứng dụng</span>
+          </label>
+          <p class="muted-note" style="margin:8px 0 0;font-size:0.82rem;">💡 Mẹo khóa cả nút Home máy: Android bật <em>Ghim ứng dụng (App Pinning)</em>; iPad/iPhone bật <em>Truy cập được hướng dẫn (Guided Access)</em>.</p>
+        </article>
+
         <!-- Quản lý bật/tắt ứng dụng -->
         <article class="panel-card">
           <h3>🎛️ Ẩn / Hiện ứng dụng cho bé</h3>
@@ -233,6 +244,7 @@
       <div id="wsSwitcher" class="ws-switcher" aria-label="Chuyển nhanh ứng dụng"></div>
       <div class="ws-right">
         <span id="wsTimerBadge" class="ws-timer" hidden>⏱️ 15:00</span>
+        <button id="wsLockBtn" class="ws-btn" type="button" title="Bật khóa để bé không bấm thoát nhầm">🔓 Khóa bé</button>
         <button id="wsReloadBtn" class="ws-btn" type="button" title="Tải lại ứng dụng">↻</button>
         <a id="wsOpenExternal" class="ws-btn" href="#" target="_blank" rel="noopener" title="Mở ở tab mới">↗</a>
       </div>
@@ -266,6 +278,6 @@
     </div>
   </div>
 
-  <script type="module" src="./src/app.js?v=16"></script>
+  <script type="module" src="./src/app.js?v=17"></script>
 </body>
 </html>
