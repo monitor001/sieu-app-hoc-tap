@@ -1,4 +1,4 @@
-// Đọc và đồng bộ tiến độ thực tế từ localStorage của cả 10 ứng dụng (cùng origin)
+// Đọc và đồng bộ tiến độ thực tế từ localStorage của cả 11 ứng dụng (cùng origin)
 // + lưu cấu hình Siêu App (hồ sơ bé, app đang ẩn, lịch sử mở gần đây).
 
 export const HUB_SETTINGS_KEY = 'sieu-app-hoc-tap-settings-v1';
@@ -13,6 +13,7 @@ export const APP_STORAGE_KEYS = {
   pictureStory: 'ke-chuyen-theo-tranh-v1',
   musicYoga: 'am-nhac-van-dong-v1',
   vietAlphabet: 'chu-cai-tieng-viet-v1',
+  khamPha3t: 'be-kham-pha-3t-v1',
 };
 
 const ART_KIDS_IDS = [
@@ -142,6 +143,12 @@ export function readAllAppsProgress() {
     ? new Set(alphaRaw.learnedKeys).size
     : 0;
 
+  const khamPhaRaw = safeReadJson(APP_STORAGE_KEYS.khamPha3t);
+  const khamPhaDone = Array.isArray(khamPhaRaw?.completedTopics)
+    ? new Set(khamPhaRaw.completedTopics).size
+    : 0;
+  const khamPhaStars = Number(khamPhaRaw?.stars) || 0;
+
   const byId = {
     'be-gau-loi-hay': {
       done: Math.min(beGauDone, 15),
@@ -204,6 +211,12 @@ export function readAllAppsProgress() {
       percent: Math.round((Math.min(alphaDone, 29) / 29) * 100),
       detail: `${Math.min(alphaDone, 29)} / 29 chữ cái`,
     },
+    'be-kham-pha-3-tuoi': {
+      done: Math.min(khamPhaDone, 25),
+      total: 25,
+      percent: Math.round((Math.min(khamPhaDone, 25) / 25) * 100),
+      detail: khamPhaStars > 0 ? `${Math.min(khamPhaDone, 25)} / 25 chủ đề · ${khamPhaStars} sao` : `${Math.min(khamPhaDone, 25)} / 25 chủ đề thẻ`,
+    },
   };
 
   const structuredDone = byId['be-gau-loi-hay'].done
@@ -214,8 +227,9 @@ export function readAllAppsProgress() {
     + byId['ke-chuyen-truoc-khi-ngu'].done
     + byId['ke-chuyen-theo-tranh'].done
     + byId['am-nhac-van-dong'].done
-    + byId['chu-cai-tieng-viet'].done;
-  const structuredTotal = 15 + 25 + 100 + 12 + 9 + 45 + 20 + 20 + 29; // 275
+    + byId['chu-cai-tieng-viet'].done
+    + byId['be-kham-pha-3-tuoi'].done;
+  const structuredTotal = 15 + 25 + 100 + 12 + 9 + 45 + 20 + 20 + 29 + 25; // 300
 
   return {
     byId,
@@ -223,7 +237,7 @@ export function readAllAppsProgress() {
       structuredDone,
       structuredTotal,
       structuredPercent: Math.round((structuredDone / structuredTotal) * 100),
-      totalStars: unicefStars + pictureStars,
+      totalStars: unicefStars + pictureStars + khamPhaStars,
       starCatchPlayed,
       journals: unicefJournals,
     },

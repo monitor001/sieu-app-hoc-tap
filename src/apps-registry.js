@@ -1,4 +1,4 @@
-// Danh mục 10 ứng dụng trong hệ sinh thái "APP chung"
+// Danh mục 11 ứng dụng trong hệ sinh thái "APP chung"
 // Tự động chọn URL cùng origin khi chạy trên GitHub Pages hoặc server local (serve.mjs).
 
 export function isNativeCapacitor() {
@@ -223,6 +223,27 @@ export const APPS = [
     localPath: '/app/chu-cai-tieng-viet/',
     pagesUrl: 'https://monitor001.github.io/chu-cai-tieng-viet/',
     repoUrl: 'https://github.com/monitor001/chu-cai-tieng-viet',
+  },
+  {
+    id: 'be-kham-pha-3-tuoi',
+    name: 'Bé Khám Phá 3 Tuổi',
+    shortName: 'Khám Phá 3T',
+    tagline: '25 chủ đề tráo thẻ tiếng Việt, 5 game nhận biết & 88 âm thanh',
+    description: '663 thẻ học tiếng Việt SVG nguyên bản, giọng đọc VieNeu-TTS offline, 5 trò chơi không cần biết chữ (Nghe chạm hình, Đập bóng bay, Tìm bóng, Lật thẻ, Đếm 1–5) và 88 âm thanh quanh bé.',
+    icon: '🐣',
+    accent: '#ea580c',
+    accentSoft: '#ffedd5',
+    badge: '663 thẻ · VieNeu-TTS',
+    category: 'discovery',
+    categoryLabel: 'Khám phá & Tráo thẻ',
+    ages: ['0-3', '3-5'],
+    ageLabel: '2–4 tuổi',
+    totalItems: 25,
+    unitLabel: 'chủ đề thẻ',
+    keywords: ['tráo thẻ', 'flashcard', '3 tuổi', 'nhận biết', 'đập bóng bay', 'tìm bóng', 'đếm 1-5', 'âm thanh động vật', 'khám phá'],
+    localPath: '/app/be-kham-pha-3-tuoi/',
+    pagesUrl: 'https://monitor001.github.io/be-kham-pha-3-tuoi/',
+    repoUrl: 'https://github.com/monitor001/be-kham-pha-3-tuoi',
   },
 ];
 

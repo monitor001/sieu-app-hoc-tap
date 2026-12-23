@@ -20,6 +20,7 @@ const MOUNTS = [
   ['/app/ke-chuyen-tranh', path.join(parentDir, 'APP Ke Chuyen Theo Tranh')],
   ['/app/am-nhac-van-dong', path.join(parentDir, 'APP Am Nhac Va Van Dong')],
   ['/app/chu-cai-tieng-viet', path.join(parentDir, 'APP Chu Cai Tieng Viet')],
+  ['/app/be-kham-pha-3-tuoi', path.join(parentDir, 'APP Be Kham Pha 3 Tuoi')],
 ];
 
 const MIME = {

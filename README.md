@@ -1,8 +1,8 @@
 # Siêu App Bé Học — Quản Lý & Học Tập Tổng Hợp (Web/PWA & Android APK)
 
-Một ứng dụng duy nhất gom cả **10 ứng dụng giáo dục** trong hệ sinh thái `APP chung`, hỗ trợ chạy **Web/GitHub Pages**, **Local**, và đóng gói **Android APK offline 100%**.
+Một ứng dụng duy nhất gom cả **11 ứng dụng giáo dục** trong hệ sinh thái `APP chung`, hỗ trợ chạy **Web/GitHub Pages**, **Local**, và đóng gói **Android APK offline 100%**.
 
-## 10 ứng dụng tích hợp
+## 11 ứng dụng tích hợp
 
 1. **Bé Gấu Lời Hay** (`3–8 tuổi`) — 15 bài kỹ năng sống, 75 tình huống, giọng đọc VieNeu-TTS offline.
 2. **Bé Gấu ATGT** (`6–11 tuổi`) — 25 bài An toàn giao thông lớp 1–5, 125 tình huống, giọng đọc VieNeu-TTS offline.
@@ -14,6 +14,7 @@ Một ứng dụng duy nhất gom cả **10 ứng dụng giáo dục** trong h�
 7. **Kể Chuyện Theo Tranh** (`3–8 tuổi`) — 20 bộ tranh tương tác thuộc 6 thể loại mầm non (80 cảnh SVG), giọng đọc VieNeu-TTS offline, chạm đồ vật nghe gợi ý, ẩn chữ để bé tự kể, xếp 4 tranh và thu âm giọng bé.
 8. **Âm Nhạc & Thể Dục** (`2–6 tuổi`) — Đàn cầu vồng 8 nốt, 4 nhạc cụ gõ nhịp, 12 đồng dao Việt Nam VieNeu-TTS và 8 bài tập thể dục buổi sáng cho trẻ nhỏ.
 9. **29 Chữ Cái Tiếng Việt** (`4–6 tuổi`) — 29 chữ cái chuẩn có dấu (Ă, Â, Đ, Ê, Ô, Ơ, Ư) phát âm VieNeu-TTS, tập tô nét chấm và ghép vần 5 thanh điệu.
+10. **Bé Khám Phá 3 Tuổi** (`2–4 tuổi`) — 25 chủ đề tráo thẻ tiếng Việt (663 thẻ SVG nguyên bản), 5 trò chơi nhận biết không cần biết chữ và 88 âm thanh quanh bé với giọng đọc VieNeu-TTS offline.
 
 ## Tính năng quản lý
 
