@@ -52,8 +52,21 @@
       lastPlayed = s.lastPlayed;
     } else if (journalEntries.length > 0) {
       // fallback: latest journal entry date if present
-      var last = journalEntries[0];
-      if (last && typeof last.date === 'string') lastPlayed = last.date;
+      for (var i = 0; i < journalEntries.length; i++) {
+        var je = journalEntries[i];
+        if (je && typeof je.date === 'string' && je.date) {
+          if (!lastPlayed || je.date > lastPlayed) lastPlayed = je.date;
+        }
+      }
+    }
+    if (!lastPlayed) {
+      var habitDates = Object.keys(dailyHabitsByDate);
+      for (var j = 0; j < habitDates.length; j++) {
+        var hd = habitDates[j];
+        if (typeof hd === 'string' && hd) {
+          if (!lastPlayed || hd > lastPlayed) lastPlayed = hd;
+        }
+      }
     }
 
     return {

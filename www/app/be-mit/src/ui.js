@@ -114,22 +114,29 @@ function loadSavedCurriculum() {
   const base = createCurriculumState();
   try {
     const raw = window.localStorage?.getItem(PROGRESS_STORAGE_KEY);
-    if (!raw) return base;
-    const parsed = JSON.parse(raw);
-    if (!parsed || typeof parsed !== 'object') return base;
-    if (parsed.schemaVersion !== PROGRESS_SCHEMA_VERSION) return base;
-    const validLessonIds = new Set(GRADES.flatMap((grade) => grade.lessons.map((lesson) => lesson.id)));
-    const savedIds = Array.isArray(parsed?.completedLessonIds)
-      ? [...new Set(parsed.completedLessonIds.filter((id) => typeof id === 'string' && validLessonIds.has(id)))]
-      : [];
-    const completedGradeIds = GRADES
-      .filter((grade) => grade.lessons.every((lesson) => savedIds.includes(lesson.id)))
-      .map((grade) => grade.id);
-    return {
-      ...base,
-      completedLessonIds: savedIds,
-      completedGradeIds,
-    };
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      return normalizeProgressState(parsed, base);
+    }
+    for (const legacyKey of LEGACY_PROGRESS_STORAGE_KEYS) {
+      const legacyRaw = window.localStorage?.getItem(legacyKey);
+      if (!legacyRaw) continue;
+      const legacyParsed = JSON.parse(legacyRaw);
+      const migrated = migrateLegacyProgress(legacyParsed, base);
+      try {
+        window.localStorage?.setItem(PROGRESS_STORAGE_KEY, JSON.stringify({
+          schemaVersion: PROGRESS_SCHEMA_VERSION,
+          completedLessonIds: migrated.completedLessonIds ?? [],
+          completedSceneIds: migrated.completedSceneIds ?? [],
+          sceneAttempts: migrated.sceneAttempts ?? {},
+          sceneWrongCounts: migrated.sceneWrongCounts ?? {},
+          lastPlayedAt: migrated.lastPlayedAt ?? null,
+          resume: migrated.resume ?? null,
+        }));
+      } catch { /* ignore */ }
+      return migrated;
+    }
+    return base;
   } catch {
     return base;
   }
@@ -137,13 +144,20 @@ function loadSavedCurriculum() {
 
 function saveCurriculumProgress(state) {
   try {
-    const validLessonIds = new Set(GRADES.flatMap((grade) => grade.lessons.map((lesson) => lesson.id)));
-    const completedLessonIds = [...new Set((state.completedLessonIds ?? []).filter((id) => typeof id === 'string' && validLessonIds.has(id)))];
     window.localStorage?.setItem(
       PROGRESS_STORAGE_KEY,
-      JSON.stringify({ schemaVersion: PROGRESS_SCHEMA_VERSION, completedLessonIds }),
+      JSON.stringify({
+        schemaVersion: PROGRESS_SCHEMA_VERSION,
+        completedLessonIds: state.completedLessonIds ?? [],
+        completedSceneIds: state.completedSceneIds ?? [],
+        sceneAttempts: state.sceneAttempts ?? {},
+        sceneWrongCounts: state.sceneWrongCounts ?? {},
+        lastPlayedAt: state.lastPlayedAt ?? null,
+        resume: state.resume ?? null,
+      }),
     );
   } catch { /* localStorage unavailable or blocked: app still works */ }
+  publishProgressSnapshot(state);
 }
 
 function clearSavedCurriculumProgress() {
@@ -659,12 +673,52 @@ function onConfirmChoice() {
   }
 }
 
-function highlightPendingChoice() {
-  choiceGrid.querySelectorAll('.choice-button').forEach((button) => {
-    const selected = pendingChoice && button.id === `choice-${pendingChoice.id}`;
-    button.classList.toggle('is-selected', Boolean(selected));
-    button.setAttribute('aria-pressed', selected ? 'true' : 'false');
+function updateChoiceSelectionState(selectedId) {
+  const buttons = [...choiceGrid.querySelectorAll('.choice-button')];
+  buttons.forEach((button, index) => {
+    const selected = Boolean(selectedId) && button.dataset.choiceId === selectedId;
+    button.classList.toggle('is-selected', selected);
+    button.setAttribute('aria-checked', selected ? 'true' : 'false');
+    const isTabStop = selected || (!selectedId && index === 0);
+    button.setAttribute('tabindex', isTabStop ? '0' : '-1');
   });
+}
+
+function highlightPendingChoice() {
+  updateChoiceSelectionState(pendingChoice?.id ?? null);
+}
+
+function focusChoiceById(choiceId) {
+  if (!choiceId) return;
+  const target = choiceGrid.querySelector(`[data-choice-id="${CSS.escape(choiceId)}"]`);
+  focusWithoutScroll(target);
+}
+
+function onChoiceKeyDown(event) {
+  const buttons = [...choiceGrid.querySelectorAll('.choice-button:not([disabled])')];
+  if (buttons.length === 0) return;
+  const currentIndex = buttons.indexOf(event.currentTarget);
+  if (currentIndex < 0) return;
+
+  let nextIndex = currentIndex;
+  if (event.key === 'ArrowRight' || event.key === 'ArrowDown') {
+    nextIndex = (currentIndex + 1) % buttons.length;
+  } else if (event.key === 'ArrowLeft' || event.key === 'ArrowUp') {
+    nextIndex = (currentIndex - 1 + buttons.length) % buttons.length;
+  } else if (event.key === 'Home') {
+    nextIndex = 0;
+  } else if (event.key === 'End') {
+    nextIndex = buttons.length - 1;
+  } else if (event.key === ' ' || event.key === 'Enter') {
+    return;
+  } else {
+    return;
+  }
+
+  event.preventDefault();
+  const nextButton = buttons[nextIndex];
+  nextButton.focus();
+  nextButton.click();
 }
 
 function cueCurrentSituation() {

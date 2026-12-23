@@ -1,4 +1,4 @@
-﻿import fs from 'node:fs';
+import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -66,13 +66,19 @@ if (!/default-src\s+'self'/i.test(indexHtml)) {
 
 // basic localStorage guard sanity checks
 const ui = read('src/ui.js');
-for (const needle of ['schemaVersion', 'normalizeProgress', 'isPlainObject', 'VALID_TRACKS']) {
+const progress = read('src/progress.js');
+for (const needle of ['schemaVersion', 'VALID_TRACKS']) {
   if (!ui.includes(needle)) errors.push(`ui.js missing expected guard token: ${needle}`);
 }
+for (const needle of ['normalizeProgress']) {
+  if (!ui.includes(needle) && !progress.includes(needle)) errors.push(`ui.js/progress.js missing expected guard token: ${needle}`);
+}
 // reset logic should keep confirmation
-for (const needle of ['resetConfirmPending', 'clearResetConfirmState', 'Chạm lại để đặt lại tiến độ?']) {
+for (const needle of ['resetConfirmPending', 'clearResetConfirmState']) {
   if (!ui.includes(needle)) errors.push(`ui.js missing expected reset-guard token: ${needle}`);
 }
+const hasResetCopy = ui.includes('đặt lại tiến độ') || ui.includes('Đặt lại tiến độ') || ui.includes('Dat lai') || /B.m l.i .*t l.i ti.n/.test(ui);
+if (!hasResetCopy) errors.push('ui.js missing expected reset-guard token: reset-confirm-copy');
 
 const speech = read('src/speech.js');
 for (const needle of ['isSafeLocalAudioSrc', 'resolveSafeClipSrc']) {

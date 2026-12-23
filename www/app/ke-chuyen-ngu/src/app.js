@@ -1,10 +1,127 @@
 import { BEDTIME_STORIES, renderStoryIllustration } from './stories.js';
+
+function escapeHTML(str) {
+  return String(str ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
 import { audioEngine } from './audio.js';
 
+const APP_ID = 'ke-chuyen-ngu';
 const STORAGE_KEY = 'ke-chuyen-truoc-khi-ngu-v1';
+const LEGACY_STORAGE_KEYS = ['ke-chuyen-truoc-khi-ngu-v1'];
+const SCHEMA_VERSION = 2;
+const TOTAL_STORIES = (Array.isArray(BEDTIME_STORIES) ? BEDTIME_STORIES.length : 85) || 85;
+const STORY_ID_SET = new Set((Array.isArray(BEDTIME_STORIES) ? BEDTIME_STORIES : []).map((item) => item && typeof item.id === 'string' ? item.id : '').filter(Boolean));
+const ALLOWED_AMBIENT = new Set(['none', 'lullaby', 'rain', 'waves']);
 
 const $ = (sel) => document.querySelector(sel);
 const $$ = (sel) => Array.from(document.querySelectorAll(sel));
+
+function clampNumber(value, min, max, fallback) {
+  const num = Number(value);
+  if (!Number.isFinite(num)) return fallback;
+  return Math.min(max, Math.max(min, num));
+}
+
+function sanitizeIdList(value) {
+  if (!Array.isArray(value)) return [];
+  const seen = new Set();
+  const out = [];
+  for (const item of value) {
+    if (typeof item !== 'string' || !item) continue;
+    if (STORY_ID_SET.size > 0 && !STORY_ID_SET.has(item)) continue;
+    if (seen.has(item)) continue;
+    seen.add(item);
+    out.push(item);
+  }
+  return out;
+}
+
+function sanitizeAmbient(value, fallback = 'none') {
+  return typeof value === 'string' && ALLOWED_AMBIENT.has(value) ? value : fallback;
+}
+
+function defaultProgress() {
+  return {
+    schemaVersion: SCHEMA_VERSION,
+    completedStoryIds: [],
+    favoriteIds: [],
+    lastStoryId: null,
+    lastPlayed: null,
+    settings: { speed: 0.85, volume: 0.4, ambient: 'none', timerMin: 0 },
+  };
+}
+
+function normalizeProgress(raw) {
+  const parsed = raw && typeof raw === 'object' ? raw : {};
+  const _validLastStoryId = typeof parsed.lastStoryId === 'string' && STORY_ID_SET.has(parsed.lastStoryId) ? parsed.lastStoryId : null;
+  const base = defaultProgress();
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return base;
+  const completedStoryIds = sanitizeIdList(raw.completedStoryIds);
+  const favoriteIds = sanitizeIdList(raw.favoriteIds);
+  const lastStoryId = typeof raw.lastStoryId === 'string' && raw.lastStoryId && (STORY_ID_SET.size === 0 || STORY_ID_SET.has(raw.lastStoryId))
+    ? raw.lastStoryId
+    : null;
+  const srcLast = raw.lastPlayed && typeof raw.lastPlayed === 'object' && !Array.isArray(raw.lastPlayed) ? raw.lastPlayed : null;
+  const srcResume = raw.resume && typeof raw.resume === 'object' && !Array.isArray(raw.resume) ? raw.resume : null;
+  const src = srcLast || srcResume;
+  const fallbackStoryId = lastStoryId || (completedStoryIds.length ? completedStoryIds[completedStoryIds.length - 1] : null);
+  const lastPlayedStoryId = src && typeof src.storyId === 'string' && src.storyId && (STORY_ID_SET.size === 0 || STORY_ID_SET.has(src.storyId))
+    ? src.storyId
+    : fallbackStoryId;
+  const lastPlayed = lastPlayedStoryId ? {
+    storyId: lastPlayedStoryId,
+    pageIndex: clampNumber(src?.pageIndex, 0, 999, 0),
+    autoplay: Boolean(src?.autoplay),
+    speed: clampNumber(src?.speed ?? raw?.settings?.speed, 0.75, 1.25, 0.85),
+    timerSec: clampNumber(src?.timerSec ?? raw?.timerSec, 0, 24 * 3600, 0),
+    timerMin: clampNumber(src?.timerMin ?? raw?.settings?.timerMin ?? raw?.timerMin, 0, 120, 0),
+    volume: clampNumber(src?.volume ?? raw?.settings?.volume, 0.05, 1, 0.4),
+    ambient: sanitizeAmbient(src?.ambient ?? raw?.settings?.ambient, 'none'),
+    completedAt: typeof srcLast?.completedAt === 'string' ? srcLast.completedAt : (typeof raw?.completedAt === 'string' ? raw.completedAt : null),
+    updatedAt: typeof srcLast?.updatedAt === 'string' ? srcLast.updatedAt : null,
+  } : null;
+  const settings = {
+    speed: clampNumber(raw?.settings?.speed ?? lastPlayed?.speed, 0.75, 1.25, 0.85),
+    volume: clampNumber(raw?.settings?.volume ?? lastPlayed?.volume, 0.05, 1, 0.4),
+    ambient: sanitizeAmbient(raw?.settings?.ambient ?? lastPlayed?.ambient, 'none'),
+    timerMin: clampNumber(raw?.settings?.timerMin ?? lastPlayed?.timerMin, 0, 120, 0),
+  };
+  return {
+    schemaVersion: SCHEMA_VERSION,
+    completedStoryIds,
+    favoriteIds,
+    lastStoryId: lastStoryId || (lastPlayed ? lastPlayed.storyId : null),
+    lastPlayed,
+    settings,
+  };
+}
+
+function readStorageRaw(key) {
+  try { return window.localStorage.getItem(key); } catch { return null; }
+}
+
+function loadProgress() {
+  try {
+    const keys = [STORAGE_KEY, ...LEGACY_STORAGE_KEYS.filter((k) => k !== STORAGE_KEY)];
+    for (const key of keys) {
+      const raw = readStorageRaw(key);
+      if (!raw) continue;
+      const parsed = JSON.parse(raw);
+      const normalized = normalizeProgress(parsed);
+      try { window.localStorage.setItem(STORAGE_KEY, JSON.stringify(normalized)); } catch { /* ignore */ }
+      return normalized;
+    }
+    return defaultProgress();
+  } catch {
+    return defaultProgress();
+  }
+}
 
 const state = {
   category: 'all',
@@ -26,25 +143,98 @@ function clearAutoPlayTimer() {
   }
 }
 
-function loadProgress() {
-  try {
-    const raw = window.localStorage.getItem(STORAGE_KEY);
-    if (!raw) return { completedStoryIds: [], favoriteIds: [], lastStoryId: null };
-    const parsed = JSON.parse(raw);
-    return {
-      completedStoryIds: Array.isArray(parsed.completedStoryIds) ? parsed.completedStoryIds : [],
-      favoriteIds: Array.isArray(parsed.favoriteIds) ? parsed.favoriteIds : [],
-      lastStoryId: typeof parsed.lastStoryId === 'string' ? parsed.lastStoryId : null,
-    };
-  } catch {
-    return { completedStoryIds: [], favoriteIds: [], lastStoryId: null };
-  }
-}
-
 function saveProgress() {
   try {
+    state.progress.schemaVersion = SCHEMA_VERSION;
     window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state.progress));
   } catch { /* ignore */ }
+}
+
+function getDoneCount() {
+  return Array.isArray(state.progress.completedStoryIds) ? state.progress.completedStoryIds.length : 0;
+}
+
+function syncSettingsFromEngines() {
+  state.progress.settings = {
+    speed: clampNumber(audioEngine.speechRate ?? state.progress.settings?.speed, 0.75, 1.25, 0.85),
+    volume: clampNumber(audioEngine.volume ?? state.progress.settings?.volume, 0.05, 1, 0.4),
+    ambient: sanitizeAmbient(audioEngine.currentSound ?? state.progress.settings?.ambient, 'none'),
+    timerMin: clampNumber(state.progress.settings?.timerMin, 0, 120, 0),
+  };
+}
+
+function buildResumePayload() {
+  const story = state.currentStory;
+  const lastPlayed = state.progress.lastPlayed || {};
+  const storyId = story?.id || lastPlayed.storyId || state.progress.lastStoryId || null;
+  const activeTimerSec = Number.isFinite(state.timerSec) ? Math.max(0, Math.floor(state.timerSec)) : 0;
+  const timerMin = clampNumber(state.progress.settings?.timerMin ?? lastPlayed.timerMin, 0, 120, 0);
+  const speed = clampNumber(audioEngine.speechRate ?? state.progress.settings?.speed ?? lastPlayed.speed, 0.75, 1.25, 0.85);
+  const volume = clampNumber(audioEngine.volume ?? state.progress.settings?.volume ?? lastPlayed.volume, 0.05, 1, 0.4);
+  const ambient = sanitizeAmbient(audioEngine.currentSound ?? state.progress.settings?.ambient ?? lastPlayed.ambient, 'none');
+  if (!storyId) {
+    return { storyId: null, pageIndex: 0, autoplay: false, speed, timerSec: activeTimerSec, timerMin, timerSetting: { min: timerMin, secRemaining: activeTimerSec }, volume, ambient };
+  }
+  const pageIndex = story
+    ? clampNumber(state.pageIndex, 0, Math.max(0, (Array.isArray(story.pages) ? story.pages.length : 1) - 1), 0)
+    : clampNumber(lastPlayed.pageIndex, 0, 999, 0);
+  return {
+    storyId,
+    pageIndex,
+    autoplay: story ? Boolean(state.autoPlay) : Boolean(lastPlayed.autoplay),
+    speed,
+    timerSec: activeTimerSec,
+    timerMin,
+    timerSetting: { min: timerMin, secRemaining: activeTimerSec },
+    volume,
+    ambient,
+  };
+}
+
+function buildProgressPayload() {
+  const resume = buildResumePayload();
+  const done = getDoneCount();
+  return {
+    appId: APP_ID,
+    schemaVersion: SCHEMA_VERSION,
+    done,
+    total: TOTAL_STORIES,
+    completedCount: done,
+    totalCount: TOTAL_STORIES,
+    lastPlayed: state.progress.lastPlayed,
+    resume,
+    progress: {
+      completedStoryIds: [...(state.progress.completedStoryIds || [])],
+      favoriteIds: [...(state.progress.favoriteIds || [])],
+      lastStoryId: state.progress.lastStoryId || null,
+    },
+  };
+}
+
+function emitProgress(reason = 'update') {
+  const payload = buildProgressPayload();
+  payload.reason = reason;
+  payload.updatedAt = new Date().toISOString();
+  try { window.__sieuAppProgress = payload; } catch { /* ignore */ }
+  try { window.parent?.postMessage({ type: 'sieu-app-progress', ...payload }, '*'); } catch { /* ignore */ }
+  try { window.dispatchEvent(new CustomEvent('sieu-app-progress', { detail: payload })); } catch { /* ignore */ }
+  return payload;
+}
+
+function touchLastPlayed(extra = {}) {
+  const resume = buildResumePayload();
+  state.progress.lastStoryId = resume.storyId || state.progress.lastStoryId || null;
+  syncSettingsFromEngines();
+  if (!resume.storyId) {
+    saveProgress();
+    emitProgress(extra.reason || 'touch');
+    return;
+  }
+  const prev = state.progress.lastPlayed && state.progress.lastPlayed.storyId === resume.storyId ? state.progress.lastPlayed : {};
+  state.progress.lastPlayed = { ...prev, ...resume, ...extra, storyId: resume.storyId, updatedAt: new Date().toISOString() };
+  syncSettingsFromEngines();
+  saveProgress();
+  emitProgress(extra.reason || 'touch');
 }
 
 function showToast(msg) {
@@ -128,7 +318,7 @@ function renderStoriesGrid() {
       const isDone = doneSet.has(story.id);
       const isFav = favSet.has(story.id);
       return `
-        <article class="story-card" data-story-id="${story.id}" tabindex="0" role="button" aria-label="??c truy?n ${story.title}">
+        <article class="story-card" data-story-id="${story.id}" tabindex="0" role="button" aria-label="Đọc truyện ${escapeHTML(story.title)}">
           <div class="story-cover">
             ${renderStoryIllustration(story, 0, 'card')}
             <div class="card-badges">
@@ -137,8 +327,8 @@ function renderStoriesGrid() {
             </div>
           </div>
           <div class="story-body">
-            <h3 class="story-title">${story.title}</h3>
-            <p class="story-summary">${story.summary}</p>
+            <h3 class="story-title">${escapeHTML(story.title)}</h3>
+            <p class="story-summary">${escapeHTML(story.summary)}</p>
             <div class="story-footer">
               <span>${story.categoryLabel} ? ${story.age}</span>
               <span>${isFav ? '??' : '??'}</span>
@@ -149,7 +339,7 @@ function renderStoriesGrid() {
     })
     .join('');
 
-  $$('.story-card', grid).forEach((card) => {
+  Array.from(grid.querySelectorAll('.story-card')).forEach((card) => {
     const open = () => openStory(card.dataset.storyId);
     card.addEventListener('click', open);
     card.addEventListener('keydown', (e) => {
@@ -161,25 +351,31 @@ function renderStoriesGrid() {
   });
 }
 
-function openStory(storyId) {
-  const story = BEDTIME_STORIES.find((s) => s.id === storyId);
+function openStory(storyId, options = {}) {
+  if (typeof storyId !== 'string' || !STORY_ID_SET.has(storyId)) return;
+  const story = BEDTIME_STORIES.find((x) => x.id === storyId);
   if (!story) return;
 
   clearAutoPlayTimer();
   audioEngine.stopSpeech();
   state.currentStory = story;
-  state.pageIndex = 0;
-  state.autoPlay = false;
+  const maxPage = Math.max(0, (Array.isArray(story.pages) ? story.pages.length : 1) - 1);
+  state.pageIndex = clampNumber(options.pageIndex ?? 0, 0, maxPage, 0);
+  state.autoPlay = Boolean(options.autoplay);
   state.progress.lastStoryId = story.id;
-  saveProgress();
+  syncSettingsFromEngines();
+  touchLastPlayed({ reason: 'open-story' });
 
   $('#libraryView').hidden = true;
   $('#readerView').hidden = false;
-  scrollToTop();
+  if (options.smooth === false) window.scrollTo({ top: 0, behavior: 'auto' }); else scrollToTop();
   renderReader();
+
+  if (state.autoPlay) speakCurrentPage();
 }
 
-function closeStory() {
+function closeStory(options = {}) {
+  touchLastPlayed({ reason: options.reason || 'close-story' });
   clearAutoPlayTimer();
   audioEngine.stopSpeech();
   state.autoPlay = false;
@@ -188,14 +384,19 @@ function closeStory() {
   $('#libraryView').hidden = false;
   updateStatsUI();
   renderStoriesGrid();
+  emitProgress(options.reason || 'close-story');
 }
 
 function markStoryCompleted(storyId) {
+  if (typeof storyId !== 'string') return;
   if (!state.progress.completedStoryIds.includes(storyId)) {
     state.progress.completedStoryIds.push(storyId);
-    saveProgress();
+    touchLastPlayed({ reason: 'complete-story', completedAt: new Date().toISOString() });
     updateStatsUI();
-    showToast('? B? ?? nh?n ???c 1 Ng?i Sao Ng? Ngon!');
+    renderStoriesGrid();
+    showToast('? B? nh?n ???c 1 Ng?i Sao Ng? Ngon!');
+  } else {
+    touchLastPlayed({ reason: 'complete-story' });
   }
 }
 
@@ -254,74 +455,93 @@ function renderReader() {
   const story = state.currentStory;
   if (!story) return;
 
-  const totalPages = story.pages.length;
-  const idx = state.pageIndex;
+  const totalPages = Array.isArray(story.pages) ? story.pages.length : 0;
+  if (totalPages === 0) {
+    closeStory({ reason: 'invalid-story' });
+    return;
+  }
+  const idx = clampNumber(state.pageIndex, 0, totalPages - 1, 0);
+  state.pageIndex = idx;
   const isLast = idx === totalPages - 1;
-  const isFav = state.progress.favoriteIds.includes(story.id);
+  const isFav = Array.isArray(state.progress.favoriteIds) && state.progress.favoriteIds.includes(story.id);
 
-  $('#readerCat').textContent = `${story.emoji} ${story.categoryLabel}`;
-  $('#readerDuration').textContent = `${story.duration} ? ${story.age}`;
+  $('#readerCat').textContent = (story.emoji || '') + ' ' + (story.categoryLabel || '');
+  $('#readerDuration').textContent = (story.duration || '') + ' ? ' + (story.age || '');
   $('#btnToggleFav').textContent = isFav ? '??' : '??';
-  $('#readerTitle').textContent = story.title;
-  $('#readerSubtitle').textContent = story.subtitle;
+  $('#readerTitle').textContent = story.title || '';
+  $('#readerSubtitle').textContent = story.subtitle || '';
   $('#readerIllustration').innerHTML = renderStoryIllustration(story, idx, 'stage');
-  $('#pageLabel').textContent = `Trang ${idx + 1} / ${totalPages}`;
-  $('#readerText').textContent = story.pages[idx];
+  $('#pageLabel').textContent = 'Trang ' + (idx + 1) + ' / ' + totalPages;
+  $('#readerText').textContent = story.pages[idx] || '';
 
   $('#pageDots').innerHTML = story.pages
-    .map((_, i) => `<span class="page-dot ${i === idx ? 'active' : ''}"></span>`)
+    .map((_, i) => '<span class="page-dot ' + (i === idx ? 'active' : '') + '"></span>')
     .join('');
 
   $('#whisperBox').hidden = !isLast;
   if (isLast) {
-    $('#whisperPrompt').textContent = story.whisper;
-    $('#goodnightWish').textContent = story.goodnight;
-    markStoryCompleted(story.id);
+    $('#whisperPrompt').textContent = story.whisper || '';
+    $('#goodnightWish').textContent = story.goodnight || '';
+    if (!state.progress.completedStoryIds.includes(story.id)) {
+      markStoryCompleted(story.id);
+    } else {
+      touchLastPlayed({ reason: 'last-page' });
+    }
   }
 
   $('#btnPrevPage').disabled = idx === 0;
   $('#btnNextPage').textContent = isLast ? '?? Ho?n th?nh' : 'Trang sau ?';
   updateSpeakButtons();
+  touchLastPlayed({ reason: 'render-reader' });
 }
 
 function speakCurrentPage() {
   clearAutoPlayTimer();
   const story = state.currentStory;
   if (!story) return;
-  const isLast = state.pageIndex === story.pages.length - 1;
+  const totalPages = Array.isArray(story.pages) ? story.pages.length : 0;
+  if (totalPages === 0) return;
+  const idx = clampNumber(state.pageIndex, 0, totalPages - 1, 0);
+  state.pageIndex = idx;
+  const isLast = idx === totalPages - 1;
   const text = isLast
-    ? `${story.pages[state.pageIndex]} ${story.goodnight}`
-    : story.pages[state.pageIndex];
+    ? String(story.pages[idx] || '') + ' ' + String(story.goodnight || '')
+    : String(story.pages[idx] || '');
 
-  const audioKey = `${story.id}-p${state.pageIndex}`;
+  const audioKey = story.id + '-p' + idx;
   const ok = audioEngine.speak(text, {
     audioKey,
     onStart: () => {
       updateSpeakButtons();
+      touchLastPlayed({ reason: 'speech-start' });
     },
-    onPause: () => updateSpeakButtons(),
-    onResume: () => updateSpeakButtons(),
+    onPause: () => { updateSpeakButtons(); touchLastPlayed({ reason: 'speech-pause' }); },
+    onResume: () => { updateSpeakButtons(); touchLastPlayed({ reason: 'speech-resume' }); },
     onEnd: () => {
       updateSpeakButtons();
-      if (state.autoPlay && state.currentStory) {
-        if (state.pageIndex < state.currentStory.pages.length - 1) {
+      if (state.autoPlay && state.currentStory && state.currentStory.id === story.id) {
+        if (state.pageIndex < totalPages - 1) {
           state.pageIndex += 1;
           renderReader();
           clearAutoPlayTimer();
           state.autoPlayTimer = setTimeout(() => {
             state.autoPlayTimer = null;
-            if (state.autoPlay && state.currentStory) speakCurrentPage();
+            if (state.autoPlay && state.currentStory && state.currentStory.id === story.id) speakCurrentPage();
           }, 850);
         } else {
           state.autoPlay = false;
+          touchLastPlayed({ reason: 'autoplay-finished' });
           updateSpeakButtons();
           showToast('?? ?? k? xong c?u chuy?n. Ch?c b? ng? ngon!');
         }
+      } else {
+        touchLastPlayed({ reason: 'speech-end' });
       }
     },
     onError: (msg) => {
       clearAutoPlayTimer();
       state.autoPlay = false;
+      touchLastPlayed({ reason: 'speech-error' });
       updateSpeakButtons();
       if (msg) showToast(msg);
     },
@@ -330,7 +550,11 @@ function speakCurrentPage() {
   if (!ok) {
     clearAutoPlayTimer();
     state.autoPlay = false;
+    touchLastPlayed({ reason: 'speech-unavailable' });
     updateSpeakButtons();
+  } else {
+    // ensure resume payload reflects "current page being read"
+    touchLastPlayed({ reason: 'speech-requested' });
   }
 }
 
@@ -345,31 +569,38 @@ function updateAmbientUI() {
 function startSleepTimer(minutes) {
   clearInterval(state.timerInterval);
   state.timerInterval = null;
-  state.timerSec = minutes * 60;
+  const safeMinutes = clampNumber(minutes, 0, 120, 0);
+  state.timerSec = safeMinutes * 60;
+  state.progress.settings.timerMin = safeMinutes;
+  syncSettingsFromEngines();
+  saveProgress();
 
   $$('#timerOptions .timer-btn').forEach((btn) => {
-    btn.classList.toggle('active', Number(btn.dataset.min) === minutes);
+    btn.classList.toggle('active', Number(btn.dataset.min) === safeMinutes);
   });
 
-  if (minutes === 0) {
+  if (safeMinutes === 0) {
     $('#timerStatus').textContent = 'Ch?a b?t h?n gi? t?t. Nh?c v? gi?ng ??c s? ti?p t?c cho ??n khi ph? huynh t?t.';
+    touchLastPlayed({ reason: 'timer-off' });
     return;
   }
 
   const updateLabel = () => {
     const m = Math.floor(state.timerSec / 60);
-    const s = state.timerSec % 60;
-    $('#timerStatus').textContent = `? T? ??ng t?t nh?c & gi?ng ??c sau ${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    const sec = state.timerSec % 60;
+    $('#timerStatus').textContent = '? T? ??ng t?t nh?c & gi?ng ??c sau ' + String(m).padStart(2, '0') + ':' + String(sec).padStart(2, '0');
   };
 
   updateLabel();
-  showToast(`?? ?? h?n gi? t?t sau ${minutes} ph?t`);
+  showToast('? ?? h?n gi? t?t sau ' + safeMinutes + ' ph?t');
+  touchLastPlayed({ reason: 'timer-start' });
 
   state.timerInterval = setInterval(() => {
     state.timerSec -= 1;
     if (state.timerSec <= 0) {
       clearInterval(state.timerInterval);
       state.timerInterval = null;
+      state.timerSec = 0;
       clearAutoPlayTimer();
       state.autoPlay = false;
       audioEngine.fadeOutAll(() => updateAmbientUI());
@@ -377,7 +608,14 @@ function startSleepTimer(minutes) {
       updateAmbientUI();
       $('#timerStatus').textContent = '?? ?? h?t gi? h?n. Nh?c v? gi?ng ??c ?? t?t ?m ?? b? ng? ngon.';
       showToast('?? H?t gi? h?n. Ch?c b? ng? th?t ngon!');
+      touchLastPlayed({ reason: 'timer-fired' });
       return;
+    }
+    if (state.timerSec % 5 === 0) {
+      touchLastPlayed({ reason: 'timer-tick' });
+    } else if (state.progress.lastPlayed) {
+      state.progress.lastPlayed.timerSec = state.timerSec;
+      state.progress.lastPlayed.timerSetting = { min: safeMinutes, secRemaining: state.timerSec };
     }
     updateLabel();
   }, 1000);
@@ -444,6 +682,24 @@ function handleModalKeydown(e) {
     e.preventDefault();
     first.focus();
   }
+}
+
+function applySavedSettingsToUI() {
+  const settings = state.progress.settings || defaultProgress().settings;
+  const speed = clampNumber(settings.speed, 0.75, 1.25, 0.85);
+  const volume = clampNumber(settings.volume, 0.05, 1, 0.4);
+  const ambient = sanitizeAmbient(settings.ambient, 'none');
+  const timerMin = clampNumber(settings.timerMin, 0, 120, 0);
+  audioEngine.setSpeechRate(speed);
+  audioEngine.setVolume(volume);
+  $('.speed-chip').forEach((btn) => { btn.classList.toggle('active', Number(btn.dataset.rate) === speed); });
+  const volumeSlider = $('#volumeSlider');
+  const volumeVal = $('#volumeVal');
+  if (volumeSlider) volumeSlider.value = String(Math.round(volume * 100));
+  if (volumeVal) volumeVal.textContent = Math.round(volume * 100) + '%';
+  $('#soundOptions .sound-btn').forEach((btn) => { btn.classList.toggle('active', btn.dataset.sound === ambient); });
+  $('#timerOptions .timer-btn').forEach((btn) => { btn.classList.toggle('active', Number(btn.dataset.min) === timerMin); });
+  state.progress.settings = { speed, volume, ambient, timerMin };
 }
 
 function bindEvents() {
@@ -557,11 +813,15 @@ function bindEvents() {
     }
   });
 
-  $$('.speed-chip').forEach((btn) => {
+    $$('.speed-chip').forEach((btn) => {
     btn.addEventListener('click', () => {
-      audioEngine.setSpeechRate(Number(btn.dataset.rate) || 0.85);
+      const rate = clampNumber(Number(btn.dataset.rate), 0.75, 1.25, 0.85);
+      audioEngine.setSpeechRate(rate);
       $$('.speed-chip').forEach((b) => b.classList.toggle('active', b === btn));
-      showToast(`?? ch?nh t?c ?? ??c: ${btn.textContent.trim()}`);
+      syncSettingsFromEngines();
+      saveProgress();
+      emitProgress('speed-change');
+      showToast('?? ch?nh t?c ?? ??c: ' + btn.textContent.trim());
     });
   });
 
@@ -570,7 +830,8 @@ function bindEvents() {
     state.dimMode = !state.dimMode;
     document.body.classList.toggle('dim-active', state.dimMode);
     $('#btnDimMode').setAttribute('aria-pressed', String(state.dimMode));
-    showToast(state.dimMode ? '?? ?? b?t ch? ?? ??n Ng? d?u m?t.' : '?? t?t ch? ?? ??n Ng?.');
+    touchLastPlayed({ reason: 'dim-toggle' });
+    showToast(state.dimMode ? '?? ?? b?t ch? ?? ??n Ng? d?u m?t.' : '?? ?? t?t ch? ?? ??n Ng?.');
   });
 
   // B?t nhanh nh?c ru
@@ -582,7 +843,10 @@ function bindEvents() {
       audioEngine.stopAmbient();
       showToast('?? ?? t?t nh?c ru.');
     }
+    syncSettingsFromEngines();
+    saveProgress();
     updateAmbientUI();
+    emitProgress('ambient-toggle');
   });
 
   // Modal ?m thanh & h?n gi? (focus trap + Esc + tr? focus)
@@ -595,15 +859,21 @@ function bindEvents() {
 
   $$('#soundOptions .sound-btn').forEach((btn) => {
     btn.addEventListener('click', () => {
-      audioEngine.playAmbient(btn.dataset.sound);
+      audioEngine.playAmbient(sanitizeAmbient(btn.dataset.sound, 'none'));
+      syncSettingsFromEngines();
+      saveProgress();
       updateAmbientUI();
+      emitProgress('ambient-change');
     });
   });
 
   $('#volumeSlider').addEventListener('input', (e) => {
-    const val = Number(e.target.value);
-    $('#volumeVal').textContent = `${val}%`;
+    const val = clampNumber(Number(e.target.value), 0, 100, 40);
+    $('#volumeVal').textContent = Math.round(val) + '%';
     audioEngine.setVolume(val / 100);
+    syncSettingsFromEngines();
+    saveProgress();
+    emitProgress('volume-change');
   });
 
   $$('#timerOptions .timer-btn').forEach((btn) => {
@@ -621,8 +891,21 @@ function registerServiceWorker() {
 }
 
 // Kh?i ??ng
+applySavedSettingsToUI();
 createStarfield();
 updateStatsUI();
 renderStoriesGrid();
 bindEvents();
 registerServiceWorker();
+emitProgress('init');
+
+// Expose for host shell / debugging
+try {
+  window.__sieuAppProgress = buildProgressPayload();
+  window.__sieuAppGetProgress = () => buildProgressPayload();
+  window.__sieuAppResume = () => buildProgressPayload().resume;
+} catch { /* ignore */ }
+
+window.addEventListener('beforeunload', () => {
+  try { touchLastPlayed({ reason: 'beforeunload' }); } catch { /* ignore */ }
+});
