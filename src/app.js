@@ -303,7 +303,20 @@ function applyWorkspaceLockUI() {
   }
 }
 
+function setNativeKidLock(enable) {
+  try {
+    const plugin = window.Capacitor?.Plugins?.KidLock;
+    if (!plugin) return;
+    if (enable && typeof plugin.lock === 'function') {
+      plugin.lock().catch(() => {});
+    } else if (!enable && typeof plugin.unlock === 'function') {
+      plugin.unlock().catch(() => {});
+    }
+  } catch { /* ignore on web */ }
+}
+
 function tryEnterFullscreen() {
+  setNativeKidLock(true);
   try {
     const el = document.documentElement;
     if (!document.fullscreenElement && el.requestFullscreen) {
@@ -313,6 +326,7 @@ function tryEnterFullscreen() {
 }
 
 function tryExitFullscreen() {
+  setNativeKidLock(false);
   try {
     if (document.fullscreenElement && document.exitFullscreen) {
       document.exitFullscreen().catch(() => {});
@@ -650,7 +664,13 @@ $('#kidLockToggle')?.addEventListener('change', (e) => {
   state.settings.kidLock = Boolean(e.target.checked);
   saveHubSettings(state.settings);
   renderKidLockUI();
-  if (state.activeAppId) applyWorkspaceLockUI();
+  if (state.activeAppId) {
+    applyWorkspaceLockUI();
+    if (state.settings.kidLock) tryEnterFullscreen();
+    else tryExitFullscreen();
+  } else if (!state.settings.kidLock) {
+    setNativeKidLock(false);
+  }
 });
 
 function buildParentGateQuestion() {
