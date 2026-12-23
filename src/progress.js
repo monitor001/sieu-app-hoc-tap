@@ -217,10 +217,10 @@ export function readAllAppsProgress() {
       detail: `${Math.min(pictureDone, 20)} / 20 bộ tranh · ${pictureStars} sao`,
     },
     'am-nhac-van-dong': {
-      done: Math.min(musicDone, 39),
-      total: 39,
-      percent: Math.round((Math.min(musicDone, 39) / 39) * 100),
-      detail: `${Math.min(musicDone, 39)} / 39 bài nhạc & thể dục`,
+      done: Math.min(musicDone, 48),
+      total: 48,
+      percent: Math.round((Math.min(musicDone, 48) / 48) * 100),
+      detail: `${Math.min(musicDone, 48)} / 48 bài nhạc, thể dục & tự lập`,
     },
     'chu-cai-tieng-viet': {
       done: Math.min(alphaDone, 29),
@@ -246,7 +246,7 @@ export function readAllAppsProgress() {
     + byId['am-nhac-van-dong'].done
     + byId['chu-cai-tieng-viet'].done
     + byId['be-kham-pha-3-tuoi'].done;
-  const structuredTotal = 15 + 25 + 100 + 12 + 9 + 45 + 20 + 39 + 29 + 25; // 319
+  const structuredTotal = 15 + 25 + 100 + 12 + 9 + 45 + 20 + 48 + 29 + 25; // 328
 
   return {
     byId,
