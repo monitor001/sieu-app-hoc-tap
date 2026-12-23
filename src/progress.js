@@ -1,5 +1,5 @@
-﻿// Äá»c vÃ  Ä‘á»“ng bá»™ tiáº¿n Ä‘á»™ thá»±c táº¿ tá»« localStorage cá»§a cáº£ 10 á»©ng dá»¥ng (cÃ¹ng origin)
-// + lÆ°u cáº¥u hÃ¬nh SiÃªu App (há»“ sÆ¡ bÃ©, app Ä‘ang áº©n, lá»‹ch sá»­ má»Ÿ gáº§n Ä‘Ã¢y).
+// Đọc và đồng bộ tiến độ thực tế từ localStorage của cả 10 ứng dụng (cùng origin)
+// + lưu cấu hình Siêu App (hồ sơ bé, app đang ẩn, lịch sử mở gần đây).
 
 export const HUB_SETTINGS_KEY = 'sieu-app-hoc-tap-settings-v1';
 
@@ -147,38 +147,38 @@ export function readAllAppsProgress() {
       done: Math.min(beGauDone, 15),
       total: 15,
       percent: Math.round((Math.min(beGauDone, 15) / 15) * 100),
-      detail: `${Math.min(beGauDone, 15)} / 15 bÃ i há»c`,
+      detail: `${Math.min(beGauDone, 15)} / 15 bài học`,
     },
     'be-mit-qua-pho': {
       done: Math.min(beMitDone, 25),
       total: 25,
       percent: Math.round((Math.min(beMitDone, 25) / 25) * 100),
-      detail: `${Math.min(beMitDone, 25)} / 25 bÃ i ATGT`,
+      detail: `${Math.min(beMitDone, 25)} / 25 bài ATGT`,
     },
     'be-gau-an-toan': {
       done: Math.min(anToanDone, 100),
       total: 100,
       percent: Math.round((Math.min(anToanDone, 100) / 100) * 100),
-      detail: `${Math.min(anToanDone, 100)} / 100 bÃ i an toÃ n`,
+      detail: `${Math.min(anToanDone, 100)} / 100 bài an toàn`,
     },
     'khong-ai-hoan-hao-unicef': {
       done: Math.min(unicefDone, 12),
       total: 12,
       percent: Math.round((Math.min(unicefDone, 12) / 12) * 100),
-      detail: `${Math.min(unicefDone, 12)} / 12 bÃ i Â· ${unicefStars} sao`,
+      detail: `${Math.min(unicefDone, 12)} / 12 bài · ${unicefStars} sao`,
       extra: { stars: unicefStars, journals: unicefJournals },
     },
     'art-kids': {
       done: Math.min(artDone, 9),
       total: 9,
       percent: Math.round((Math.min(artDone, 9) / 9) * 100),
-      detail: `${Math.min(artDone, 9)} / 9 trÃ² sÃ¡ng táº¡o`,
+      detail: `${Math.min(artDone, 9)} / 9 trò sáng tạo`,
     },
     'star-catch': {
       done: starCatchPlayed,
       total: 22,
       percent: Math.round((starCatchPlayed / 22) * 100),
-      detail: starCatchPlayed > 0 ? `${starCatchPlayed} / 22 trÃ² cÃ³ Ä‘iá»ƒm ká»· lá»¥c` : '22 mini-game sáºµn sÃ ng',
+      detail: starCatchPlayed > 0 ? `${starCatchPlayed} / 22 trò có điểm kỷ lục` : '22 mini-game sẵn sàng',
     },
     'ke-chuyen-truoc-khi-ngu': {
       done: Math.min(bedtimeDone, 85),
@@ -190,19 +190,19 @@ export function readAllAppsProgress() {
       done: Math.min(pictureDone, 20),
       total: 20,
       percent: Math.round((Math.min(pictureDone, 20) / 20) * 100),
-      detail: `${Math.min(pictureDone, 20)} / 20 bá»™ tranh Â· ${pictureStars} sao`,
+      detail: `${Math.min(pictureDone, 20)} / 20 bộ tranh · ${pictureStars} sao`,
     },
     'am-nhac-van-dong': {
       done: Math.min(musicDone, 20),
       total: 20,
       percent: Math.round((Math.min(musicDone, 20) / 20) * 100),
-      detail: `${Math.min(musicDone, 20)} / 20 bÃ i nháº¡c & thá»ƒ dá»¥c`,
+      detail: `${Math.min(musicDone, 20)} / 20 bài nhạc & thể dục`,
     },
     'chu-cai-tieng-viet': {
       done: Math.min(alphaDone, 29),
       total: 29,
       percent: Math.round((Math.min(alphaDone, 29) / 29) * 100),
-      detail: `${Math.min(alphaDone, 29)} / 29 chá»¯ cÃ¡i`,
+      detail: `${Math.min(alphaDone, 29)} / 29 chữ cái`,
     },
   };
 
@@ -246,7 +246,7 @@ export function exportAllDataSnapshot() {
 
 export function importAllDataSnapshot(payload) {
   if (!payload || typeof payload !== 'object' || !payload.storage || typeof payload.storage !== 'object') {
-    throw new Error('File sao lÆ°u khÃ´ng há»£p lá»‡.');
+    throw new Error('File sao lưu không hợp lệ.');
   }
   const entries = Object.entries(payload.storage);
   let restored = 0;
