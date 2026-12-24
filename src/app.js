@@ -1,5 +1,5 @@
-import { AGE_FILTERS, APPS, isLocalHub, isNativeCapacitor, resolveAppUrl } from './apps-registry.js';
-import { createGrowthProgram } from './growth.js';
+import { AGE_FILTERS, APPS, isLocalHub, isNativeCapacitor, resolveAppUrl } from './apps-registry.js?v=2';
+import { createGrowthProgram } from './growth.js?v=2';
 import {
   exportAllDataSnapshot,
   importAllDataSnapshot,
@@ -7,7 +7,7 @@ import {
   readAllAppsProgress,
   recordAppOpen,
   saveHubSettings,
-} from './progress.js';
+} from './progress.js?v=2';
 
 const $ = (sel) => document.querySelector(sel);
 

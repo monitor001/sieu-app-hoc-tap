@@ -15,7 +15,7 @@ Một ứng dụng duy nhất gom cả **12 ứng dụng giáo dục** trong h�
 9. **Âm Nhạc & Thể Dục** (`2–8 tuổi`) — Đàn cầu vồng, 47 bài hát, 30 đồng dao Việt Nam VieNeu-TTS, 9 bài tập thể dục, 9 hoạt động Bé Tự Lập và 12 hoạt động **Cơ thể khỏe – Con tự chăm mình** (dinh dưỡng, giấc ngủ, vệ sinh, vận động), tất cả có thẻ minh họa Bé Gấu và giọng đọc.
 10. **29 Chữ Cái Tiếng Việt** (`4–6 tuổi`) — 29 chữ cái chuẩn có dấu (Ă, Â, Đ, Ê, Ô, Ơ, Ư) phát âm VieNeu-TTS, tập tô nét chấm và ghép vần 5 thanh điệu.
 11. **Bé Khám Phá 3 Tuổi** (`2–4 tuổi`) — 25 chủ đề tráo thẻ tiếng Việt (663 thẻ, gồm 634 ảnh minh họa chân thực và 29 hình SVG gốc), 5 trò chơi nhận biết không cần biết chữ và 88 âm thanh quanh bé với giọng đọc VieNeu-TTS offline.
-12. **Truyện Tranh Cổ Tích** (`Mọi độ tuổi`) — 100 truyện tranh lật trang 3D, 814 trang minh họa AI, giọng kể và giọng nhân vật VieNeu-TTS offline, chế độ đọc thủ công/tự động, tốc độ đọc chung, theo dõi tiến độ đọc trong Siêu App.
+12. **Truyện Tranh Cổ Tích** (`Mọi độ tuổi`) — 112 truyện tranh lật trang 3D, 862 trang minh họa AI, gồm 100 truyện cổ tích/ngụ ngôn và 12 truyện **Cơ thể khỏe – Con tự chăm mình**; giọng kể VieNeu-TTS offline, đọc thủ công/tự động, theo dõi tiến độ trong Siêu App.
 
 ## Chương trình Vườn Lớn Khôn (bổ sung mới)
 
