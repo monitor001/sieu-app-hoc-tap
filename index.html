@@ -11,7 +11,7 @@
   <meta name="apple-mobile-web-app-title" content="Siêu App Bé Học" />
   <link rel="icon" href="./icon.svg" type="image/svg+xml" />
   <link rel="manifest" href="./manifest.webmanifest" />
-  <link rel="stylesheet" href="./styles.css?v=17" />
+  <link rel="stylesheet" href="./styles.css?v=18" />
   <title>Siêu App Học Tập &amp; Quản Lý Cho Bé</title>
 </head>
 <body>
@@ -238,15 +238,21 @@
   <div id="workspaceOverlay" class="workspace-overlay" hidden role="dialog" aria-modal="true" aria-label="Không gian học tập">
     <header class="workspace-bar">
       <div class="ws-left">
-        <button id="wsBackBtn" class="ws-btn ws-back" type="button">← Trang chủ</button>
+        <button id="wsBackBtn" class="ws-btn ws-back" type="button" aria-label="Về trang chủ">
+          <span class="ws-btn-icon" aria-hidden="true">←</span>
+          <span class="ws-btn-text">Trang chủ</span>
+        </button>
         <span id="wsAppTitle" class="ws-title"></span>
       </div>
       <div id="wsSwitcher" class="ws-switcher" aria-label="Chuyển nhanh ứng dụng"></div>
       <div class="ws-right">
         <span id="wsTimerBadge" class="ws-timer" hidden>⏱️ 15:00</span>
-        <button id="wsLockBtn" class="ws-btn" type="button" title="Bật khóa để bé không bấm thoát nhầm">🔓 Khóa bé</button>
-        <button id="wsReloadBtn" class="ws-btn" type="button" title="Tải lại ứng dụng">↻</button>
-        <a id="wsOpenExternal" class="ws-btn" href="#" target="_blank" rel="noopener" title="Mở ở tab mới">↗</a>
+        <button id="wsLockBtn" class="ws-btn" type="button" title="Bật khóa để bé không bấm thoát nhầm" aria-label="Khóa bé">
+          <span class="ws-btn-icon" aria-hidden="true">🔓</span>
+          <span class="ws-btn-text">Khóa bé</span>
+        </button>
+        <button id="wsReloadBtn" class="ws-btn" type="button" title="Tải lại ứng dụng" aria-label="Tải lại ứng dụng">↻</button>
+        <a id="wsOpenExternal" class="ws-btn" href="#" target="_blank" rel="noopener" title="Mở ở tab mới" aria-label="Mở ứng dụng ở tab mới">↗</a>
       </div>
     </header>
     <iframe id="wsFrame" class="workspace-frame" title="Ứng dụng học tập" allow="autoplay; microphone"></iframe>
@@ -278,6 +284,6 @@
     </div>
   </div>
 
-  <script type="module" src="./src/app.js?v=18"></script>
+  <script type="module" src="./src/app.js?v=19"></script>
 </body>
 </html>

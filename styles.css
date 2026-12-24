@@ -892,10 +892,22 @@ body.modal-open {
   gap: 8px;
 }
 
+.ws-left {
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.ws-right {
+  flex-shrink: 0;
+}
+
 .ws-title {
   font-size: 14px;
   font-weight: 800;
   white-space: nowrap;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .ws-switcher {
@@ -929,7 +941,9 @@ body.modal-open {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-height: 36px;
+  gap: 6px;
+  min-height: 44px;
+  min-width: 44px;
   padding: 0 12px;
   border-radius: 10px;
   border: 1px solid rgba(255, 255, 255, 0.2);
@@ -1133,4 +1147,209 @@ body.modal-open {
   background: #dc2626;
   color: #ffffff;
   border-color: #ef4444;
+}
+
+/* ============================================================
+   TỐI ƯU KHÔNG GIAN TRÌNH BÀY (hub) — bổ sung 2026
+   - [hidden] phải thắng các rule display (fix Khóa bé / hẹn giờ)
+   - Mobile ≤560: topbar 1 hàng, hero gọn, lưới app lên sớm
+   - Workspace bar: ẩn tiêu đề, nút icon 44px, không tràn ngang
+   ============================================================ */
+[hidden] {
+  display: none !important;
+}
+
+.ws-btn-icon {
+  line-height: 1;
+}
+
+/* Tablet dọc 641–860: giữ hero 2 cột để lưới app không bị đẩy xuống */
+@media (min-width: 641px) and (max-width: 860px) {
+  .hero-card {
+    grid-template-columns: 1.4fr 1fr;
+    gap: 14px;
+    padding: 18px;
+    margin-bottom: 16px;
+  }
+  .hero-card h1 {
+    font-size: 26px;
+  }
+}
+
+@media (max-width: 560px) {
+  /* Topbar: logo + 2 tab + tiến độ trên một hàng (~62px thay vì ~175px) */
+  .topbar-inner {
+    padding: 6px 10px;
+    gap: 6px;
+    justify-content: space-between;
+  }
+  .brand {
+    width: auto;
+    min-width: 44px;
+    min-height: 44px;
+    padding: 2px;
+    justify-content: center;
+  }
+  .brand-logo {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    font-size: 19px;
+  }
+  .brand-text {
+    display: none;
+  }
+  .mode-tabs {
+    padding: 3px;
+    gap: 2px;
+  }
+  .mode-tab {
+    padding: 6px 8px;
+    min-height: 44px;
+    font-size: 12.5px;
+  }
+  .topbar-right {
+    gap: 4px;
+  }
+  .timer-pill, .progress-pill {
+    padding: 6px 8px;
+    font-size: 12px;
+  }
+
+  .container {
+    padding: 12px 12px 40px;
+  }
+
+  /* Hero: bỏ khẩu hiệu/mô tả dài/4 thẻ thống kê + gợi ý hôm nay */
+  .hero-card {
+    grid-template-columns: 1fr;
+    gap: 8px;
+    padding: 12px;
+    margin-bottom: 10px;
+    border-radius: 18px;
+  }
+  .hero-eyebrow,
+  .hero-sub,
+  .hero-stats,
+  .daily-card {
+    display: none;
+  }
+  .hero-card h1 {
+    margin: 0;
+    font-size: 20px;
+    line-height: 1.25;
+  }
+  .hero-side {
+    order: -1;
+    gap: 0;
+  }
+  .quick-card {
+    padding: 0;
+    background: transparent;
+    border: none;
+  }
+  .quick-label {
+    display: none;
+  }
+  .continue-btn {
+    padding: 8px 10px;
+  }
+  .continue-icon {
+    width: 40px;
+    height: 40px;
+    font-size: 24px;
+  }
+  .overall-bar-wrap {
+    height: 8px;
+  }
+
+  /* Toolbar: gộp gọn, bộ lọc 1 hàng cuộn ngang */
+  .toolbar {
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .search-box input {
+    padding: 10px 46px 10px 38px;
+    border-radius: 14px;
+    font-size: 16px;
+  }
+  .search-icon {
+    left: 12px;
+  }
+  .clear-btn {
+    right: 4px;
+    width: 44px;
+    height: 44px;
+    font-size: 18px;
+  }
+  .age-filters {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+    padding-bottom: 2px;
+  }
+  .age-filters::-webkit-scrollbar {
+    display: none;
+  }
+  .filter-pill {
+    flex: 0 0 auto;
+    white-space: nowrap;
+    min-height: 44px;
+    padding: 8px 12px;
+  }
+
+  /* Thẻ app gọn hơn để thấy nhiều app hơn trong một màn */
+  .apps-grid {
+    gap: 12px;
+  }
+  .app-card {
+    padding: 14px;
+    gap: 8px;
+    border-radius: 18px;
+  }
+  .app-icon-wrap {
+    width: 48px;
+    height: 48px;
+    font-size: 26px;
+    border-radius: 14px;
+  }
+  .app-card h2 {
+    font-size: 18px;
+  }
+  .app-desc {
+    display: none;
+  }
+  .app-actions .btn {
+    min-height: 44px;
+  }
+
+  /* Workspace bar: chỉ còn icon 44px, không tràn ngang, không cao thêm */
+  .workspace-bar {
+    gap: 6px;
+    padding: calc(4px + env(safe-area-inset-top, 0px)) 8px 4px;
+  }
+  .ws-left {
+    flex: 0 0 auto;
+    gap: 0;
+  }
+  .ws-title {
+    display: none;
+  }
+  .ws-right {
+    gap: 6px;
+  }
+  .ws-btn {
+    padding: 0;
+    min-width: 44px;
+    min-height: 44px;
+    font-size: 15px;
+  }
+  .ws-btn-text {
+    display: none;
+  }
+  .ws-timer {
+    padding: 4px 8px;
+    font-size: 11px;
+  }
 }

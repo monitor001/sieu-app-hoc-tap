@@ -296,7 +296,12 @@ function applyWorkspaceLockUI() {
   overlay.classList.toggle('kid-locked', locked);
   $('#wsSwitcher').hidden = locked;
   $('#wsOpenExternal').hidden = locked || isNativeCapacitor();
-  $('#wsBackBtn').textContent = locked ? '🔒 Thoát (Phụ huynh)' : '← Trang chủ';
+  const backBtn = $('#wsBackBtn');
+  backBtn.setAttribute('aria-label', locked ? 'Thoát ứng dụng (cần phụ huynh)' : 'Về trang chủ');
+  const backText = backBtn.querySelector('.ws-btn-text');
+  const backIcon = backBtn.querySelector('.ws-btn-icon');
+  if (backText) backText.textContent = locked ? 'Thoát (Phụ huynh)' : 'Trang chủ';
+  if (backIcon) backIcon.textContent = locked ? '🔒' : '←';
   const lockBtn = $('#wsLockBtn');
   if (lockBtn) {
     lockBtn.hidden = locked;
