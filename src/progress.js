@@ -241,10 +241,10 @@ export function readAllAppsProgress() {
       detail: khamPhaStars > 0 ? `${Math.min(khamPhaDone, 25)} / 25 chủ đề · ${khamPhaStars} sao` : `${Math.min(khamPhaDone, 25)} / 25 chủ đề thẻ`,
     },
     'truyen-tranh-co-tich': {
-      done: Math.min(comicDone, 16),
-      total: 16,
-      percent: Math.round((Math.min(comicDone, 16) / 16) * 100),
-      detail: `${Math.min(comicDone, 16)} / 16 truyện tranh`,
+      done: Math.min(comicDone, 100),
+      total: 100,
+      percent: Math.round((Math.min(comicDone, 100) / 100) * 100),
+      detail: `${Math.min(comicDone, 100)} / 100 truyện tranh`,
     },
   };
 
@@ -259,7 +259,7 @@ export function readAllAppsProgress() {
     + byId['chu-cai-tieng-viet'].done
     + byId['be-kham-pha-3-tuoi'].done
     + byId['truyen-tranh-co-tich'].done;
-  const structuredTotal = 15 + 25 + 100 + 12 + 9 + 45 + 20 + 48 + 29 + 25 + 16; // 344
+  const structuredTotal = 15 + 25 + 100 + 12 + 9 + 45 + 20 + 48 + 29 + 25 + 100; // 428
 
   return {
     byId,
