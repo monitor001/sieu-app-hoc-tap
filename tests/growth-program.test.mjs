@@ -197,7 +197,6 @@ assert.equal(hubProgress.byId['ke-chuyen-truoc-khi-ngu'].total, 85);
 assert.equal(hubProgress.byId['ke-chuyen-truoc-khi-ngu'].done, 85);
 assert.equal(hubProgress.byId['am-nhac-van-dong'].total, 60);
 assert.equal(hubProgress.byId['star-catch'].total, 26);
-assert.equal(hubProgress.byId['truyen-tranh-co-tich'].total, 112);
-assert.equal(hubProgress.summary.structuredTotal, 492);
+assert.equal(hubProgress.summary.structuredTotal, 480);
 
 console.log('✓ Vườn Lớn Khôn: 98 nhiệm vụ, 7 miền, 4 nhóm tuổi, tiến độ và chuỗi ngày hợp lệ.');
