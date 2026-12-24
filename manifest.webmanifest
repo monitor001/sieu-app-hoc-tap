@@ -1,7 +1,7 @@
 {
   "name": "Siêu App Học Tập Của Bé",
   "short_name": "Học Tập Bé",
-  "description": "Cổng học tập & quản lý tổng hợp 5 ứng dụng giáo dục cho trẻ em và phụ huynh.",
+  "description": "Cổng học tập & quản lý tổng hợp 12 ứng dụng giáo dục cho trẻ em và phụ huynh.",
   "start_url": "./index.html",
   "display": "standalone",
   "background_color": "#fffaf0",

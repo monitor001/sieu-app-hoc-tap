@@ -1,4 +1,4 @@
-// Gom Siêu App + bản build tĩnh của cả 5 ứng dụng con vào www/ để đóng gói Android APK offline 100%.
+// Gom Siêu App + bản build tĩnh của cả 12 ứng dụng con vào www/ để đóng gói Android APK offline 100%.
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -8,7 +8,7 @@ const root = path.resolve(__dirname, '..');
 const parentDir = path.resolve(root, '..');
 const www = path.join(root, 'www');
 
-const SKIP_DIRS = new Set(['.git', 'node_modules', '.tmp-audio', 'scripts', 'android', 'dist-apk', 'dist-web']);
+const SKIP_DIRS = new Set(['.git', 'node_modules', '.tmp-audio', 'scripts', 'android', 'dist-apk', 'dist-web', 'docs', 'generated-images']);
 
 function copyDir(src, dest) {
   if (!fs.existsSync(src)) {
@@ -39,7 +39,7 @@ if (fs.existsSync(path.join(root, 'assets'))) {
   copyDir(path.join(root, 'assets'), path.join(www, 'assets'));
 }
 
-// 2. Copy 11 ứng dụng con vào www/app/<slug>/
+// 2. Copy 12 ứng dụng con vào www/app/<slug>/
 const targets = [
   { slug: 'be-gau', src: path.join(parentDir, 'APP Be Gau Loi Hay', 'www') },
   { slug: 'be-mit', src: path.join(parentDir, 'APP Be Mit Qua Pho', 'www') },
@@ -52,6 +52,7 @@ const targets = [
   { slug: 'am-nhac-van-dong', src: path.join(parentDir, 'APP Am Nhac Va Van Dong') },
   { slug: 'chu-cai-tieng-viet', src: path.join(parentDir, 'APP Chu Cai Tieng Viet') },
   { slug: 'be-kham-pha-3-tuoi', src: path.join(parentDir, 'APP Be Kham Pha 3 Tuoi') },
+  { slug: 'truyen-tranh-co-tich', src: path.join(parentDir, 'APP Truyen Tranh Co Tich') },
 ];
 
 for (const t of targets) {
@@ -70,4 +71,4 @@ function dirSize(dir) {
   return total;
 }
 const mb = (dirSize(www) / 1048576).toFixed(1);
-console.log(`www/ ready (${mb} MB total, 11 offline apps bundled)`);
+console.log(`www/ ready (${mb} MB total, 12 offline apps bundled)`);

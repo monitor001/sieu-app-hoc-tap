@@ -89,9 +89,9 @@ function renderTopbar() {
 
   const badge = $('#envBadge');
   if (isNativeCapacitor()) {
-    badge.textContent = 'ANDROID APK OFFLINE · 11 ỨNG DỤNG TRONG 1';
+    badge.textContent = 'ANDROID APK OFFLINE · 12 ỨNG DỤNG TRONG 1';
   } else if (isLocalHub()) {
-    badge.textContent = 'CHẾ ĐỘ MÁY CỤC BỘ · ĐỒNG BỘ 11 ỨNG DỤNG';
+    badge.textContent = 'CHẾ ĐỘ MÁY CỤC BỘ · ĐỒNG BỘ 12 ỨNG DỤNG';
   } else {
     badge.textContent = 'HỆ SINH THÁI HỌC TẬP OFFLINE & AN TOÀN';
   }
@@ -470,7 +470,7 @@ document.addEventListener('click', (e) => {
     } catch { /* ignore */ }
     const msg = $('#audioRateSavedMsg');
     if (msg) {
-      msg.textContent = `Đã áp dụng tốc độ ${rate}x cho cả 11 ứng dụng!`;
+      msg.textContent = `Đã áp dụng tốc độ ${rate}x cho cả 12 ứng dụng!`;
       window.setTimeout(() => { msg.textContent = ''; }, 2500);
     }
   }

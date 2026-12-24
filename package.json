@@ -1,7 +1,7 @@
 {
   "name": "sieu-app-hoc-tap",
   "version": "1.0.0",
-  "description": "Siêu App Học Tập & Quản Lý Cho Bé — Tổng hợp 5 ứng dụng giáo dục offline (Web/PWA & Android APK)",
+  "description": "Siêu App Học Tập & Quản Lý Cho Bé — Tổng hợp 12 ứng dụng giáo dục offline (Web/PWA & Android APK)",
   "private": true,
   "type": "module",
   "scripts": {

@@ -1,4 +1,4 @@
-// Danh mục 11 ứng dụng trong hệ sinh thái "APP chung" (sắp xếp theo độ tuổi từ nhỏ đến lớn)
+// Danh mục 12 ứng dụng trong hệ sinh thái "APP chung" (sắp xếp theo độ tuổi từ nhỏ đến lớn)
 // Tự động chọn URL cùng origin khi chạy trên GitHub Pages hoặc server local (serve.mjs).
 
 export function isNativeCapacitor() {
@@ -244,6 +244,27 @@ export const APPS = [
     localPath: '/app/be-mit/',
     pagesUrl: 'https://monitor001.github.io/be-mit-qua-pho/',
     repoUrl: 'https://github.com/monitor001/be-mit-qua-pho',
+  },
+  {
+    id: 'truyen-tranh-co-tich',
+    name: 'Truyện Tranh Cổ Tích',
+    shortName: 'Truyện tranh',
+    tagline: '16 truyện tranh lật trang, giọng kể theo nhân vật',
+    description: 'Sách tranh lật trang 3D với 16 truyện, 142 trang minh họa AI, giọng đọc tiếng Việt theo từng nhân vật, chế độ đọc thủ công/tự động và tốc độ đọc chung.',
+    icon: '📚',
+    accent: '#e05a3a',
+    accentSoft: '#fff1e6',
+    badge: 'Mọi độ tuổi · 16 truyện',
+    category: 'story',
+    categoryLabel: 'Truyện tranh & Cổ tích',
+    ages: ['0-3', '3-5', '6-8', '8-11'],
+    ageLabel: 'Mọi độ tuổi',
+    totalItems: 16,
+    unitLabel: 'truyện tranh',
+    keywords: ['truyện tranh', 'cổ tích', 'truyện chữ', 'sách tranh', 'lật trang', 'giọng đọc', 'nhân vật', 'tốc độ đọc', 'mọi độ tuổi'],
+    localPath: '/app/truyen-tranh-co-tich/',
+    pagesUrl: 'https://monitor001.github.io/truyen-tranh-co-tich/',
+    repoUrl: 'https://github.com/monitor001/truyen-tranh-co-tich',
   },
 ];
 

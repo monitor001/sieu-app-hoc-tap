@@ -1,4 +1,4 @@
-// Đọc và đồng bộ tiến độ thực tế từ localStorage của cả 11 ứng dụng (cùng origin)
+// Đọc và đồng bộ tiến độ thực tế từ localStorage của cả 12 ứng dụng (cùng origin)
 // + lưu cấu hình Siêu App (hồ sơ bé, app đang ẩn, lịch sử mở gần đây).
 
 export const HUB_SETTINGS_KEY = 'sieu-app-hoc-tap-settings-v1';
@@ -15,6 +15,7 @@ export const APP_STORAGE_KEYS = {
   musicYoga: 'am-nhac-van-dong-v1',
   vietAlphabet: 'chu-cai-tieng-viet-v1',
   khamPha3t: 'be-kham-pha-3t-v1',
+  comic: 'truyen-tranh-co-tich-v1',
 };
 
 const ART_KIDS_IDS = [
@@ -166,6 +167,11 @@ export function readAllAppsProgress() {
     : 0;
   const khamPhaStars = Number(khamPhaRaw?.stars) || 0;
 
+  const comicRaw = safeReadJson(APP_STORAGE_KEYS.comic);
+  const comicDone = Array.isArray(comicRaw?.completedStoryIds)
+    ? new Set(comicRaw.completedStoryIds).size
+    : 0;
+
   const byId = {
     'be-gau-loi-hay': {
       done: Math.min(beGauDone, 15),
@@ -234,6 +240,12 @@ export function readAllAppsProgress() {
       percent: Math.round((Math.min(khamPhaDone, 25) / 25) * 100),
       detail: khamPhaStars > 0 ? `${Math.min(khamPhaDone, 25)} / 25 chủ đề · ${khamPhaStars} sao` : `${Math.min(khamPhaDone, 25)} / 25 chủ đề thẻ`,
     },
+    'truyen-tranh-co-tich': {
+      done: Math.min(comicDone, 16),
+      total: 16,
+      percent: Math.round((Math.min(comicDone, 16) / 16) * 100),
+      detail: `${Math.min(comicDone, 16)} / 16 truyện tranh`,
+    },
   };
 
   const structuredDone = byId['be-gau-loi-hay'].done
@@ -245,8 +257,9 @@ export function readAllAppsProgress() {
     + byId['ke-chuyen-theo-tranh'].done
     + byId['am-nhac-van-dong'].done
     + byId['chu-cai-tieng-viet'].done
-    + byId['be-kham-pha-3-tuoi'].done;
-  const structuredTotal = 15 + 25 + 100 + 12 + 9 + 45 + 20 + 48 + 29 + 25; // 328
+    + byId['be-kham-pha-3-tuoi'].done
+    + byId['truyen-tranh-co-tich'].done;
+  const structuredTotal = 15 + 25 + 100 + 12 + 9 + 45 + 20 + 48 + 29 + 25 + 16; // 344
 
   return {
     byId,
