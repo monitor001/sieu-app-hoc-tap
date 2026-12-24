@@ -6,7 +6,7 @@ import path from 'node:path';
 
 const EDGE = 'C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe';
 const PORT = 9341;
-const BASE = 'http://127.0.0.1:5180/';
+const BASE = process.env.HUB_BASE || 'http://127.0.0.1:5180/';
 const profile = fs.mkdtempSync(path.join(os.tmpdir(), 'edge-sieu-comic-'));
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const edge = spawn(EDGE, ['--headless=new', `--remote-debugging-port=${PORT}`, `--user-data-dir=${profile}`, '--no-first-run', '--disable-gpu', '--hide-scrollbars', '--window-size=1200,900', 'about:blank'], { stdio: 'ignore' });

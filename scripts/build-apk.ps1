@@ -1,4 +1,4 @@
-﻿# Build APK Siêu App Bé Học (tích hợp offline cả 5 ứng dụng)
+# Build APK Siêu App Bé Học (tích hợp offline cả 12 ứng dụng)
 $ErrorActionPreference = "Stop"
 $root = Split-Path -Parent $PSScriptRoot
 Set-Location $root
