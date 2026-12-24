@@ -11,7 +11,7 @@
   <meta name="apple-mobile-web-app-title" content="Siêu App Bé Học" />
   <link rel="icon" href="./icon.svg" type="image/svg+xml" />
   <link rel="manifest" href="./manifest.webmanifest" />
-  <link rel="stylesheet" href="./styles.css?v=18" />
+  <link rel="stylesheet" href="./styles.css?v=20" />
   <title>Siêu App Học Tập &amp; Quản Lý Cho Bé</title>
 </head>
 <body>
@@ -28,7 +28,7 @@
         <span class="brand-logo" aria-hidden="true">🌟</span>
         <span class="brand-text">
           <strong>Siêu App Bé Học</strong>
-          <small>12 ứng dụng · 1 nơi quản lý</small>
+          <small>12 ứng dụng · 1 lộ trình toàn diện</small>
         </span>
       </button>
 
@@ -48,7 +48,7 @@
         </button>
         <div class="progress-pill" id="topProgressPill" title="Tổng tiến độ học tập">
           <span aria-hidden="true">🏆</span>
-          <span id="topProgressText">0/319</span>
+          <span id="topProgressText">0/480</span>
         </div>
       </div>
     </div>
@@ -62,12 +62,12 @@
           <p class="hero-eyebrow" id="envBadge">HỆ SINH THÁI HỌC TẬP OFFLINE &amp; AN TOÀN</p>
           <h1 id="heroHeading">Chào bé! Hôm nay mình <span class="accent-word">học gì nào?</span></h1>
           <p class="hero-sub">
-      Tổng hợp 12 ứng dụng rèn kỹ năng sống, an toàn sinh hoạt &amp; giao thông, tráo thẻ khám phá 3 tuổi, truyện ru ngủ, kể chuyện theo tranh, truyện tranh cổ tích, âm nhạc thể dục, 29 chữ cái tiếng Việt, nghệ thuật và trò chơi tư duy — có giọng đọc tiếng Việt VieNeu-TTS.
+      Tổng hợp 12 ứng dụng rèn kỹ năng sống, an toàn sinh hoạt &amp; giao thông, tráo thẻ khám phá 3 tuổi, truyện ru ngủ, kể chuyện theo tranh, truyện tranh cổ tích, âm nhạc thể dục, 29 chữ cái tiếng Việt, nghệ thuật và trò chơi tư duy — có giọng đọc tiếng Việt VieNeu-TTS — cùng chương trình <strong>Vườn Lớn Khôn</strong> cân bằng 7 miền phát triển.
           </p>
 
           <div class="hero-stats">
             <div class="stat-box">
-              <strong id="statDone">0 / 319</strong>
+              <strong id="statDone">0 / 480</strong>
               <span>bài &amp; trò đã xong</span>
             </div>
             <div class="stat-box">
@@ -79,7 +79,7 @@
               <span>sao đồng hành</span>
             </div>
             <div class="stat-box">
-              <strong id="statGames">0 / 22</strong>
+              <strong id="statGames">0 / 26</strong>
               <span>mini-game kỷ lục</span>
             </div>
           </div>
@@ -100,6 +100,9 @@
           </div>
         </aside>
       </div>
+
+      <!-- Chương trình phát triển toàn diện 7 miền -->
+      <section id="growthCard" class="growth-card" aria-labelledby="growthCardTitle"></section>
 
       <!-- Bộ lọc & Tìm kiếm -->
       <div class="toolbar" role="region" aria-label="Tìm kiếm và lọc ứng dụng">
@@ -223,6 +226,9 @@
         </article>
       </div>
 
+      <!-- Cân bằng phát triển 7 miền -->
+      <article id="growthParentPanel" class="panel-card full-width growth-parent-panel" hidden></article>
+
       <!-- Bảng tiến độ chi tiết 5 app -->
       <article class="panel-card full-width">
         <div class="panel-head-row">
@@ -233,6 +239,18 @@
       </article>
     </section>
   </main>
+
+  <!-- ==================== CHƯƠNG TRÌNH VƯỜN LỚN KHÔN ==================== -->
+  <div id="growthOverlay" class="growth-overlay" hidden role="dialog" aria-modal="true" aria-labelledby="growthOverlayTitle">
+    <div class="growth-shell">
+      <header class="growth-topbar">
+        <button id="growthBackBtn" class="growth-back-btn" type="button">← Đóng</button>
+        <strong id="growthOverlayTitle" class="growth-overlay-title">🌱 Vườn Lớn Khôn</strong>
+        <div id="growthBandPills" class="growth-band-pills" role="group" aria-label="Chọn nhóm tuổi"></div>
+      </header>
+      <div id="growthContent" class="growth-content"></div>
+    </div>
+  </div>
 
   <!-- ==================== TRÌNH CHẠY NHÚNG (EMBEDDED WORKSPACE) ==================== -->
   <div id="workspaceOverlay" class="workspace-overlay" hidden role="dialog" aria-modal="true" aria-label="Không gian học tập">
@@ -284,6 +302,6 @@
     </div>
   </div>
 
-  <script type="module" src="./src/app.js?v=19"></script>
+  <script type="module" src="./src/app.js?v=21"></script>
 </body>
 </html>

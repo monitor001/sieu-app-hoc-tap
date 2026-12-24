@@ -102,7 +102,7 @@ function countStarCatchPlayed() {
         if (!Number.isNaN(val) && val > 0) count += 1;
       }
     }
-    return Math.min(count, 22);
+    return Math.min(count, 26);
   } catch {
     return 0;
   }
@@ -206,15 +206,15 @@ export function readAllAppsProgress() {
     },
     'star-catch': {
       done: starCatchPlayed,
-      total: 22,
-      percent: Math.round((starCatchPlayed / 22) * 100),
-      detail: starCatchPlayed > 0 ? `${starCatchPlayed} / 22 trò có điểm kỷ lục` : '22 mini-game sẵn sàng',
+      total: 26,
+      percent: Math.round((starCatchPlayed / 26) * 100),
+      detail: starCatchPlayed > 0 ? `${starCatchPlayed} / 26 trò có điểm kỷ lục` : '26 mini-game sẵn sàng',
     },
     'ke-chuyen-truoc-khi-ngu': {
-      done: Math.min(bedtimeDone, 45),
-      total: 45,
-      percent: Math.round((Math.min(bedtimeDone, 45) / 45) * 100),
-      detail: `${Math.min(bedtimeDone, 45)} / 45 truyện ru ngủ`,
+      done: Math.min(bedtimeDone, 85),
+      total: 85,
+      percent: Math.round((Math.min(bedtimeDone, 85) / 85) * 100),
+      detail: `${Math.min(bedtimeDone, 85)} / 85 truyện ru ngủ`,
     },
     'ke-chuyen-theo-tranh': {
       done: Math.min(pictureDone, 20),
@@ -223,10 +223,10 @@ export function readAllAppsProgress() {
       detail: `${Math.min(pictureDone, 20)} / 20 bộ tranh · ${pictureStars} sao`,
     },
     'am-nhac-van-dong': {
-      done: Math.min(musicDone, 48),
-      total: 48,
-      percent: Math.round((Math.min(musicDone, 48) / 48) * 100),
-      detail: `${Math.min(musicDone, 48)} / 48 bài nhạc, thể dục & tự lập`,
+      done: Math.min(musicDone, 60),
+      total: 60,
+      percent: Math.round((Math.min(musicDone, 60) / 60) * 100),
+      detail: `${Math.min(musicDone, 60)} / 60 bài nhạc, vận động & tự chăm sóc`,
     },
     'chu-cai-tieng-viet': {
       done: Math.min(alphaDone, 29),
@@ -259,7 +259,7 @@ export function readAllAppsProgress() {
     + byId['chu-cai-tieng-viet'].done
     + byId['be-kham-pha-3-tuoi'].done
     + byId['truyen-tranh-co-tich'].done;
-  const structuredTotal = 15 + 25 + 100 + 12 + 9 + 45 + 20 + 48 + 29 + 25 + 100; // 428
+  const structuredTotal = 15 + 25 + 100 + 12 + 9 + 85 + 20 + 60 + 29 + 25 + 100; // 480
 
   return {
     byId,

@@ -1,4 +1,5 @@
 import { AGE_FILTERS, APPS, isLocalHub, isNativeCapacitor, resolveAppUrl } from './apps-registry.js';
+import { createGrowthProgram } from './growth.js';
 import {
   exportAllDataSnapshot,
   importAllDataSnapshot,
@@ -37,6 +38,8 @@ const state = {
     intervalId: null,
   },
 };
+
+let growth = null;
 
 if (state.settings.childAgeGroup && state.settings.childAgeGroup !== 'all') {
   state.ageFilter = state.settings.childAgeGroup;
@@ -108,7 +111,7 @@ function renderHero() {
   $('#statDone').textContent = `${s.structuredDone} / ${s.structuredTotal}`;
   $('#statPercent').textContent = `${s.structuredPercent}%`;
   $('#statStars').textContent = `${s.totalStars} ⭐`;
-  $('#statGames').textContent = `${s.starCatchPlayed} / 22`;
+  $('#statGames').textContent = `${s.starCatchPlayed} / 26`;
   $('#overallBarFill').style.width = `${s.structuredPercent}%`;
 
   // Continue card
@@ -127,28 +130,29 @@ function renderHero() {
     </button>
   `;
 
-  // Daily plan (3 suggested steps)
-  const picks = ['be-gau-loi-hay', 'khong-ai-hoan-hao-unicef', 'art-kids']
-    .map((id) => APPS.find((a) => a.id === id))
-    .filter((a) => a && !hidden.has(a.id));
-
-  const dailyLabels = {
-    'be-gau-loi-hay': '1 bài kỹ năng sống',
-    'khong-ai-hoan-hao-unicef': 'Nghe 1 truyện đồng hành',
-    'art-kids': '1 trò vẽ / tô màu sáng tạo',
-  };
-
-  $('#dailyPlanBody').innerHTML = picks.length
-    ? picks
-        .map(
-          (app) => `
-        <button class="daily-item" data-launch="${app.id}" type="button">
-          <span>${app.icon} ${dailyLabels[app.id] || app.shortName}</span>
+  // Gợi ý hôm nay: 1 nhiệm vụ Vườn Lớn Khôn + tối đa 2 app ở miền còn mỏng.
+  const growthPlan = growth?.getDailyPlan?.() || [];
+  const dailyItems = growthPlan.map((item) => {
+    if (item.type === 'mission') {
+      return `
+        <button class="daily-item daily-item-growth" data-growth-open="${item.mission.id}" type="button">
+          <span>🌱 Nhiệm vụ ngày ${item.mission.day}: ${escapeHtml(item.mission.title)}</span>
           <span aria-hidden="true">Mở →</span>
-        </button>`,
-        )
-        .join('')
-    : `<p class="muted-note" style="margin:0">Hãy bật ít nhất 1 ứng dụng trong tab Quản Lý.</p>`;
+        </button>`;
+    }
+    if (item.type === 'app' && item.app && !hidden.has(item.app.id)) {
+      return `
+        <button class="daily-item" data-launch="${item.app.id}" type="button">
+          <span>${item.app.icon} Luyện thêm: ${escapeHtml(item.app.shortName)}</span>
+          <span aria-hidden="true">Mở →</span>
+        </button>`;
+    }
+    return '';
+  }).filter(Boolean);
+
+  $('#dailyPlanBody').innerHTML = dailyItems.length
+    ? dailyItems.join('')
+    : `<p class="muted-note" style="margin:0">Bật ít nhất 1 ứng dụng trong tab Quản Lý để nhận gợi ý luyện tập.</p>`;
 }
 
 function renderAgeFilters() {
@@ -390,6 +394,7 @@ function renderAll() {
   renderAgeFilters();
   renderAppsGrid();
   renderParentView();
+  growth?.render();
 }
 
 // Event bindings
@@ -436,6 +441,12 @@ $('#resetFilterBtn').addEventListener('click', () => {
 });
 
 document.addEventListener('click', (e) => {
+  const growthOpenBtn = e.target.closest('[data-open-growth], [data-growth-open]');
+  if (growthOpenBtn) {
+    if (growthOpenBtn.dataset.growthOpen) growth.openMission(growthOpenBtn.dataset.growthOpen);
+    else growth.open();
+    return;
+  }
   const launchBtn = e.target.closest('[data-launch]');
   if (launchBtn) {
     openWorkspace(launchBtn.dataset.launch);
@@ -444,6 +455,7 @@ document.addEventListener('click', (e) => {
   const ageBtn = e.target.closest('[data-age]');
   if (ageBtn) {
     state.ageFilter = ageBtn.dataset.age;
+    growth?.syncAgeFilter(state.ageFilter);
     renderAgeFilters();
     renderAppsGrid();
     return;
@@ -498,6 +510,7 @@ $('#saveProfileBtn').addEventListener('click', () => {
   state.settings.childAgeGroup = $('#childAgeSelect').value;
   state.ageFilter = state.settings.childAgeGroup;
   saveHubSettings(state.settings);
+  growth?.syncAgeFilter(state.ageFilter);
   renderAll();
   $('#profileSavedMsg').textContent = 'Đã lưu hồ sơ của bé!';
   window.setTimeout(() => { $('#profileSavedMsg').textContent = ''; }, 2500);
@@ -574,6 +587,10 @@ window.addEventListener('keydown', (e) => {
       $('#parentGateOverlay').hidden = true;
       return;
     }
+    if (growth?.isOpen()) {
+      growth.back();
+      return;
+    }
     if (state.activeAppId) requestCloseWorkspace();
   }
 });
@@ -583,6 +600,10 @@ try {
   window.Capacitor?.Plugins?.App?.addListener?.('backButton', () => {
     if (!$('#breakOverlay').hidden) {
       $('#breakOverlay').hidden = true;
+      return;
+    }
+    if (growth?.isOpen()) {
+      growth.back();
       return;
     }
     if (state.activeAppId) {
@@ -748,4 +769,14 @@ $('#parentGateCancelBtn')?.addEventListener('click', () => {
 
 renderAudioRateUI();
 renderKidLockUI();
+
+growth = createGrowthProgram({
+  getSettings: () => state.settings,
+  getAgeFilter: () => state.ageFilter,
+  isAppHidden: (appId) => new Set(state.settings.hiddenAppIds).has(appId),
+  getAppInfo: (appId) => APPS.find((app) => app.id === appId) || null,
+  onProgressChange: () => refreshProgress(),
+  onOpenApp: (appId) => openWorkspace(appId),
+});
+
 renderAll();
