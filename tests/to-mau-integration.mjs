@@ -160,7 +160,7 @@ async function main() {
       await waitFor(() => evalJS(`(() => {
         const f = document.getElementById('wsFrame');
         try {
-      return f.contentDocument && f.contentDocument.readyState === 'complete' && f.contentDocument.querySelectorAll('.page-card').length === 201;
+      return f.contentDocument && f.contentDocument.readyState === 'complete' && f.contentDocument.querySelectorAll('.page-card').length === 202;
         } catch (e) { return false; }
       })()`));
       const r = await evalJS(`(() => {
@@ -174,7 +174,7 @@ async function main() {
       })()`);
       if (r.overlayHidden) throw new Error('workspace overlay hidden');
       if (!r.title.includes('APP Tô màu')) throw new Error('iframe title=' + r.title);
-      if (r.cards !== 201) throw new Error('iframe cards=' + r.cards);
+      if (r.cards !== 202) throw new Error('iframe cards=' + r.cards);
       return `${r.title} (${r.cards} cards)`;
     });
 
