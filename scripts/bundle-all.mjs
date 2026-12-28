@@ -1,4 +1,4 @@
-// Gom Siêu App + bản build tĩnh của cả 12 ứng dụng con vào www/ để đóng gói Android APK offline 100%.
+// Gom Siêu App + bản build tĩnh của cả 13 ứng dụng con vào www/ để đóng gói Android APK offline 100%.
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -39,13 +39,14 @@ if (fs.existsSync(path.join(root, 'assets'))) {
   copyDir(path.join(root, 'assets'), path.join(www, 'assets'));
 }
 
-// 2. Copy 12 ứng dụng con vào www/app/<slug>/
+// 2. Copy 13 ứng dụng con vào www/app/<slug>/
 const targets = [
   { slug: 'be-gau', src: path.join(parentDir, 'APP Be Gau Loi Hay', 'www') },
   { slug: 'be-mit', src: path.join(parentDir, 'APP Be Mit Qua Pho', 'www') },
   { slug: 'be-gau-an-toan', src: path.join(parentDir, 'APP Be Gau An Toan') },
   { slug: 'unicef', src: path.join(parentDir, 'APP Khong hoan hao Unicef', 'dist') },
   { slug: 'art-kids', src: path.join(parentDir, 'APP art-kids') },
+  { slug: 'to-mau', src: path.join(parentDir, 'APP To mau') },
   { slug: 'star-catch', src: path.join(parentDir, 'APP star-catch') },
   { slug: 'ke-chuyen-ngu', src: path.join(parentDir, 'APP Ke Chuyen Truoc Khi Ngu') },
   { slug: 'ke-chuyen-tranh', src: path.join(parentDir, 'APP Ke Chuyen Theo Tranh') },
@@ -71,4 +72,4 @@ function dirSize(dir) {
   return total;
 }
 const mb = (dirSize(www) / 1048576).toFixed(1);
-console.log(`www/ ready (${mb} MB total, 12 offline apps bundled)`);
+console.log(`www/ ready (${mb} MB total, 13 offline apps bundled)`);

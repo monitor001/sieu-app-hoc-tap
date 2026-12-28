@@ -1,4 +1,4 @@
-// Server chạy local cho Siêu App + cả 12 ứng dụng con trên cùng 1 origin (chia sẻ localStorage).
+// Server chạy local cho Siêu App + cả 13 ứng dụng con trên cùng 1 origin (chia sẻ localStorage).
 // Chạy: node serve.mjs  →  mở http://127.0.0.1:5180/
 import fs from 'node:fs';
 import http from 'node:http';
@@ -15,6 +15,7 @@ const MOUNTS = [
   ['/app/be-gau-an-toan', path.join(parentDir, 'APP Be Gau An Toan')],
   ['/app/unicef', path.join(parentDir, 'APP Khong hoan hao Unicef', 'dist')],
   ['/app/art-kids', path.join(parentDir, 'APP art-kids')],
+  ['/app/to-mau', path.join(parentDir, 'APP To mau')],
   ['/app/star-catch', path.join(parentDir, 'APP star-catch')],
   ['/app/ke-chuyen-ngu', path.join(parentDir, 'APP Ke Chuyen Truoc Khi Ngu')],
   ['/app/ke-chuyen-tranh', path.join(parentDir, 'APP Ke Chuyen Theo Tranh')],

@@ -1,4 +1,4 @@
-// Danh mục 12 ứng dụng trong hệ sinh thái "APP chung" (sắp xếp theo độ tuổi từ nhỏ đến lớn)
+// Danh mục 13 ứng dụng trong hệ sinh thái "APP chung" (sắp xếp theo độ tuổi từ nhỏ đến lớn)
 // Tự động chọn URL cùng origin khi chạy trên GitHub Pages hoặc server local (serve.mjs).
 
 export function isNativeCapacitor() {
@@ -160,6 +160,27 @@ export const APPS = [
     localPath: '/app/art-kids/',
     pagesUrl: 'https://monitor001.github.io/art-kids/',
     repoUrl: 'https://github.com/monitor001/art-kids',
+  },
+  {
+    id: 'to-mau',
+    name: 'APP Tô màu',
+    shortName: 'Tô màu',
+    tagline: '101 tranh tô màu, mẫu màu lớn & cọ vẽ cho bé 2–5 tuổi',
+    description: '101 tranh tô màu thuộc 19 chủ đề (77 tranh AI FLUX + 24 tranh Openclipart), tô màu bằng cách chạm, cọ vẽ tự do, 16 màu, mẫu màu lớn trong góc ảnh, lưu tranh và theo dõi tiến độ.',
+    icon: '🖍️',
+    accent: '#f97316',
+    accentSoft: '#ffedd5',
+    badge: '101 tranh · 19 chủ đề',
+    category: 'art',
+    categoryLabel: 'Tô màu & Sáng tạo',
+    ages: ['0-3', '3-5'],
+    ageLabel: '2–5 tuổi',
+    totalItems: 101,
+    unitLabel: 'tranh tô màu',
+    keywords: ['tô màu', 'tranh tô màu', 'vẽ', 'cọ vẽ', 'mẫu màu', 'sáng tạo', 'trẻ 2-5', 'tô màu online', 'app tô màu'],
+    localPath: '/app/to-mau/',
+    pagesUrl: 'https://monitor001.github.io/app-to-mau/',
+    repoUrl: 'https://github.com/monitor001/app-to-mau',
   },
   {
     id: 'star-catch',

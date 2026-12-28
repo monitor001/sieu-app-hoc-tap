@@ -1,4 +1,4 @@
-// Đọc và đồng bộ tiến độ thực tế từ localStorage của cả 12 ứng dụng (cùng origin)
+// Đọc và đồng bộ tiến độ thực tế từ localStorage của cả 13 ứng dụng (cùng origin)
 // + lưu cấu hình Siêu App (hồ sơ bé, app đang ẩn, lịch sử mở gần đây).
 
 export const HUB_SETTINGS_KEY = 'sieu-app-hoc-tap-settings-v1';
@@ -10,6 +10,7 @@ export const APP_STORAGE_KEYS = {
   beGauAnToan: 'be-gau-an-toan:v1',
   unicef: 'khong_ai_hoan_hao_unicef_v1',
   artKids: 'art-kids-games-v1',
+  toMau: 'app-to-mau-done-v1',
   bedtime: 'ke-chuyen-truoc-khi-ngu-v1',
   pictureStory: 'ke-chuyen-theo-tranh-v1',
   musicYoga: 'am-nhac-van-dong-v1',
@@ -138,6 +139,9 @@ export function readAllAppsProgress() {
     ? ART_KIDS_IDS.filter((id) => Boolean(artRaw[id])).length
     : 0;
 
+  const toMauRaw = safeReadJson(APP_STORAGE_KEYS.toMau);
+  const toMauDone = Array.isArray(toMauRaw) ? new Set(toMauRaw).size : 0;
+
   const starCatchPlayed = countStarCatchPlayed();
 
   const bedtimeRaw = safeReadJson(APP_STORAGE_KEYS.bedtime);
@@ -204,6 +208,12 @@ export function readAllAppsProgress() {
       percent: Math.round((Math.min(artDone, 9) / 9) * 100),
       detail: `${Math.min(artDone, 9)} / 9 trò sáng tạo`,
     },
+    'to-mau': {
+      done: Math.min(toMauDone, 101),
+      total: 101,
+      percent: Math.round((Math.min(toMauDone, 101) / 101) * 100),
+      detail: `${Math.min(toMauDone, 101)} / 101 tranh tô màu`,
+    },
     'star-catch': {
       done: starCatchPlayed,
       total: 26,
@@ -253,13 +263,14 @@ export function readAllAppsProgress() {
     + byId['be-gau-an-toan'].done
     + byId['khong-ai-hoan-hao-unicef'].done
     + byId['art-kids'].done
+    + byId['to-mau'].done
     + byId['ke-chuyen-truoc-khi-ngu'].done
     + byId['ke-chuyen-theo-tranh'].done
     + byId['am-nhac-van-dong'].done
     + byId['chu-cai-tieng-viet'].done
     + byId['be-kham-pha-3-tuoi'].done
     + byId['truyen-tranh-co-tich'].done;
-  const structuredTotal = 15 + 25 + 100 + 12 + 9 + 85 + 20 + 60 + 29 + 25 + 100; // 480
+  const structuredTotal = 15 + 25 + 100 + 12 + 9 + 101 + 85 + 20 + 60 + 29 + 25 + 100; // 581
 
   return {
     byId,

@@ -1,5 +1,5 @@
 // Tiến độ riêng của chương trình "Vườn Lớn Khôn".
-// Tách khỏi tiến độ của 12 ứng dụng con để không làm thay đổi dữ liệu cũ.
+// Tách khỏi tiến độ của 13 ứng dụng con để không làm thay đổi dữ liệu cũ.
 
 import {
   AGE_TRACKS,

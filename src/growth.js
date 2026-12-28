@@ -1,5 +1,5 @@
 // Giao diện chương trình "Vườn Lớn Khôn" trong Siêu App.
-// Chương trình là một lớp lộ trình nằm trên 12 ứng dụng, không thay đổi dữ liệu
+// Chương trình là một lớp lộ trình nằm trên 13 ứng dụng, không thay đổi dữ liệu
 // tiến độ hiện có của các ứng dụng con.
 
 import {
