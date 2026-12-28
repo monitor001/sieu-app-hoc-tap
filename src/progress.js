@@ -209,10 +209,10 @@ export function readAllAppsProgress() {
       detail: `${Math.min(artDone, 9)} / 9 trò sáng tạo`,
     },
     'to-mau': {
-      done: Math.min(toMauDone, 101),
-      total: 101,
-      percent: Math.round((Math.min(toMauDone, 101) / 101) * 100),
-      detail: `${Math.min(toMauDone, 101)} / 101 tranh tô màu`,
+      done: Math.min(toMauDone, 201),
+      total: 201,
+      percent: Math.round((Math.min(toMauDone, 201) / 201) * 100),
+      detail: `${Math.min(toMauDone, 201)} / 201 tranh tô màu`,
     },
     'star-catch': {
       done: starCatchPlayed,
@@ -270,7 +270,7 @@ export function readAllAppsProgress() {
     + byId['chu-cai-tieng-viet'].done
     + byId['be-kham-pha-3-tuoi'].done
     + byId['truyen-tranh-co-tich'].done;
-  const structuredTotal = 15 + 25 + 100 + 12 + 9 + 101 + 85 + 20 + 60 + 29 + 25 + 100; // 581
+  const structuredTotal = 15 + 25 + 100 + 12 + 9 + 201 + 85 + 20 + 60 + 29 + 25 + 100; // 681
 
   return {
     byId,

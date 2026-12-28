@@ -16,7 +16,7 @@ Một ứng dụng duy nhất gom cả **13 ứng dụng giáo dục** trong h�
 10. **29 Chữ Cái Tiếng Việt** (`4–6 tuổi`) — 29 chữ cái chuẩn có dấu (Ă, Â, Đ, Ê, Ô, Ơ, Ư) phát âm VieNeu-TTS, tập tô nét chấm và ghép vần 5 thanh điệu.
 11. **Bé Khám Phá 3 Tuổi** (`2–4 tuổi`) — 25 chủ đề tráo thẻ tiếng Việt (663 thẻ, gồm 634 ảnh minh họa chân thực và 29 hình SVG gốc), 5 trò chơi nhận biết không cần biết chữ và 88 âm thanh quanh bé với giọng đọc VieNeu-TTS offline.
 12. **Truyện Tranh Cổ Tích** (`Mọi độ tuổi`) — 100 truyện tranh lật trang 3D, 814 trang minh họa AI, giọng kể và giọng nhân vật VieNeu-TTS offline, chế độ đọc thủ công/tự động, tốc độ đọc chung, in A5/A4 (2 trang A5 mỗi tờ A4 hoặc gấp A4 thành sách A5), theo dõi tiến độ đọc trong Siêu App.
-13. **APP Tô màu** (`2–5 tuổi`) — 101 tranh tô màu (77 tranh AI FLUX + 24 tranh Openclipart), tô màu bằng cách chạm, cọ vẽ tự do, 16 màu, mẫu màu lớn trong góc ảnh, lưu tranh & theo dõi tiến độ.
+13. **APP Tô màu** (`2–5 tuổi`) — 201 tranh tô màu (177 tranh AI FLUX + 24 tranh Openclipart) thuộc 20 chủ đề, tô màu bằng cách chạm, cọ vẽ tự do, 16 màu, mẫu màu lớn, lưu tranh & theo dõi tiến độ.
 
 ## Chương trình Vườn Lớn Khôn (bổ sung mới)
 
@@ -58,7 +58,7 @@ npm test
 # tiến độ, chuỗi ngày và dữ liệu localStorage hợp lệ.
 
 node tests/to-mau-integration.mjs
-# Kiểm tra APP Tô màu đã có trong Siêu App, mở được trong workspace và tải đủ 101 tranh.
+# Kiểm tra APP Tô màu đã có trong Siêu App, mở được trong workspace và tải đủ 201 tranh.
 # Kiểm tra bản GitHub Pages:
 # BASE_URL=https://monitor001.github.io/sieu-app-hoc-tap/ node tests/to-mau-integration.mjs
 ```
