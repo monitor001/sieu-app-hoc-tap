@@ -250,7 +250,7 @@ export const APPS = [
     name: 'Truyện Tranh Cổ Tích',
     shortName: 'Truyện tranh',
     tagline: '100 truyện tranh lật trang, in A5/A4, giọng kể theo nhân vật',
-    description: 'Sách tranh lật trang 3D với 100 truyện, 814 trang minh họa AI, giọng đọc tiếng Việt (có tách giọng nhân vật ở 15 truyện), chế độ đọc thủ công/tự động, tốc độ đọc chung và in A5/A4 (2 trang A5 mỗi tờ A4).',
+    description: 'Sách tranh lật trang 3D với 100 truyện, 814 trang minh họa AI, giọng đọc tiếng Việt (có tách giọng nhân vật ở 15 truyện), chế độ đọc thủ công/tự động, tốc độ đọc chung và in A5/A4 (2 trang A5 mỗi tờ A4 hoặc gấp A4 thành sách A5).',
     icon: '📚',
     accent: '#e05a3a',
     accentSoft: '#fff1e6',
