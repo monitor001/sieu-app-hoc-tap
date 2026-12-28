@@ -56,6 +56,11 @@ node serve.mjs
 npm test
 # Kiểm tra 98 nhiệm vụ, 7 miền, 4 nhóm tuổi, đáp án, app liên kết,
 # tiến độ, chuỗi ngày và dữ liệu localStorage hợp lệ.
+
+node tests/to-mau-integration.mjs
+# Kiểm tra APP Tô màu đã có trong Siêu App, mở được trong workspace và tải đủ 101 tranh.
+# Kiểm tra bản GitHub Pages:
+# BASE_URL=https://monitor001.github.io/sieu-app-hoc-tap/ node tests/to-mau-integration.mjs
 ```
 
 ## Đóng gói Android APK (Offline 100%)

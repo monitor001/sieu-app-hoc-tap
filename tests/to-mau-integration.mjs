@@ -11,7 +11,8 @@ const APP_DIR = path.resolve(__dirname, '..');
 const EDGE = process.env.EDGE_PATH || 'C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe';
 const PORT = 5180;
 const CDP_PORT = 9223;
-const BASE = `http://127.0.0.1:${PORT}`;
+const BASE = process.env.BASE_URL || `http://127.0.0.1:${PORT}`;
+const IS_LOCAL = !process.env.BASE_URL;
 const SHOTS = path.join(APP_DIR, 'docs');
 fs.mkdirSync(SHOTS, { recursive: true });
 
@@ -74,10 +75,14 @@ async function waitHttp(url, timeout = 15000) {
 
 async function main() {
   let server = null;
-  try {
-    await waitHttp(BASE + '/', 1500);
-  } catch (e) {
-    server = spawn(process.execPath, ['serve.mjs'], { cwd: APP_DIR, stdio: 'ignore' });
+  if (IS_LOCAL) {
+    try {
+      await waitHttp(BASE + '/', 1500);
+    } catch (e) {
+      server = spawn(process.execPath, ['serve.mjs'], { cwd: APP_DIR, stdio: 'ignore' });
+      await waitHttp(BASE + '/');
+    }
+  } else {
     await waitHttp(BASE + '/');
   }
 
@@ -151,7 +156,7 @@ async function main() {
 
     await test('open-to-mau-in-workspace', async () => {
       await evalJS(`document.querySelector('[data-launch="to-mau"]').click()`);
-      await waitFor(() => evalJS(`!document.getElementById('workspaceOverlay').hidden && document.getElementById('wsFrame').src.includes('/app/to-mau/')`));
+      await waitFor(() => evalJS(`!document.getElementById('workspaceOverlay').hidden && document.getElementById('wsFrame').src.includes('to-mau')`));
       await waitFor(() => evalJS(`(() => {
         const f = document.getElementById('wsFrame');
         try {

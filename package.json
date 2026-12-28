@@ -7,6 +7,7 @@
   "scripts": {
     "serve": "node serve.mjs",
     "test": "node tests/growth-program.test.mjs",
+    "test:integration": "node tests/to-mau-integration.mjs",
     "bundle:all": "node scripts/bundle-all.mjs",
     "sync": "npm run bundle:all && npx cap sync android",
     "apk": "powershell -ExecutionPolicy Bypass -File scripts/build-apk.ps1"
